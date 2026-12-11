@@ -1,0 +1,198 @@
+{
+  "baseline": "single",
+  "eligible": [],
+  "chosen_default": "single",
+  "gate_table": {
+    "640": {
+      "small_recall_delta": -0.2491103202846976,
+      "small_recall_interval": [
+        -0.3333333333333333,
+        -0.07406045751633994
+      ],
+      "peak_delta_bytes": null,
+      "checks": {
+        "small_recall": false,
+        "overall_recall": false,
+        "fp_per_image": true,
+        "duplicate_fp_fraction": true,
+        "detector_p95": true,
+        "process_memory": null,
+        "complete_pipeline_p95": null,
+        "recognition": null
+      },
+      "all_measured_gates_pass": false
+    },
+    "640+1280": {
+      "small_recall_delta": 0.0,
+      "small_recall_interval": [
+        -0.02381669535283993,
+        0.029854477611940277
+      ],
+      "peak_delta_bytes": 2019328,
+      "checks": {
+        "small_recall": false,
+        "overall_recall": true,
+        "fp_per_image": true,
+        "duplicate_fp_fraction": true,
+        "detector_p95": true,
+        "process_memory": true,
+        "complete_pipeline_p95": true,
+        "recognition": true
+      },
+      "all_measured_gates_pass": false
+    },
+    "1600": {
+      "small_recall_delta": 0.05693950177935947,
+      "small_recall_interval": [
+        0.0,
+        0.11428571428571428
+      ],
+      "peak_delta_bytes": null,
+      "checks": {
+        "small_recall": false,
+        "overall_recall": true,
+        "fp_per_image": true,
+        "duplicate_fp_fraction": true,
+        "detector_p95": false,
+        "process_memory": null,
+        "complete_pipeline_p95": null,
+        "recognition": null
+      },
+      "all_measured_gates_pass": false
+    },
+    "1280+1600": {
+      "small_recall_delta": 0.08540925266903909,
+      "small_recall_interval": [
+        0.04477611940298507,
+        0.1477574951644099
+      ],
+      "peak_delta_bytes": 403005440,
+      "checks": {
+        "small_recall": true,
+        "overall_recall": true,
+        "fp_per_image": false,
+        "duplicate_fp_fraction": true,
+        "detector_p95": false,
+        "process_memory": false,
+        "complete_pipeline_p95": false,
+        "recognition": true
+      },
+      "all_measured_gates_pass": false
+    },
+    "tile640-25": {
+      "small_recall_delta": 0.010676156583629859,
+      "small_recall_interval": [
+        0.0,
+        0.08222031963470304
+      ],
+      "peak_delta_bytes": -237617152,
+      "checks": {
+        "small_recall": false,
+        "overall_recall": true,
+        "fp_per_image": true,
+        "duplicate_fp_fraction": true,
+        "detector_p95": false,
+        "process_memory": true,
+        "complete_pipeline_p95": true,
+        "recognition": true
+      },
+      "all_measured_gates_pass": false
+    },
+    "full+640-15": {
+      "small_recall_delta": 0.010676156583629859,
+      "small_recall_interval": [
+        0.0,
+        0.08222031963470304
+      ],
+      "peak_delta_bytes": null,
+      "checks": {
+        "small_recall": false,
+        "overall_recall": true,
+        "fp_per_image": true,
+        "duplicate_fp_fraction": true,
+        "detector_p95": false,
+        "process_memory": null,
+        "complete_pipeline_p95": null,
+        "recognition": null
+      },
+      "all_measured_gates_pass": false
+    },
+    "full+640-25": {
+      "small_recall_delta": 0.010676156583629859,
+      "small_recall_interval": [
+        0.0,
+        0.08222031963470304
+      ],
+      "peak_delta_bytes": -2613248,
+      "checks": {
+        "small_recall": false,
+        "overall_recall": true,
+        "fp_per_image": true,
+        "duplicate_fp_fraction": true,
+        "detector_p95": false,
+        "process_memory": true,
+        "complete_pipeline_p95": false,
+        "recognition": true
+      },
+      "all_measured_gates_pass": false
+    },
+    "full+640-35": {
+      "small_recall_delta": 0.010676156583629859,
+      "small_recall_interval": [
+        0.0,
+        0.08222031963470304
+      ],
+      "peak_delta_bytes": null,
+      "checks": {
+        "small_recall": false,
+        "overall_recall": true,
+        "fp_per_image": true,
+        "duplicate_fp_fraction": true,
+        "detector_p95": false,
+        "process_memory": null,
+        "complete_pipeline_p95": null,
+        "recognition": null
+      },
+      "all_measured_gates_pass": false
+    },
+    "full+1024-25": {
+      "small_recall_delta": 0.0,
+      "small_recall_interval": [
+        0.0,
+        0.0
+      ],
+      "peak_delta_bytes": 16166912,
+      "checks": {
+        "small_recall": false,
+        "overall_recall": true,
+        "fp_per_image": true,
+        "duplicate_fp_fraction": true,
+        "detector_p95": false,
+        "process_memory": true,
+        "complete_pipeline_p95": false,
+        "recognition": true
+      },
+      "all_measured_gates_pass": false
+    },
+    "adaptive": {
+      "small_recall_delta": 0.07829181494661919,
+      "small_recall_interval": [
+        0.020827963917525772,
+        0.10810810810810811
+      ],
+      "peak_delta_bytes": 85307392,
+      "checks": {
+        "small_recall": true,
+        "overall_recall": true,
+        "fp_per_image": true,
+        "duplicate_fp_fraction": true,
+        "detector_p95": false,
+        "process_memory": true,
+        "complete_pipeline_p95": true,
+        "recognition": true
+      },
+      "all_measured_gates_pass": false
+    }
+  },
+  "scope": "Protocol gates on screened WIDER FACE and 10 LFW composites; resource limit correctness checked separately by unit/integration tests."
+}

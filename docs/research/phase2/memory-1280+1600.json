@@ -1,0 +1,10 @@
+{
+  "strategy": "1280+1600",
+  "images": 6,
+  "calls": 12,
+  "startup_peak_bytes": 199712768,
+  "isolated_process_peak_bytes": 930095104,
+  "resolved_shapes": 10,
+  "distinct_resolved_sessions": 1,
+  "scope": "six holdout timing fixtures; no AdaFace or cross-strategy ORT arena"
+}

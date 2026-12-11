@@ -1,0 +1,121 @@
+{
+  "protocol": "Phase 0 frozen 500, positive XYWH annotations -> XYXY, score-ordered one-to-one IoU >= .50",
+  "scope": "timing includes resize, pad, inference, postprocess and geometry mapping; excludes decode and scoring",
+  "manifest_sha256": "33659658f59f82a215ece1865236ede6051bf29fa33eb7db35e207a5a8fa3bfe",
+  "score_floor": 0.5,
+  "model_nms_iou": 0.4,
+  "providers": [
+    "CPUExecutionProvider"
+  ],
+  "summary": {
+    "true_positives": 3519,
+    "false_positives": 163,
+    "false_negatives": 2096,
+    "matched_ground_truth_by_height": {
+      "le_20_px": 1287,
+      "gt_20_to_40_px": 1016,
+      "gt_40_px": 1216
+    },
+    "ground_truth_by_height": {
+      "le_20_px": 2931,
+      "gt_20_to_40_px": 1331,
+      "gt_40_px": 1353
+    },
+    "precision": 0.9557305812058664,
+    "recall": 0.6267141585040071,
+    "f1": 0.7570183930300097,
+    "fp_per_image": 0.326,
+    "predictions": 3682,
+    "image_count": 500
+  },
+  "latency": {
+    "n": 500,
+    "mean_ms": 630.2103188,
+    "p50_ms": 574.29435,
+    "p95_ms": 1036.1313849999992,
+    "sd_ms": 212.34896088030024
+  },
+  "peak_process_working_set_bytes": 1552957440,
+  "inference_calls": 500,
+  "inference_call_basis": "one InsightFace forward per exact padded input size",
+  "engine": "single dynamic ORT session",
+  "specialized_parity_probe": [
+    {
+      "dynamic_count": 1,
+      "specialized_count": 1,
+      "arrangement_allclose": true
+    },
+    {
+      "dynamic_count": 3,
+      "specialized_count": 3,
+      "arrangement_allclose": true
+    },
+    {
+      "dynamic_count": 2,
+      "specialized_count": 2,
+      "arrangement_allclose": true
+    },
+    {
+      "dynamic_count": 1,
+      "specialized_count": 1,
+      "arrangement_allclose": true
+    },
+    {
+      "dynamic_count": 2,
+      "specialized_count": 2,
+      "arrangement_allclose": true
+    }
+  ],
+  "ap": null,
+  "environment": {
+    "commit": "d63b8999cd2497f487e527a5be7cdce5ee3652c9",
+    "working_tree": "M ARCHITECTURE.md\n M api/routes.py\n M face_engine/pipeline.py\n M face_engine/research_models.py\n?? FACEFIND_PROJECT_CONTEXT.md\n?? FaceFind-review.zip\n?? docs/research/PHASE1_CPU_INFERENCE.md\n?? docs/research/phase1-baseline.json\n?? docs/research/phase1-protocol.md\n?? docs/research/phase1/\n?? docs/research/phase2-protocol.md\n?? docs/research/render_phase1.py\n?? face_engine/cpu_settings.py\n?? face_engine/timing.py\n?? scripts/evaluation/benchmark_phase1_api.py\n?? scripts/evaluation/benchmark_phase1_embeddings.py\n?? scripts/evaluation/benchmark_phase2_baseline.py\n?? scripts/evaluation/benchmark_phase2_detection.py\n?? scripts/evaluation/evaluate_phase1_recognition.py\n?? scripts/evaluation/phase1_cohorts.py\n?? scripts/evaluation/phase1_common.py\n?? scripts/evaluation/phase2_metrics.py\n?? scripts/evaluation/summarize_phase1.py\n?? tests/test_phase1_cpu.py\n?? widerface_single_face_diagnostic_seed42_01.zip",
+    "packages": {
+      "insightface": "2.1",
+      "numpy": "1.26.4",
+      "opencv-contrib-python": "4.10.0.84",
+      "Pillow": "13.0.0",
+      "fastapi": "0.165.0",
+      "starlette": "1.10.0",
+      "pydantic": "2.11.4",
+      "uvicorn": "0.34.0",
+      "python-multipart": "0.0.34",
+      "pytest": "8.3.5",
+      "onnxruntime": "1.32.0",
+      "scikit-image": "0.26.0",
+      "onnx": "1.23.2",
+      "ml_dtypes": "0.5.4",
+      "scipy": "1.17.1",
+      "requests": "2.34.2",
+      "tqdm": "4.70.1"
+    },
+    "windows": {
+      "os_version": "10.0.26300",
+      "physical_cores": 4,
+      "logical_cores": 8,
+      "os": "Microsoft Windows 11 Home Single Language",
+      "total_kib": 20704036,
+      "free_kib": 3323308,
+      "cpu": "11th Gen Intel(R) Core(TM) i5-1155G7 @ 2.50GHz"
+    },
+    "platform": "Windows-10-10.0.26300-SP0",
+    "python": "3.11.9",
+    "opencv": "4.10.0",
+    "opencv_threads": 8,
+    "ort": "1.32.0",
+    "available_providers": [
+      "AzureExecutionProvider",
+      "CPUExecutionProvider"
+    ],
+    "models": {
+      "adaface_ir_18_webface4m_yakhyo.onnx": {
+        "sha256": "6b6a35772fb636cdd4fa86520c1a259d0c41472a76f70f802b351837a00d9870",
+        "bytes": 96105345
+      },
+      "scrfd_10g_bnkps.onnx": {
+        "sha256": "5838f7fe053675b1c7a08b633df49e7af5495cee0493c7dcf6697200b85b5b91",
+        "bytes": 16923827
+      }
+    }
+  }
+}

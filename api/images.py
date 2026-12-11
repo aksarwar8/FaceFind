@@ -11,9 +11,17 @@ from PIL import Image, UnidentifiedImageError
 
 
 MIB = 1024 * 1024
-MAX_UPLOAD_BYTES = int(os.getenv("FACEFIND_MAX_UPLOAD_MIB", "100")) * MIB
-if not MIB <= MAX_UPLOAD_BYTES <= 512 * MIB:
-    raise ValueError("FACEFIND_MAX_UPLOAD_MIB must be between 1 and 512.")
+def _upload_limit(value):
+    try:
+        maximum = int(value)
+    except ValueError as error:
+        raise ValueError("FACEFIND_MAX_UPLOAD_MIB requires a whole number between 1 and 512.") from error
+    if not 1 <= maximum <= 512:
+        raise ValueError("FACEFIND_MAX_UPLOAD_MIB must be between 1 and 512.")
+    return maximum*MIB
+
+
+MAX_UPLOAD_BYTES = _upload_limit(os.getenv("FACEFIND_MAX_UPLOAD_MIB", "100"))
 
 MAX_SOURCE_PIXELS = 48_000_000
 MAX_WORKING_PIXELS = 16_000_000

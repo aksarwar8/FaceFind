@@ -1,0 +1,27 @@
+{
+  "low_confidence_prefix_images": 8,
+  "threshold_sensitivity": {
+    "0.5": {
+      "true_positives": 22,
+      "false_positives": 0,
+      "false_negatives": 15,
+      "small_tp": 4,
+      "small_gt": 11
+    },
+    "0.35": {
+      "true_positives": 25,
+      "false_positives": 5,
+      "false_negatives": 12,
+      "small_tp": 4,
+      "small_gt": 11
+    }
+  },
+  "closeup": {
+    "cases": 6,
+    "matched_1280": 0,
+    "empty_1280": 6,
+    "matched_640": 3,
+    "empty_640": 3
+  },
+  "closeup_scope": "First six eligible development annotations >=80 pixels, largest face crop with a 20% margin, resampled to 1280. This does not replay the private historical closeups."
+}

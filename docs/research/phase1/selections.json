@@ -1,0 +1,11 @@
+{
+  "batch_size": 2,
+  "runtime_settings": {
+    "max_batch_size": 1,
+    "intra_threads": 4,
+    "inter_threads": 0,
+    "mode": "sequential",
+    "graph": "all"
+  },
+  "rationale": "Batch 2 was the fastest measured multi-face setting per face and used less memory than the large batches. Four intra-op threads was the fastest tested nondefault ORT setting by calibration p50. Default ORT was faster in the singleton calibration matrix. Keep the alternate in the ablation even if it loses. Selection was frozen before held-out recognition scoring."
+}

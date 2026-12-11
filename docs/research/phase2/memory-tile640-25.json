@@ -1,0 +1,10 @@
+{
+  "strategy": "tile640-25",
+  "images": 6,
+  "calls": 24,
+  "startup_peak_bytes": 198713344,
+  "isolated_process_peak_bytes": 289472512,
+  "resolved_shapes": 2,
+  "distinct_resolved_sessions": 1,
+  "scope": "six holdout timing fixtures; no AdaFace or cross-strategy ORT arena"
+}

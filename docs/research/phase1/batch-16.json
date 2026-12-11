@@ -1,0 +1,50 @@
+{
+  "requested_size": 16,
+  "actual_embedding_calls": [
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1
+  ],
+  "cold_initialization_ms": 386.0808,
+  "first_encode_ms": 647.3981,
+  "encode": {
+    "n": 8,
+    "mean_ms": 685.1557124999999,
+    "p50_ms": 685.15185,
+    "p95_ms": 700.12448,
+    "sd_ms": 11.541721569098522
+  },
+  "inference": {
+    "n": 8,
+    "mean_ms": 680.3664875,
+    "p50_ms": 678.4886,
+    "p95_ms": 695.2917100000001,
+    "sd_ms": 11.120559201141557
+  },
+  "warmups": 2,
+  "throughput_faces_s": 23.352355834003205,
+  "inference_faces_s": 23.516737367226657,
+  "peak_process_working_set_bytes": 454541312,
+  "output_shape": [
+    16,
+    512
+  ],
+  "minimum_cosine": 0.9999998807907104,
+  "max_abs_difference": 0.0,
+  "max_unit_norm_error": 5.960464477539063e-08,
+  "input_sha256": "9378a83de3f85b84cc4e58d489d0d2d0312c99debbb7c5b3bc679b7937f5274f",
+  "config": {
+    "max_batch_size": 16,
+    "intra": 0,
+    "inter": 0,
+    "mode": "ExecutionMode.ORT_SEQUENTIAL",
+    "graph": "GraphOptimizationLevel.ORT_ENABLE_ALL",
+    "opencv_threads": 8
+  },
+  "trace_profile": null
+}

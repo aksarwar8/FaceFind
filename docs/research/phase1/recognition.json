@@ -1,0 +1,167 @@
+{
+  "crop_sequence_sha256": "2af5fa27f1540aa6cc647c178876e61eba0b7fc2030aabab4dd7279227fa4a54",
+  "selection": {
+    "batch_size": 2,
+    "runtime_settings": {
+      "max_batch_size": 1,
+      "intra_threads": 4,
+      "inter_threads": 0,
+      "mode": "sequential",
+      "graph": "all"
+    },
+    "rationale": "Batch 2 was the fastest measured multi-face setting per face and used less memory than the large batches. Four intra-op threads was the fastest tested nondefault ORT setting by calibration p50. Default ORT was faster in the singleton calibration matrix. Keep the alternate in the ablation even if it loses. Selection was frozen before held-out recognition scoring."
+  },
+  "results": {
+    "A": {
+      "metrics": {
+        "known_probes": 756,
+        "unknown_probes": 557,
+        "gallery": 200,
+        "rank1_correct": 746,
+        "correct_known_accepted": 742,
+        "correct_unknown_rejected": 541,
+        "unknown_false_accepts": 16,
+        "rank1": 0.9867724867724867,
+        "known_id_rate": 0.9814814814814815,
+        "unknown_rejection": 0.9712746858168761,
+        "fpir": 0.02872531418312388,
+        "fnir": 0.018518518518518517,
+        "score_threshold": 0.26362,
+        "margin_threshold": 0.0794,
+        "genuine_pairs": 756,
+        "impostor_pairs": 261844,
+        "eer": 0.013227513227513255,
+        "roc_auc": 0.9938137213490094
+      },
+      "parity_vs_a": {
+        "embedding_rows_compared": 1513,
+        "probes_compared": 1313,
+        "max_embedding_absolute_difference": 0.0,
+        "max_unit_norm_error": 1.1920928955078125e-07,
+        "minimum_embedding_cosine": 0.9999999999999998,
+        "rank1_changes": 0,
+        "top3_order_changes": 0,
+        "threshold_gate_changes": 0,
+        "margin_gate_changes": 0,
+        "acceptance_changes": 0,
+        "assigned_identity_changes": 0,
+        "max_top_score_change": 0.0,
+        "max_margin_change": 0.0
+      }
+    },
+    "B": {
+      "metrics": {
+        "known_probes": 756,
+        "unknown_probes": 557,
+        "gallery": 200,
+        "rank1_correct": 746,
+        "correct_known_accepted": 742,
+        "correct_unknown_rejected": 541,
+        "unknown_false_accepts": 16,
+        "rank1": 0.9867724867724867,
+        "known_id_rate": 0.9814814814814815,
+        "unknown_rejection": 0.9712746858168761,
+        "fpir": 0.02872531418312388,
+        "fnir": 0.018518518518518517,
+        "score_threshold": 0.26362,
+        "margin_threshold": 0.0794,
+        "genuine_pairs": 756,
+        "impostor_pairs": 261844,
+        "eer": 0.013227513227513255,
+        "roc_auc": 0.9938137213490094
+      },
+      "parity_vs_a": {
+        "embedding_rows_compared": 1513,
+        "probes_compared": 1313,
+        "max_embedding_absolute_difference": 0.0,
+        "max_unit_norm_error": 1.1920928955078125e-07,
+        "minimum_embedding_cosine": 0.9999999999999998,
+        "rank1_changes": 0,
+        "top3_order_changes": 0,
+        "threshold_gate_changes": 0,
+        "margin_gate_changes": 0,
+        "acceptance_changes": 0,
+        "assigned_identity_changes": 0,
+        "max_top_score_change": 0.0,
+        "max_margin_change": 0.0
+      }
+    },
+    "C": {
+      "metrics": {
+        "known_probes": 756,
+        "unknown_probes": 557,
+        "gallery": 200,
+        "rank1_correct": 746,
+        "correct_known_accepted": 742,
+        "correct_unknown_rejected": 541,
+        "unknown_false_accepts": 16,
+        "rank1": 0.9867724867724867,
+        "known_id_rate": 0.9814814814814815,
+        "unknown_rejection": 0.9712746858168761,
+        "fpir": 0.02872531418312388,
+        "fnir": 0.018518518518518517,
+        "score_threshold": 0.26362,
+        "margin_threshold": 0.0794,
+        "genuine_pairs": 756,
+        "impostor_pairs": 261844,
+        "eer": 0.013227513227513255,
+        "roc_auc": 0.9938137213490094
+      },
+      "parity_vs_a": {
+        "embedding_rows_compared": 1513,
+        "probes_compared": 1313,
+        "max_embedding_absolute_difference": 0.0,
+        "max_unit_norm_error": 1.1920928955078125e-07,
+        "minimum_embedding_cosine": 0.9999999999999998,
+        "rank1_changes": 0,
+        "top3_order_changes": 0,
+        "threshold_gate_changes": 0,
+        "margin_gate_changes": 0,
+        "acceptance_changes": 0,
+        "assigned_identity_changes": 0,
+        "max_top_score_change": 0.0,
+        "max_margin_change": 0.0
+      }
+    },
+    "D": {
+      "metrics": {
+        "known_probes": 756,
+        "unknown_probes": 557,
+        "gallery": 200,
+        "rank1_correct": 746,
+        "correct_known_accepted": 742,
+        "correct_unknown_rejected": 541,
+        "unknown_false_accepts": 16,
+        "rank1": 0.9867724867724867,
+        "known_id_rate": 0.9814814814814815,
+        "unknown_rejection": 0.9712746858168761,
+        "fpir": 0.02872531418312388,
+        "fnir": 0.018518518518518517,
+        "score_threshold": 0.26362,
+        "margin_threshold": 0.0794,
+        "genuine_pairs": 756,
+        "impostor_pairs": 261844,
+        "eer": 0.013227513227513255,
+        "roc_auc": 0.9938137213490094
+      },
+      "parity_vs_a": {
+        "embedding_rows_compared": 1513,
+        "probes_compared": 1313,
+        "max_embedding_absolute_difference": 0.0,
+        "max_unit_norm_error": 1.1920928955078125e-07,
+        "minimum_embedding_cosine": 0.9999999999999998,
+        "rank1_changes": 0,
+        "top3_order_changes": 0,
+        "threshold_gate_changes": 0,
+        "margin_gate_changes": 0,
+        "acceptance_changes": 0,
+        "assigned_identity_changes": 0,
+        "max_top_score_change": 0.0,
+        "max_margin_change": 0.0
+      }
+    }
+  },
+  "scope": "Fixed aligned LFW crops, recognizer-only",
+  "fixed_fpir": null,
+  "fixed_fpir_reason": "No designated calibration/confirmation of a fixed-FPIR point at the required support was completed."
+}

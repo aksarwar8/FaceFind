@@ -1,0 +1,6965 @@
+{
+  "environment": {
+    "commit": "d63b8999cd2497f487e527a5be7cdce5ee3652c9",
+    "working_tree": "M api/routes.py\n M face_engine/pipeline.py\n M face_engine/research_models.py\n?? FACEFIND_PROJECT_CONTEXT.md\n?? FaceFind-review.zip\n?? docs/research/phase1-baseline.json\n?? docs/research/phase1-protocol.md\n?? docs/research/phase1/\n?? face_engine/cpu_settings.py\n?? face_engine/timing.py\n?? scripts/evaluation/benchmark_phase1_api.py\n?? scripts/evaluation/benchmark_phase1_embeddings.py\n?? scripts/evaluation/evaluate_phase1_recognition.py\n?? scripts/evaluation/phase1_cohorts.py\n?? scripts/evaluation/phase1_common.py\n?? tests/test_phase1_cpu.py\n?? widerface_single_face_diagnostic_seed42_01.zip",
+    "packages": {
+      "insightface": "2.1",
+      "numpy": "1.26.4",
+      "opencv-contrib-python": "4.10.0.84",
+      "Pillow": "13.0.0",
+      "fastapi": "0.165.0",
+      "starlette": "1.10.0",
+      "pydantic": "2.11.4",
+      "uvicorn": "0.34.0",
+      "python-multipart": "0.0.34",
+      "pytest": "8.3.5",
+      "onnxruntime": "1.32.0",
+      "scikit-image": "0.26.0",
+      "onnx": "1.23.2",
+      "ml_dtypes": "0.5.4",
+      "scipy": "1.17.1",
+      "requests": "2.34.2",
+      "tqdm": "4.70.1"
+    },
+    "windows": {
+      "os_version": "10.0.26300",
+      "physical_cores": 4,
+      "logical_cores": 8,
+      "os": "Microsoft Windows 11 Home Single Language",
+      "total_kib": 20704036,
+      "free_kib": 3598152,
+      "cpu": "11th Gen Intel(R) Core(TM) i5-1155G7 @ 2.50GHz"
+    },
+    "platform": "Windows-10-10.0.26300-SP0",
+    "python": "3.11.9",
+    "opencv": "4.10.0",
+    "opencv_threads": 8,
+    "ort": "1.32.0",
+    "available_providers": [
+      "AzureExecutionProvider",
+      "CPUExecutionProvider"
+    ],
+    "models": {
+      "adaface_ir_18_webface4m_yakhyo.onnx": {
+        "sha256": "6b6a35772fb636cdd4fa86520c1a259d0c41472a76f70f802b351837a00d9870",
+        "bytes": 96105345
+      },
+      "scrfd_10g_bnkps.onnx": {
+        "sha256": "5838f7fe053675b1c7a08b633df49e7af5495cee0493c7dcf6697200b85b5b91",
+        "bytes": 16923827
+      }
+    }
+  },
+  "settings": {
+    "providers": [
+      "CPUExecutionProvider"
+    ],
+    "detector_providers": [
+      "CPUExecutionProvider"
+    ],
+    "intra": 0,
+    "inter": 0,
+    "mode": "ExecutionMode.ORT_SEQUENTIAL",
+    "graph": "GraphOptimizationLevel.ORT_ENABLE_ALL",
+    "batch": 2,
+    "detector_resolution_sessions": [
+      [
+        256,
+        256
+      ],
+      [
+        800,
+        320
+      ],
+      [
+        1056,
+        416
+      ],
+      [
+        1280,
+        512
+      ]
+    ]
+  },
+  "startup_ms": 511.2839,
+  "gallery_upload_ms": 4631.478,
+  "gallery_count": 50,
+  "model_init_ms": 451.72120000006544,
+  "session_reused": true,
+  "warm_client": {
+    "n": 24,
+    "mean_ms": 860.4158916666667,
+    "p50_ms": 956.40365,
+    "p95_ms": 1445.4597849999998,
+    "sd_ms": 438.8041953913489
+  },
+  "warm_backend": {
+    "n": 24,
+    "mean_ms": 850.2785374999652,
+    "p50_ms": 946.4390499997535,
+    "p95_ms": 1434.0059450000806,
+    "sd_ms": 435.99505136570093
+  },
+  "pipeline_faces_per_second": 9.588386360483597,
+  "peak_process_working_set_bytes": 871489536,
+  "request_rows": [
+    {
+      "case": "portrait",
+      "phase": "first",
+      "client_ms": 144.7224,
+      "face_count": 2,
+      "backend_ms": 132.88190000002942,
+      "original_backend_residual_ms": 1.689000000624219,
+      "residual_less_new_spans_ms": 0.2510000006242188,
+      "timings": {
+        "post_lock_wait": {
+          "inclusive_ms": 0.0122,
+          "exclusive_ms": 0.0122,
+          "calls": 1
+        },
+        "asgi_receive": {
+          "inclusive_ms": 0.0127,
+          "exclusive_ms": 0.0127,
+          "calls": 1
+        },
+        "multipart": {
+          "inclusive_ms": 0.7712,
+          "exclusive_ms": 0.7585,
+          "calls": 1
+        },
+        "gallery_retrieval": {
+          "inclusive_ms": 0.0196,
+          "exclusive_ms": 0.0196,
+          "calls": 1
+        },
+        "image_decode": {
+          "inclusive_ms": 1.1735,
+          "exclusive_ms": 1.1735,
+          "calls": 1
+        },
+        "rgb_to_bgr": {
+          "inclusive_ms": 0.0546,
+          "exclusive_ms": 0.0546,
+          "calls": 1
+        },
+        "detector_resize": {
+          "inclusive_ms": 0.0024,
+          "exclusive_ms": 0.0024,
+          "calls": 1
+        },
+        "detector_padding": {
+          "inclusive_ms": 0.0439,
+          "exclusive_ms": 0.0439,
+          "calls": 1
+        },
+        "detector_blob": {
+          "inclusive_ms": 0.8434,
+          "exclusive_ms": 0.8434,
+          "calls": 1
+        },
+        "detector_inference": {
+          "inclusive_ms": 35.4057,
+          "exclusive_ms": 35.4057,
+          "calls": 1
+        },
+        "detector_box_decode": {
+          "inclusive_ms": 0.1769,
+          "exclusive_ms": 0.1769,
+          "calls": 3
+        },
+        "detector_landmark_decode": {
+          "inclusive_ms": 0.3246,
+          "exclusive_ms": 0.3246,
+          "calls": 3
+        },
+        "detector_nms": {
+          "inclusive_ms": 0.1722,
+          "exclusive_ms": 0.1722,
+          "calls": 1
+        },
+        "scrfd_adapter": {
+          "inclusive_ms": 37.6146,
+          "exclusive_ms": 0.6918,
+          "calls": 1
+        },
+        "landmark_and_box_mapping": {
+          "inclusive_ms": 0.1215,
+          "exclusive_ms": 0.1215,
+          "calls": 1
+        },
+        "detection": {
+          "inclusive_ms": 37.9026,
+          "exclusive_ms": 0.1202,
+          "calls": 1
+        },
+        "face_alignment": {
+          "inclusive_ms": 1.5887,
+          "exclusive_ms": 1.5887,
+          "calls": 2
+        },
+        "embedding_preprocessing": {
+          "inclusive_ms": 0.4609,
+          "exclusive_ms": 0.4609,
+          "calls": 1
+        },
+        "recognizer_session_run": {
+          "inclusive_ms": 79.3702,
+          "exclusive_ms": 79.3702,
+          "calls": 1
+        },
+        "embedding_inference": {
+          "inclusive_ms": 79.4266,
+          "exclusive_ms": 0.0564,
+          "calls": 1
+        },
+        "embedding_normalization": {
+          "inclusive_ms": 0.1043,
+          "exclusive_ms": 0.1043,
+          "calls": 2
+        },
+        "similarity_calculation": {
+          "inclusive_ms": 0.6376,
+          "exclusive_ms": 0.6376,
+          "calls": 2
+        },
+        "ranking_and_decision": {
+          "inclusive_ms": 0.0694,
+          "exclusive_ms": 0.0694,
+          "calls": 2
+        },
+        "matching": {
+          "inclusive_ms": 0.7847,
+          "exclusive_ms": 0.07769999999999999,
+          "calls": 2
+        },
+        "duplicate_resolution": {
+          "inclusive_ms": 0.0055,
+          "exclusive_ms": 0.0055,
+          "calls": 1
+        },
+        "recognition": {
+          "inclusive_ms": 120.5494,
+          "exclusive_ms": 0.2761,
+          "calls": 1
+        },
+        "annotate": {
+          "inclusive_ms": 8.291,
+          "exclusive_ms": 8.291,
+          "calls": 1
+        },
+        "jpeg_encoding": {
+          "inclusive_ms": 2.3087,
+          "exclusive_ms": 2.3087,
+          "calls": 1
+        },
+        "jpeg_base64": {
+          "inclusive_ms": 0.1582,
+          "exclusive_ms": 0.1582,
+          "calls": 1
+        },
+        "upload_sha256": {
+          "inclusive_ms": 0.112,
+          "exclusive_ms": 0.112,
+          "calls": 1
+        },
+        "response_construction": {
+          "inclusive_ms": 0.0728,
+          "exclusive_ms": 0.0728,
+          "calls": 1
+        },
+        "upload_close": {
+          "inclusive_ms": 0.0108,
+          "exclusive_ms": 0.0108,
+          "calls": 1
+        },
+        "response_schema_serialization": {
+          "inclusive_ms": 0.5399,
+          "exclusive_ms": 0.5399,
+          "calls": 1
+        },
+        "json_render": {
+          "inclusive_ms": 0.4063,
+          "exclusive_ms": 0.4063,
+          "calls": 1
+        },
+        "asgi_send": {
+          "inclusive_ms": 0.8105,
+          "exclusive_ms": 0.8105,
+          "calls": 3
+        },
+        "request": {
+          "inclusive_ms": 142.3865,
+          "exclusive_ms": 7.0958,
+          "calls": 1
+        }
+      },
+      "digest": "0531c008978c7bebd599ef34176609cb89540eccff9df45777cadc4e43e7bfa7"
+    },
+    {
+      "case": "group-00",
+      "phase": "first",
+      "client_ms": 1134.7724,
+      "face_count": 11,
+      "backend_ms": 1126.0167000000365,
+      "original_backend_residual_ms": 12.685999997302133,
+      "residual_less_new_spans_ms": 0.6717999973021325,
+      "timings": {
+        "post_lock_wait": {
+          "inclusive_ms": 0.0065,
+          "exclusive_ms": 0.0065,
+          "calls": 1
+        },
+        "asgi_receive": {
+          "inclusive_ms": 0.0108,
+          "exclusive_ms": 0.0108,
+          "calls": 1
+        },
+        "multipart": {
+          "inclusive_ms": 0.6378,
+          "exclusive_ms": 0.627,
+          "calls": 1
+        },
+        "gallery_retrieval": {
+          "inclusive_ms": 0.0076,
+          "exclusive_ms": 0.0076,
+          "calls": 1
+        },
+        "image_decode": {
+          "inclusive_ms": 10.6911,
+          "exclusive_ms": 10.6911,
+          "calls": 1
+        },
+        "rgb_to_bgr": {
+          "inclusive_ms": 0.9643,
+          "exclusive_ms": 0.9643,
+          "calls": 1
+        },
+        "detector_resize": {
+          "inclusive_ms": 11.1532,
+          "exclusive_ms": 11.1532,
+          "calls": 1
+        },
+        "detector_padding": {
+          "inclusive_ms": 0.015,
+          "exclusive_ms": 0.015,
+          "calls": 1
+        },
+        "detector_blob": {
+          "inclusive_ms": 13.3514,
+          "exclusive_ms": 13.3514,
+          "calls": 1
+        },
+        "detector_inference": {
+          "inclusive_ms": 398.1954,
+          "exclusive_ms": 398.1954,
+          "calls": 1
+        },
+        "detector_box_decode": {
+          "inclusive_ms": 0.5798,
+          "exclusive_ms": 0.5798,
+          "calls": 3
+        },
+        "detector_landmark_decode": {
+          "inclusive_ms": 1.4771,
+          "exclusive_ms": 1.4771,
+          "calls": 3
+        },
+        "detector_nms": {
+          "inclusive_ms": 0.4552,
+          "exclusive_ms": 0.4552,
+          "calls": 1
+        },
+        "scrfd_adapter": {
+          "inclusive_ms": 591.322,
+          "exclusive_ms": 177.2631,
+          "calls": 1
+        },
+        "landmark_and_box_mapping": {
+          "inclusive_ms": 0.3152,
+          "exclusive_ms": 0.3152,
+          "calls": 1
+        },
+        "detection": {
+          "inclusive_ms": 603.0369,
+          "exclusive_ms": 0.2315,
+          "calls": 1
+        },
+        "face_alignment": {
+          "inclusive_ms": 8.218799999999998,
+          "exclusive_ms": 8.218799999999998,
+          "calls": 11
+        },
+        "embedding_preprocessing": {
+          "inclusive_ms": 3.4132,
+          "exclusive_ms": 3.4132,
+          "calls": 6
+        },
+        "recognizer_session_run": {
+          "inclusive_ms": 441.4525,
+          "exclusive_ms": 441.4525,
+          "calls": 6
+        },
+        "embedding_inference": {
+          "inclusive_ms": 441.79550000000006,
+          "exclusive_ms": 0.34299999999999997,
+          "calls": 6
+        },
+        "embedding_normalization": {
+          "inclusive_ms": 0.5737,
+          "exclusive_ms": 0.5737,
+          "calls": 11
+        },
+        "similarity_calculation": {
+          "inclusive_ms": 3.8239,
+          "exclusive_ms": 3.8239,
+          "calls": 11
+        },
+        "ranking_and_decision": {
+          "inclusive_ms": 0.33570000000000005,
+          "exclusive_ms": 0.33570000000000005,
+          "calls": 11
+        },
+        "matching": {
+          "inclusive_ms": 4.6294,
+          "exclusive_ms": 0.4698,
+          "calls": 11
+        },
+        "duplicate_resolution": {
+          "inclusive_ms": 0.0129,
+          "exclusive_ms": 0.0129,
+          "calls": 1
+        },
+        "recognition": {
+          "inclusive_ms": 1062.9117,
+          "exclusive_ms": 1.2313,
+          "calls": 1
+        },
+        "annotate": {
+          "inclusive_ms": 25.5495,
+          "exclusive_ms": 25.5495,
+          "calls": 1
+        },
+        "jpeg_encoding": {
+          "inclusive_ms": 24.9695,
+          "exclusive_ms": 24.9695,
+          "calls": 1
+        },
+        "jpeg_base64": {
+          "inclusive_ms": 0.3775,
+          "exclusive_ms": 0.3775,
+          "calls": 1
+        },
+        "upload_sha256": {
+          "inclusive_ms": 0.2428,
+          "exclusive_ms": 0.2428,
+          "calls": 1
+        },
+        "response_construction": {
+          "inclusive_ms": 0.0955,
+          "exclusive_ms": 0.0955,
+          "calls": 1
+        },
+        "upload_close": {
+          "inclusive_ms": 0.012,
+          "exclusive_ms": 0.012,
+          "calls": 1
+        },
+        "response_schema_serialization": {
+          "inclusive_ms": 1.5783,
+          "exclusive_ms": 1.5783,
+          "calls": 1
+        },
+        "json_render": {
+          "inclusive_ms": 1.087,
+          "exclusive_ms": 1.087,
+          "calls": 1
+        },
+        "asgi_send": {
+          "inclusive_ms": 0.9696,
+          "exclusive_ms": 0.9696,
+          "calls": 3
+        },
+        "request": {
+          "inclusive_ms": 1132.5474,
+          "exclusive_ms": 2.4467,
+          "calls": 1
+        }
+      },
+      "digest": "a8b388745971213edcc047dd4f34cef08f70ce62438050c206bee10abfc96f09"
+    },
+    {
+      "case": "group-04",
+      "phase": "first",
+      "client_ms": 891.3741,
+      "face_count": 10,
+      "backend_ms": 882.6183000001038,
+      "original_backend_residual_ms": 7.454500002495479,
+      "residual_less_new_spans_ms": 0.5707000024954807,
+      "timings": {
+        "post_lock_wait": {
+          "inclusive_ms": 0.008,
+          "exclusive_ms": 0.008,
+          "calls": 1
+        },
+        "asgi_receive": {
+          "inclusive_ms": 0.0083,
+          "exclusive_ms": 0.0083,
+          "calls": 1
+        },
+        "multipart": {
+          "inclusive_ms": 0.7614,
+          "exclusive_ms": 0.7531,
+          "calls": 1
+        },
+        "gallery_retrieval": {
+          "inclusive_ms": 0.0112,
+          "exclusive_ms": 0.0112,
+          "calls": 1
+        },
+        "image_decode": {
+          "inclusive_ms": 6.4586,
+          "exclusive_ms": 6.4586,
+          "calls": 1
+        },
+        "rgb_to_bgr": {
+          "inclusive_ms": 0.1841,
+          "exclusive_ms": 0.1841,
+          "calls": 1
+        },
+        "detector_resize": {
+          "inclusive_ms": 0.0023,
+          "exclusive_ms": 0.0023,
+          "calls": 1
+        },
+        "detector_padding": {
+          "inclusive_ms": 0.2761,
+          "exclusive_ms": 0.2761,
+          "calls": 1
+        },
+        "detector_blob": {
+          "inclusive_ms": 5.8192,
+          "exclusive_ms": 5.8192,
+          "calls": 1
+        },
+        "detector_inference": {
+          "inclusive_ms": 255.936,
+          "exclusive_ms": 255.936,
+          "calls": 1
+        },
+        "detector_box_decode": {
+          "inclusive_ms": 0.5357000000000001,
+          "exclusive_ms": 0.5357000000000001,
+          "calls": 3
+        },
+        "detector_landmark_decode": {
+          "inclusive_ms": 1.3559,
+          "exclusive_ms": 1.3559,
+          "calls": 3
+        },
+        "detector_nms": {
+          "inclusive_ms": 0.5868,
+          "exclusive_ms": 0.5868,
+          "calls": 1
+        },
+        "scrfd_adapter": {
+          "inclusive_ms": 419.7279,
+          "exclusive_ms": 155.4943,
+          "calls": 1
+        },
+        "landmark_and_box_mapping": {
+          "inclusive_ms": 0.5102,
+          "exclusive_ms": 0.5102,
+          "calls": 1
+        },
+        "detection": {
+          "inclusive_ms": 420.7704,
+          "exclusive_ms": 0.2539,
+          "calls": 1
+        },
+        "face_alignment": {
+          "inclusive_ms": 7.657799999999999,
+          "exclusive_ms": 7.657799999999999,
+          "calls": 10
+        },
+        "embedding_preprocessing": {
+          "inclusive_ms": 2.1902,
+          "exclusive_ms": 2.1902,
+          "calls": 5
+        },
+        "recognizer_session_run": {
+          "inclusive_ms": 414.3729,
+          "exclusive_ms": 414.3729,
+          "calls": 5
+        },
+        "embedding_inference": {
+          "inclusive_ms": 414.68510000000003,
+          "exclusive_ms": 0.3122,
+          "calls": 5
+        },
+        "embedding_normalization": {
+          "inclusive_ms": 0.459,
+          "exclusive_ms": 0.459,
+          "calls": 10
+        },
+        "similarity_calculation": {
+          "inclusive_ms": 3.2508000000000004,
+          "exclusive_ms": 3.2508000000000004,
+          "calls": 10
+        },
+        "ranking_and_decision": {
+          "inclusive_ms": 0.2623,
+          "exclusive_ms": 0.2623,
+          "calls": 10
+        },
+        "matching": {
+          "inclusive_ms": 3.9437,
+          "exclusive_ms": 0.4305999999999999,
+          "calls": 10
+        },
+        "duplicate_resolution": {
+          "inclusive_ms": 0.0131,
+          "exclusive_ms": 0.0131,
+          "calls": 1
+        },
+        "recognition": {
+          "inclusive_ms": 850.7563,
+          "exclusive_ms": 1.037,
+          "calls": 1
+        },
+        "annotate": {
+          "inclusive_ms": 12.1498,
+          "exclusive_ms": 12.1498,
+          "calls": 1
+        },
+        "jpeg_encoding": {
+          "inclusive_ms": 12.3826,
+          "exclusive_ms": 12.3826,
+          "calls": 1
+        },
+        "jpeg_base64": {
+          "inclusive_ms": 0.2715,
+          "exclusive_ms": 0.2715,
+          "calls": 1
+        },
+        "upload_sha256": {
+          "inclusive_ms": 0.1488,
+          "exclusive_ms": 0.1488,
+          "calls": 1
+        },
+        "response_construction": {
+          "inclusive_ms": 0.068,
+          "exclusive_ms": 0.068,
+          "calls": 1
+        },
+        "upload_close": {
+          "inclusive_ms": 0.0081,
+          "exclusive_ms": 0.0081,
+          "calls": 1
+        },
+        "response_schema_serialization": {
+          "inclusive_ms": 1.3953,
+          "exclusive_ms": 1.3953,
+          "calls": 1
+        },
+        "json_render": {
+          "inclusive_ms": 0.8379,
+          "exclusive_ms": 0.8379,
+          "calls": 1
+        },
+        "asgi_send": {
+          "inclusive_ms": 1.053,
+          "exclusive_ms": 1.053,
+          "calls": 3
+        },
+        "request": {
+          "inclusive_ms": 889.0891,
+          "exclusive_ms": 2.5945,
+          "calls": 1
+        }
+      },
+      "digest": "27ecf097809968e7c1cced7f19a3689a4c8b0c97a90c6a9f20ef9927ee4efdc5"
+    },
+    {
+      "case": "group-08",
+      "phase": "first",
+      "client_ms": 885.3301,
+      "face_count": 10,
+      "backend_ms": 875.4668000001402,
+      "original_backend_residual_ms": 11.45869999891147,
+      "residual_less_new_spans_ms": 0.6516999989114716,
+      "timings": {
+        "post_lock_wait": {
+          "inclusive_ms": 0.0056,
+          "exclusive_ms": 0.0056,
+          "calls": 1
+        },
+        "asgi_receive": {
+          "inclusive_ms": 0.0073,
+          "exclusive_ms": 0.0073,
+          "calls": 1
+        },
+        "multipart": {
+          "inclusive_ms": 0.9092,
+          "exclusive_ms": 0.9019,
+          "calls": 1
+        },
+        "gallery_retrieval": {
+          "inclusive_ms": 0.01,
+          "exclusive_ms": 0.01,
+          "calls": 1
+        },
+        "image_decode": {
+          "inclusive_ms": 10.0581,
+          "exclusive_ms": 10.0581,
+          "calls": 1
+        },
+        "rgb_to_bgr": {
+          "inclusive_ms": 0.4035,
+          "exclusive_ms": 0.4035,
+          "calls": 1
+        },
+        "detector_resize": {
+          "inclusive_ms": 6.3414,
+          "exclusive_ms": 6.3414,
+          "calls": 1
+        },
+        "detector_padding": {
+          "inclusive_ms": 0.0188,
+          "exclusive_ms": 0.0188,
+          "calls": 1
+        },
+        "detector_blob": {
+          "inclusive_ms": 17.2306,
+          "exclusive_ms": 17.2306,
+          "calls": 1
+        },
+        "detector_inference": {
+          "inclusive_ms": 360.5698,
+          "exclusive_ms": 360.5698,
+          "calls": 1
+        },
+        "detector_box_decode": {
+          "inclusive_ms": 0.5885999999999999,
+          "exclusive_ms": 0.5885999999999999,
+          "calls": 3
+        },
+        "detector_landmark_decode": {
+          "inclusive_ms": 1.3473,
+          "exclusive_ms": 1.3473,
+          "calls": 3
+        },
+        "detector_nms": {
+          "inclusive_ms": 0.5792,
+          "exclusive_ms": 0.5792,
+          "calls": 1
+        },
+        "scrfd_adapter": {
+          "inclusive_ms": 383.6367,
+          "exclusive_ms": 3.3212,
+          "calls": 1
+        },
+        "landmark_and_box_mapping": {
+          "inclusive_ms": 0.4284,
+          "exclusive_ms": 0.4284,
+          "calls": 1
+        },
+        "detection": {
+          "inclusive_ms": 390.7144,
+          "exclusive_ms": 0.2891,
+          "calls": 1
+        },
+        "face_alignment": {
+          "inclusive_ms": 9.667499999999999,
+          "exclusive_ms": 9.667499999999999,
+          "calls": 10
+        },
+        "embedding_preprocessing": {
+          "inclusive_ms": 2.4726,
+          "exclusive_ms": 2.4726,
+          "calls": 5
+        },
+        "recognizer_session_run": {
+          "inclusive_ms": 413.7461,
+          "exclusive_ms": 413.7461,
+          "calls": 5
+        },
+        "embedding_inference": {
+          "inclusive_ms": 414.06850000000003,
+          "exclusive_ms": 0.32239999999999996,
+          "calls": 5
+        },
+        "embedding_normalization": {
+          "inclusive_ms": 0.5033000000000001,
+          "exclusive_ms": 0.5033000000000001,
+          "calls": 10
+        },
+        "similarity_calculation": {
+          "inclusive_ms": 3.8238999999999996,
+          "exclusive_ms": 3.8238999999999996,
+          "calls": 10
+        },
+        "ranking_and_decision": {
+          "inclusive_ms": 0.3367,
+          "exclusive_ms": 0.3367,
+          "calls": 10
+        },
+        "matching": {
+          "inclusive_ms": 4.663500000000001,
+          "exclusive_ms": 0.5028999999999999,
+          "calls": 10
+        },
+        "duplicate_resolution": {
+          "inclusive_ms": 0.0128,
+          "exclusive_ms": 0.0128,
+          "calls": 1
+        },
+        "recognition": {
+          "inclusive_ms": 823.3821,
+          "exclusive_ms": 1.2795,
+          "calls": 1
+        },
+        "annotate": {
+          "inclusive_ms": 15.7158,
+          "exclusive_ms": 15.7158,
+          "calls": 1
+        },
+        "jpeg_encoding": {
+          "inclusive_ms": 24.886,
+          "exclusive_ms": 24.886,
+          "calls": 1
+        },
+        "jpeg_base64": {
+          "inclusive_ms": 0.4133,
+          "exclusive_ms": 0.4133,
+          "calls": 1
+        },
+        "upload_sha256": {
+          "inclusive_ms": 0.2105,
+          "exclusive_ms": 0.2105,
+          "calls": 1
+        },
+        "response_construction": {
+          "inclusive_ms": 0.1121,
+          "exclusive_ms": 0.1121,
+          "calls": 1
+        },
+        "upload_close": {
+          "inclusive_ms": 0.0104,
+          "exclusive_ms": 0.0104,
+          "calls": 1
+        },
+        "response_schema_serialization": {
+          "inclusive_ms": 1.2911,
+          "exclusive_ms": 1.2911,
+          "calls": 1
+        },
+        "json_render": {
+          "inclusive_ms": 1.1706,
+          "exclusive_ms": 1.1706,
+          "calls": 1
+        },
+        "asgi_send": {
+          "inclusive_ms": 0.7026,
+          "exclusive_ms": 0.7026,
+          "calls": 3
+        },
+        "request": {
+          "inclusive_ms": 882.0143,
+          "exclusive_ms": 2.7334,
+          "calls": 1
+        }
+      },
+      "digest": "a57b59c4591bf04c86dd754ba5469cbd3d283a825968d4c1a67fede83681d29c"
+    },
+    {
+      "case": "portrait",
+      "phase": "warmup",
+      "client_ms": 142.6119,
+      "face_count": 2,
+      "backend_ms": 137.1896000000561,
+      "original_backend_residual_ms": 1.3382999995883438,
+      "residual_less_new_spans_ms": null,
+      "timings": null,
+      "digest": "0531c008978c7bebd599ef34176609cb89540eccff9df45777cadc4e43e7bfa7"
+    },
+    {
+      "case": "group-00",
+      "phase": "warmup",
+      "client_ms": 1047.7439,
+      "face_count": 11,
+      "backend_ms": 1038.78689999965,
+      "original_backend_residual_ms": 8.385700003600505,
+      "residual_less_new_spans_ms": 0.7740000036005048,
+      "timings": {
+        "post_lock_wait": {
+          "inclusive_ms": 0.0082,
+          "exclusive_ms": 0.0082,
+          "calls": 1
+        },
+        "asgi_receive": {
+          "inclusive_ms": 0.008,
+          "exclusive_ms": 0.008,
+          "calls": 1
+        },
+        "multipart": {
+          "inclusive_ms": 0.7133,
+          "exclusive_ms": 0.7053,
+          "calls": 1
+        },
+        "gallery_retrieval": {
+          "inclusive_ms": 0.0087,
+          "exclusive_ms": 0.0087,
+          "calls": 1
+        },
+        "image_decode": {
+          "inclusive_ms": 7.007,
+          "exclusive_ms": 7.007,
+          "calls": 1
+        },
+        "rgb_to_bgr": {
+          "inclusive_ms": 0.2732,
+          "exclusive_ms": 0.2732,
+          "calls": 1
+        },
+        "detector_resize": {
+          "inclusive_ms": 7.8578,
+          "exclusive_ms": 7.8578,
+          "calls": 1
+        },
+        "detector_padding": {
+          "inclusive_ms": 0.0163,
+          "exclusive_ms": 0.0163,
+          "calls": 1
+        },
+        "detector_blob": {
+          "inclusive_ms": 17.1989,
+          "exclusive_ms": 17.1989,
+          "calls": 1
+        },
+        "detector_inference": {
+          "inclusive_ms": 365.0567,
+          "exclusive_ms": 365.0567,
+          "calls": 1
+        },
+        "detector_box_decode": {
+          "inclusive_ms": 0.6014,
+          "exclusive_ms": 0.6014,
+          "calls": 3
+        },
+        "detector_landmark_decode": {
+          "inclusive_ms": 1.4037,
+          "exclusive_ms": 1.4037,
+          "calls": 3
+        },
+        "detector_nms": {
+          "inclusive_ms": 0.7292,
+          "exclusive_ms": 0.7292,
+          "calls": 1
+        },
+        "scrfd_adapter": {
+          "inclusive_ms": 388.2359,
+          "exclusive_ms": 3.246,
+          "calls": 1
+        },
+        "landmark_and_box_mapping": {
+          "inclusive_ms": 0.4787,
+          "exclusive_ms": 0.4787,
+          "calls": 1
+        },
+        "detection": {
+          "inclusive_ms": 396.8955,
+          "exclusive_ms": 0.3068,
+          "calls": 1
+        },
+        "face_alignment": {
+          "inclusive_ms": 10.857399999999998,
+          "exclusive_ms": 10.857399999999998,
+          "calls": 11
+        },
+        "embedding_preprocessing": {
+          "inclusive_ms": 2.2535,
+          "exclusive_ms": 2.2535,
+          "calls": 6
+        },
+        "recognizer_session_run": {
+          "inclusive_ms": 570.4501000000001,
+          "exclusive_ms": 570.4501000000001,
+          "calls": 6
+        },
+        "embedding_inference": {
+          "inclusive_ms": 570.9083,
+          "exclusive_ms": 0.45820000000000005,
+          "calls": 6
+        },
+        "embedding_normalization": {
+          "inclusive_ms": 2.0017,
+          "exclusive_ms": 2.0017,
+          "calls": 11
+        },
+        "similarity_calculation": {
+          "inclusive_ms": 4.1272,
+          "exclusive_ms": 4.1272,
+          "calls": 11
+        },
+        "ranking_and_decision": {
+          "inclusive_ms": 0.3328,
+          "exclusive_ms": 0.3328,
+          "calls": 11
+        },
+        "matching": {
+          "inclusive_ms": 4.9391,
+          "exclusive_ms": 0.4791,
+          "calls": 11
+        },
+        "duplicate_resolution": {
+          "inclusive_ms": 0.0145,
+          "exclusive_ms": 0.0145,
+          "calls": 1
+        },
+        "recognition": {
+          "inclusive_ms": 989.4342,
+          "exclusive_ms": 1.5642,
+          "calls": 1
+        },
+        "annotate": {
+          "inclusive_ms": 17.8985,
+          "exclusive_ms": 17.8985,
+          "calls": 1
+        },
+        "jpeg_encoding": {
+          "inclusive_ms": 23.2018,
+          "exclusive_ms": 23.2018,
+          "calls": 1
+        },
+        "jpeg_base64": {
+          "inclusive_ms": 0.4608,
+          "exclusive_ms": 0.4608,
+          "calls": 1
+        },
+        "upload_sha256": {
+          "inclusive_ms": 0.1849,
+          "exclusive_ms": 0.1849,
+          "calls": 1
+        },
+        "response_construction": {
+          "inclusive_ms": 0.1234,
+          "exclusive_ms": 0.1234,
+          "calls": 1
+        },
+        "upload_close": {
+          "inclusive_ms": 0.019,
+          "exclusive_ms": 0.019,
+          "calls": 1
+        },
+        "response_schema_serialization": {
+          "inclusive_ms": 1.6796,
+          "exclusive_ms": 1.6796,
+          "calls": 1
+        },
+        "json_render": {
+          "inclusive_ms": 0.964,
+          "exclusive_ms": 0.964,
+          "calls": 1
+        },
+        "asgi_send": {
+          "inclusive_ms": 0.7352,
+          "exclusive_ms": 0.7352,
+          "calls": 3
+        },
+        "request": {
+          "inclusive_ms": 1044.7073,
+          "exclusive_ms": 1.9955,
+          "calls": 1
+        }
+      },
+      "digest": "a8b388745971213edcc047dd4f34cef08f70ce62438050c206bee10abfc96f09"
+    },
+    {
+      "case": "group-04",
+      "phase": "warmup",
+      "client_ms": 789.1202,
+      "face_count": 10,
+      "backend_ms": 753.8253000002442,
+      "original_backend_residual_ms": 5.695499997273146,
+      "residual_less_new_spans_ms": 0.6777999972731461,
+      "timings": {
+        "post_lock_wait": {
+          "inclusive_ms": 0.0129,
+          "exclusive_ms": 0.0129,
+          "calls": 1
+        },
+        "asgi_receive": {
+          "inclusive_ms": 0.6814,
+          "exclusive_ms": 0.6814,
+          "calls": 1
+        },
+        "multipart": {
+          "inclusive_ms": 1.4198,
+          "exclusive_ms": 0.7384,
+          "calls": 1
+        },
+        "gallery_retrieval": {
+          "inclusive_ms": 0.016,
+          "exclusive_ms": 0.016,
+          "calls": 1
+        },
+        "image_decode": {
+          "inclusive_ms": 4.5213,
+          "exclusive_ms": 4.5213,
+          "calls": 1
+        },
+        "rgb_to_bgr": {
+          "inclusive_ms": 0.2059,
+          "exclusive_ms": 0.2059,
+          "calls": 1
+        },
+        "detector_resize": {
+          "inclusive_ms": 0.0022,
+          "exclusive_ms": 0.0022,
+          "calls": 1
+        },
+        "detector_padding": {
+          "inclusive_ms": 0.32,
+          "exclusive_ms": 0.32,
+          "calls": 1
+        },
+        "detector_blob": {
+          "inclusive_ms": 5.3428,
+          "exclusive_ms": 5.3428,
+          "calls": 1
+        },
+        "detector_inference": {
+          "inclusive_ms": 271.0779,
+          "exclusive_ms": 271.0779,
+          "calls": 1
+        },
+        "detector_box_decode": {
+          "inclusive_ms": 0.3414,
+          "exclusive_ms": 0.3414,
+          "calls": 3
+        },
+        "detector_landmark_decode": {
+          "inclusive_ms": 0.8691,
+          "exclusive_ms": 0.8691,
+          "calls": 3
+        },
+        "detector_nms": {
+          "inclusive_ms": 0.4166,
+          "exclusive_ms": 0.4166,
+          "calls": 1
+        },
+        "scrfd_adapter": {
+          "inclusive_ms": 280.3169,
+          "exclusive_ms": 2.2691,
+          "calls": 1
+        },
+        "landmark_and_box_mapping": {
+          "inclusive_ms": 0.3309,
+          "exclusive_ms": 0.3309,
+          "calls": 1
+        },
+        "detection": {
+          "inclusive_ms": 281.2065,
+          "exclusive_ms": 0.2365,
+          "calls": 1
+        },
+        "face_alignment": {
+          "inclusive_ms": 9.9395,
+          "exclusive_ms": 9.9395,
+          "calls": 10
+        },
+        "embedding_preprocessing": {
+          "inclusive_ms": 2.6911,
+          "exclusive_ms": 2.6911,
+          "calls": 5
+        },
+        "recognizer_session_run": {
+          "inclusive_ms": 425.17900000000003,
+          "exclusive_ms": 425.17900000000003,
+          "calls": 5
+        },
+        "embedding_inference": {
+          "inclusive_ms": 425.4858,
+          "exclusive_ms": 0.30679999999999996,
+          "calls": 5
+        },
+        "embedding_normalization": {
+          "inclusive_ms": 0.5361,
+          "exclusive_ms": 0.5361,
+          "calls": 10
+        },
+        "similarity_calculation": {
+          "inclusive_ms": 4.5776,
+          "exclusive_ms": 4.5776,
+          "calls": 10
+        },
+        "ranking_and_decision": {
+          "inclusive_ms": 0.3494,
+          "exclusive_ms": 0.3494,
+          "calls": 10
+        },
+        "matching": {
+          "inclusive_ms": 5.4463,
+          "exclusive_ms": 0.5193,
+          "calls": 10
+        },
+        "duplicate_resolution": {
+          "inclusive_ms": 0.0136,
+          "exclusive_ms": 0.0136,
+          "calls": 1
+        },
+        "recognition": {
+          "inclusive_ms": 726.5648,
+          "exclusive_ms": 1.2459,
+          "calls": 1
+        },
+        "annotate": {
+          "inclusive_ms": 11.5024,
+          "exclusive_ms": 11.5024,
+          "calls": 1
+        },
+        "jpeg_encoding": {
+          "inclusive_ms": 10.2831,
+          "exclusive_ms": 10.2831,
+          "calls": 1
+        },
+        "jpeg_base64": {
+          "inclusive_ms": 0.2865,
+          "exclusive_ms": 0.2865,
+          "calls": 1
+        },
+        "upload_sha256": {
+          "inclusive_ms": 0.1701,
+          "exclusive_ms": 0.1701,
+          "calls": 1
+        },
+        "response_construction": {
+          "inclusive_ms": 0.0908,
+          "exclusive_ms": 0.0908,
+          "calls": 1
+        },
+        "upload_close": {
+          "inclusive_ms": 0.0147,
+          "exclusive_ms": 0.0147,
+          "calls": 1
+        },
+        "response_schema_serialization": {
+          "inclusive_ms": 1.4276,
+          "exclusive_ms": 1.4276,
+          "calls": 1
+        },
+        "json_render": {
+          "inclusive_ms": 1.0767,
+          "exclusive_ms": 1.0767,
+          "calls": 1
+        },
+        "asgi_send": {
+          "inclusive_ms": 1.3674,
+          "exclusive_ms": 1.3674,
+          "calls": 3
+        },
+        "request": {
+          "inclusive_ms": 764.2444,
+          "exclusive_ms": 5.2844,
+          "calls": 1
+        }
+      },
+      "digest": "27ecf097809968e7c1cced7f19a3689a4c8b0c97a90c6a9f20ef9927ee4efdc5"
+    },
+    {
+      "case": "group-08",
+      "phase": "warmup",
+      "client_ms": 865.2295,
+      "face_count": 10,
+      "backend_ms": 856.3429999994696,
+      "original_backend_residual_ms": 12.048299996422429,
+      "residual_less_new_spans_ms": 0.5803999964224289,
+      "timings": {
+        "post_lock_wait": {
+          "inclusive_ms": 0.006,
+          "exclusive_ms": 0.006,
+          "calls": 1
+        },
+        "asgi_receive": {
+          "inclusive_ms": 0.0065,
+          "exclusive_ms": 0.0065,
+          "calls": 1
+        },
+        "multipart": {
+          "inclusive_ms": 0.8317,
+          "exclusive_ms": 0.8252,
+          "calls": 1
+        },
+        "gallery_retrieval": {
+          "inclusive_ms": 0.0085,
+          "exclusive_ms": 0.0085,
+          "calls": 1
+        },
+        "image_decode": {
+          "inclusive_ms": 10.6241,
+          "exclusive_ms": 10.6241,
+          "calls": 1
+        },
+        "rgb_to_bgr": {
+          "inclusive_ms": 0.6155,
+          "exclusive_ms": 0.6155,
+          "calls": 1
+        },
+        "detector_resize": {
+          "inclusive_ms": 5.6664,
+          "exclusive_ms": 5.6664,
+          "calls": 1
+        },
+        "detector_padding": {
+          "inclusive_ms": 0.0174,
+          "exclusive_ms": 0.0174,
+          "calls": 1
+        },
+        "detector_blob": {
+          "inclusive_ms": 14.8382,
+          "exclusive_ms": 14.8382,
+          "calls": 1
+        },
+        "detector_inference": {
+          "inclusive_ms": 375.5732,
+          "exclusive_ms": 375.5732,
+          "calls": 1
+        },
+        "detector_box_decode": {
+          "inclusive_ms": 0.48800000000000004,
+          "exclusive_ms": 0.48800000000000004,
+          "calls": 3
+        },
+        "detector_landmark_decode": {
+          "inclusive_ms": 1.4035,
+          "exclusive_ms": 1.4035,
+          "calls": 3
+        },
+        "detector_nms": {
+          "inclusive_ms": 0.5737,
+          "exclusive_ms": 0.5737,
+          "calls": 1
+        },
+        "scrfd_adapter": {
+          "inclusive_ms": 395.9191,
+          "exclusive_ms": 3.0425,
+          "calls": 1
+        },
+        "landmark_and_box_mapping": {
+          "inclusive_ms": 0.423,
+          "exclusive_ms": 0.423,
+          "calls": 1
+        },
+        "detection": {
+          "inclusive_ms": 402.3159,
+          "exclusive_ms": 0.29,
+          "calls": 1
+        },
+        "face_alignment": {
+          "inclusive_ms": 7.7854,
+          "exclusive_ms": 7.7854,
+          "calls": 10
+        },
+        "embedding_preprocessing": {
+          "inclusive_ms": 1.8818000000000001,
+          "exclusive_ms": 1.8818000000000001,
+          "calls": 5
+        },
+        "recognizer_session_run": {
+          "inclusive_ms": 397.0678,
+          "exclusive_ms": 397.0678,
+          "calls": 5
+        },
+        "embedding_inference": {
+          "inclusive_ms": 397.34759999999994,
+          "exclusive_ms": 0.2798,
+          "calls": 5
+        },
+        "embedding_normalization": {
+          "inclusive_ms": 0.5363,
+          "exclusive_ms": 0.5363,
+          "calls": 10
+        },
+        "similarity_calculation": {
+          "inclusive_ms": 3.1445,
+          "exclusive_ms": 3.1445,
+          "calls": 10
+        },
+        "ranking_and_decision": {
+          "inclusive_ms": 0.2815,
+          "exclusive_ms": 0.2815,
+          "calls": 10
+        },
+        "matching": {
+          "inclusive_ms": 3.7997999999999994,
+          "exclusive_ms": 0.3738,
+          "calls": 10
+        },
+        "duplicate_resolution": {
+          "inclusive_ms": 0.0131,
+          "exclusive_ms": 0.0131,
+          "calls": 1
+        },
+        "recognition": {
+          "inclusive_ms": 814.7076,
+          "exclusive_ms": 1.0277,
+          "calls": 1
+        },
+        "annotate": {
+          "inclusive_ms": 10.565,
+          "exclusive_ms": 10.565,
+          "calls": 1
+        },
+        "jpeg_encoding": {
+          "inclusive_ms": 19.0617,
+          "exclusive_ms": 19.0617,
+          "calls": 1
+        },
+        "jpeg_base64": {
+          "inclusive_ms": 0.367,
+          "exclusive_ms": 0.367,
+          "calls": 1
+        },
+        "upload_sha256": {
+          "inclusive_ms": 0.1357,
+          "exclusive_ms": 0.1357,
+          "calls": 1
+        },
+        "response_construction": {
+          "inclusive_ms": 0.071,
+          "exclusive_ms": 0.071,
+          "calls": 1
+        },
+        "upload_close": {
+          "inclusive_ms": 0.0082,
+          "exclusive_ms": 0.0082,
+          "calls": 1
+        },
+        "response_schema_serialization": {
+          "inclusive_ms": 1.1927,
+          "exclusive_ms": 1.1927,
+          "calls": 1
+        },
+        "json_render": {
+          "inclusive_ms": 1.326,
+          "exclusive_ms": 1.326,
+          "calls": 1
+        },
+        "asgi_send": {
+          "inclusive_ms": 0.85,
+          "exclusive_ms": 0.85,
+          "calls": 3
+        },
+        "request": {
+          "inclusive_ms": 862.4725,
+          "exclusive_ms": 2.1018,
+          "calls": 1
+        }
+      },
+      "digest": "a57b59c4591bf04c86dd754ba5469cbd3d283a825968d4c1a67fede83681d29c"
+    },
+    {
+      "case": "portrait",
+      "phase": "warm",
+      "client_ms": 148.2311,
+      "face_count": 2,
+      "backend_ms": 141.52869999998074,
+      "original_backend_residual_ms": 1.7986999982895213,
+      "residual_less_new_spans_ms": 0.22059999828952148,
+      "timings": {
+        "post_lock_wait": {
+          "inclusive_ms": 0.0054,
+          "exclusive_ms": 0.0054,
+          "calls": 1
+        },
+        "asgi_receive": {
+          "inclusive_ms": 0.0069,
+          "exclusive_ms": 0.0069,
+          "calls": 1
+        },
+        "multipart": {
+          "inclusive_ms": 0.6329,
+          "exclusive_ms": 0.626,
+          "calls": 1
+        },
+        "gallery_retrieval": {
+          "inclusive_ms": 0.011,
+          "exclusive_ms": 0.011,
+          "calls": 1
+        },
+        "image_decode": {
+          "inclusive_ms": 1.2322,
+          "exclusive_ms": 1.2322,
+          "calls": 1
+        },
+        "rgb_to_bgr": {
+          "inclusive_ms": 0.0508,
+          "exclusive_ms": 0.0508,
+          "calls": 1
+        },
+        "detector_resize": {
+          "inclusive_ms": 0.0018,
+          "exclusive_ms": 0.0018,
+          "calls": 1
+        },
+        "detector_padding": {
+          "inclusive_ms": 0.0488,
+          "exclusive_ms": 0.0488,
+          "calls": 1
+        },
+        "detector_blob": {
+          "inclusive_ms": 0.959,
+          "exclusive_ms": 0.959,
+          "calls": 1
+        },
+        "detector_inference": {
+          "inclusive_ms": 36.7327,
+          "exclusive_ms": 36.7327,
+          "calls": 1
+        },
+        "detector_box_decode": {
+          "inclusive_ms": 0.2343,
+          "exclusive_ms": 0.2343,
+          "calls": 3
+        },
+        "detector_landmark_decode": {
+          "inclusive_ms": 0.436,
+          "exclusive_ms": 0.436,
+          "calls": 3
+        },
+        "detector_nms": {
+          "inclusive_ms": 0.1505,
+          "exclusive_ms": 0.1505,
+          "calls": 1
+        },
+        "scrfd_adapter": {
+          "inclusive_ms": 39.4168,
+          "exclusive_ms": 0.9043,
+          "calls": 1
+        },
+        "landmark_and_box_mapping": {
+          "inclusive_ms": 0.107,
+          "exclusive_ms": 0.107,
+          "calls": 1
+        },
+        "detection": {
+          "inclusive_ms": 39.6829,
+          "exclusive_ms": 0.1085,
+          "calls": 1
+        },
+        "face_alignment": {
+          "inclusive_ms": 1.9857,
+          "exclusive_ms": 1.9857,
+          "calls": 2
+        },
+        "embedding_preprocessing": {
+          "inclusive_ms": 0.661,
+          "exclusive_ms": 0.661,
+          "calls": 1
+        },
+        "recognizer_session_run": {
+          "inclusive_ms": 91.9118,
+          "exclusive_ms": 91.9118,
+          "calls": 1
+        },
+        "embedding_inference": {
+          "inclusive_ms": 91.9638,
+          "exclusive_ms": 0.052,
+          "calls": 1
+        },
+        "embedding_normalization": {
+          "inclusive_ms": 0.0809,
+          "exclusive_ms": 0.0809,
+          "calls": 2
+        },
+        "similarity_calculation": {
+          "inclusive_ms": 0.6459999999999999,
+          "exclusive_ms": 0.6459999999999999,
+          "calls": 2
+        },
+        "ranking_and_decision": {
+          "inclusive_ms": 0.0597,
+          "exclusive_ms": 0.0597,
+          "calls": 2
+        },
+        "matching": {
+          "inclusive_ms": 0.7896,
+          "exclusive_ms": 0.0839,
+          "calls": 2
+        },
+        "duplicate_resolution": {
+          "inclusive_ms": 0.0052,
+          "exclusive_ms": 0.0052,
+          "calls": 1
+        },
+        "recognition": {
+          "inclusive_ms": 135.4143,
+          "exclusive_ms": 0.2452,
+          "calls": 1
+        },
+        "annotate": {
+          "inclusive_ms": 1.7664,
+          "exclusive_ms": 1.7664,
+          "calls": 1
+        },
+        "jpeg_encoding": {
+          "inclusive_ms": 2.4678,
+          "exclusive_ms": 2.4678,
+          "calls": 1
+        },
+        "jpeg_base64": {
+          "inclusive_ms": 0.1738,
+          "exclusive_ms": 0.1738,
+          "calls": 1
+        },
+        "upload_sha256": {
+          "inclusive_ms": 0.2084,
+          "exclusive_ms": 0.2084,
+          "calls": 1
+        },
+        "response_construction": {
+          "inclusive_ms": 0.0705,
+          "exclusive_ms": 0.0705,
+          "calls": 1
+        },
+        "upload_close": {
+          "inclusive_ms": 0.0109,
+          "exclusive_ms": 0.0109,
+          "calls": 1
+        },
+        "response_schema_serialization": {
+          "inclusive_ms": 0.9121,
+          "exclusive_ms": 0.9121,
+          "calls": 1
+        },
+        "json_render": {
+          "inclusive_ms": 0.4351,
+          "exclusive_ms": 0.4351,
+          "calls": 1
+        },
+        "asgi_send": {
+          "inclusive_ms": 0.818,
+          "exclusive_ms": 0.818,
+          "calls": 3
+        },
+        "request": {
+          "inclusive_ms": 146.1552,
+          "exclusive_ms": 1.9456,
+          "calls": 1
+        }
+      },
+      "digest": "0531c008978c7bebd599ef34176609cb89540eccff9df45777cadc4e43e7bfa7"
+    },
+    {
+      "case": "group-00",
+      "phase": "warm",
+      "client_ms": 884.3978,
+      "face_count": 11,
+      "backend_ms": 873.1838000003336,
+      "original_backend_residual_ms": 11.061499996685598,
+      "residual_less_new_spans_ms": 0.6305999966855982,
+      "timings": {
+        "post_lock_wait": {
+          "inclusive_ms": 0.0053,
+          "exclusive_ms": 0.0053,
+          "calls": 1
+        },
+        "asgi_receive": {
+          "inclusive_ms": 0.0068,
+          "exclusive_ms": 0.0068,
+          "calls": 1
+        },
+        "multipart": {
+          "inclusive_ms": 0.6462,
+          "exclusive_ms": 0.6394,
+          "calls": 1
+        },
+        "gallery_retrieval": {
+          "inclusive_ms": 0.0076,
+          "exclusive_ms": 0.0076,
+          "calls": 1
+        },
+        "image_decode": {
+          "inclusive_ms": 9.6851,
+          "exclusive_ms": 9.6851,
+          "calls": 1
+        },
+        "rgb_to_bgr": {
+          "inclusive_ms": 0.3822,
+          "exclusive_ms": 0.3822,
+          "calls": 1
+        },
+        "detector_resize": {
+          "inclusive_ms": 7.3321,
+          "exclusive_ms": 7.3321,
+          "calls": 1
+        },
+        "detector_padding": {
+          "inclusive_ms": 0.0144,
+          "exclusive_ms": 0.0144,
+          "calls": 1
+        },
+        "detector_blob": {
+          "inclusive_ms": 13.3327,
+          "exclusive_ms": 13.3327,
+          "calls": 1
+        },
+        "detector_inference": {
+          "inclusive_ms": 354.4676,
+          "exclusive_ms": 354.4676,
+          "calls": 1
+        },
+        "detector_box_decode": {
+          "inclusive_ms": 0.5618000000000001,
+          "exclusive_ms": 0.5618000000000001,
+          "calls": 3
+        },
+        "detector_landmark_decode": {
+          "inclusive_ms": 1.3685,
+          "exclusive_ms": 1.3685,
+          "calls": 3
+        },
+        "detector_nms": {
+          "inclusive_ms": 0.4194,
+          "exclusive_ms": 0.4194,
+          "calls": 1
+        },
+        "scrfd_adapter": {
+          "inclusive_ms": 373.3844,
+          "exclusive_ms": 3.2344,
+          "calls": 1
+        },
+        "landmark_and_box_mapping": {
+          "inclusive_ms": 0.3167,
+          "exclusive_ms": 0.3167,
+          "calls": 1
+        },
+        "detection": {
+          "inclusive_ms": 381.2838,
+          "exclusive_ms": 0.2362,
+          "calls": 1
+        },
+        "face_alignment": {
+          "inclusive_ms": 10.766699999999998,
+          "exclusive_ms": 10.766699999999998,
+          "calls": 11
+        },
+        "embedding_preprocessing": {
+          "inclusive_ms": 2.2831,
+          "exclusive_ms": 2.2831,
+          "calls": 6
+        },
+        "recognizer_session_run": {
+          "inclusive_ms": 427.3981,
+          "exclusive_ms": 427.3981,
+          "calls": 6
+        },
+        "embedding_inference": {
+          "inclusive_ms": 427.813,
+          "exclusive_ms": 0.4149,
+          "calls": 6
+        },
+        "embedding_normalization": {
+          "inclusive_ms": 0.6575,
+          "exclusive_ms": 0.6575,
+          "calls": 11
+        },
+        "similarity_calculation": {
+          "inclusive_ms": 3.6669,
+          "exclusive_ms": 3.6669,
+          "calls": 11
+        },
+        "ranking_and_decision": {
+          "inclusive_ms": 0.30499999999999994,
+          "exclusive_ms": 0.30499999999999994,
+          "calls": 11
+        },
+        "matching": {
+          "inclusive_ms": 4.4139,
+          "exclusive_ms": 0.44199999999999995,
+          "calls": 11
+        },
+        "duplicate_resolution": {
+          "inclusive_ms": 0.0101,
+          "exclusive_ms": 0.0101,
+          "calls": 1
+        },
+        "recognition": {
+          "inclusive_ms": 828.4938,
+          "exclusive_ms": 1.2657,
+          "calls": 1
+        },
+        "annotate": {
+          "inclusive_ms": 12.0213,
+          "exclusive_ms": 12.0213,
+          "calls": 1
+        },
+        "jpeg_encoding": {
+          "inclusive_ms": 21.6428,
+          "exclusive_ms": 21.6428,
+          "calls": 1
+        },
+        "jpeg_base64": {
+          "inclusive_ms": 0.4138,
+          "exclusive_ms": 0.4138,
+          "calls": 1
+        },
+        "upload_sha256": {
+          "inclusive_ms": 0.2324,
+          "exclusive_ms": 0.2324,
+          "calls": 1
+        },
+        "response_construction": {
+          "inclusive_ms": 0.1135,
+          "exclusive_ms": 0.1135,
+          "calls": 1
+        },
+        "upload_close": {
+          "inclusive_ms": 0.0127,
+          "exclusive_ms": 0.0127,
+          "calls": 1
+        },
+        "response_schema_serialization": {
+          "inclusive_ms": 1.5075,
+          "exclusive_ms": 1.5075,
+          "calls": 1
+        },
+        "json_render": {
+          "inclusive_ms": 1.5233,
+          "exclusive_ms": 1.5233,
+          "calls": 1
+        },
+        "asgi_send": {
+          "inclusive_ms": 1.2602,
+          "exclusive_ms": 1.2602,
+          "calls": 3
+        },
+        "request": {
+          "inclusive_ms": 881.3017,
+          "exclusive_ms": 3.354,
+          "calls": 1
+        }
+      },
+      "digest": "a8b388745971213edcc047dd4f34cef08f70ce62438050c206bee10abfc96f09"
+    },
+    {
+      "case": "group-04",
+      "phase": "warm",
+      "client_ms": 730.296,
+      "face_count": 10,
+      "backend_ms": 722.3301999993055,
+      "original_backend_residual_ms": 6.484599998657359,
+      "residual_less_new_spans_ms": null,
+      "timings": null,
+      "digest": "27ecf097809968e7c1cced7f19a3689a4c8b0c97a90c6a9f20ef9927ee4efdc5"
+    },
+    {
+      "case": "group-08",
+      "phase": "warm",
+      "client_ms": 841.4826,
+      "face_count": 10,
+      "backend_ms": 832.9432999998971,
+      "original_backend_residual_ms": 9.845100003076368,
+      "residual_less_new_spans_ms": 0.5980000030763701,
+      "timings": {
+        "post_lock_wait": {
+          "inclusive_ms": 0.0043,
+          "exclusive_ms": 0.0043,
+          "calls": 1
+        },
+        "asgi_receive": {
+          "inclusive_ms": 0.0058,
+          "exclusive_ms": 0.0058,
+          "calls": 1
+        },
+        "multipart": {
+          "inclusive_ms": 0.7265,
+          "exclusive_ms": 0.7207,
+          "calls": 1
+        },
+        "gallery_retrieval": {
+          "inclusive_ms": 0.008,
+          "exclusive_ms": 0.008,
+          "calls": 1
+        },
+        "image_decode": {
+          "inclusive_ms": 8.6043,
+          "exclusive_ms": 8.6043,
+          "calls": 1
+        },
+        "rgb_to_bgr": {
+          "inclusive_ms": 0.4014,
+          "exclusive_ms": 0.4014,
+          "calls": 1
+        },
+        "detector_resize": {
+          "inclusive_ms": 4.3586,
+          "exclusive_ms": 4.3586,
+          "calls": 1
+        },
+        "detector_padding": {
+          "inclusive_ms": 0.0138,
+          "exclusive_ms": 0.0138,
+          "calls": 1
+        },
+        "detector_blob": {
+          "inclusive_ms": 15.0557,
+          "exclusive_ms": 15.0557,
+          "calls": 1
+        },
+        "detector_inference": {
+          "inclusive_ms": 355.6481,
+          "exclusive_ms": 355.6481,
+          "calls": 1
+        },
+        "detector_box_decode": {
+          "inclusive_ms": 0.5861999999999999,
+          "exclusive_ms": 0.5861999999999999,
+          "calls": 3
+        },
+        "detector_landmark_decode": {
+          "inclusive_ms": 1.7213,
+          "exclusive_ms": 1.7213,
+          "calls": 3
+        },
+        "detector_nms": {
+          "inclusive_ms": 0.7774,
+          "exclusive_ms": 0.7774,
+          "calls": 1
+        },
+        "scrfd_adapter": {
+          "inclusive_ms": 377.0655,
+          "exclusive_ms": 3.2768,
+          "calls": 1
+        },
+        "landmark_and_box_mapping": {
+          "inclusive_ms": 0.347,
+          "exclusive_ms": 0.347,
+          "calls": 1
+        },
+        "detection": {
+          "inclusive_ms": 382.0378,
+          "exclusive_ms": 0.2529,
+          "calls": 1
+        },
+        "face_alignment": {
+          "inclusive_ms": 8.634200000000002,
+          "exclusive_ms": 8.634200000000002,
+          "calls": 10
+        },
+        "embedding_preprocessing": {
+          "inclusive_ms": 2.2828,
+          "exclusive_ms": 2.2828,
+          "calls": 5
+        },
+        "recognizer_session_run": {
+          "inclusive_ms": 383.57460000000003,
+          "exclusive_ms": 383.57460000000003,
+          "calls": 5
+        },
+        "embedding_inference": {
+          "inclusive_ms": 383.85659999999996,
+          "exclusive_ms": 0.28200000000000003,
+          "calls": 5
+        },
+        "embedding_normalization": {
+          "inclusive_ms": 0.4671,
+          "exclusive_ms": 0.4671,
+          "calls": 10
+        },
+        "similarity_calculation": {
+          "inclusive_ms": 3.5077999999999996,
+          "exclusive_ms": 3.5077999999999996,
+          "calls": 10
+        },
+        "ranking_and_decision": {
+          "inclusive_ms": 0.2772,
+          "exclusive_ms": 0.2772,
+          "calls": 10
+        },
+        "matching": {
+          "inclusive_ms": 4.1915000000000004,
+          "exclusive_ms": 0.40650000000000003,
+          "calls": 10
+        },
+        "duplicate_resolution": {
+          "inclusive_ms": 0.0156,
+          "exclusive_ms": 0.0156,
+          "calls": 1
+        },
+        "recognition": {
+          "inclusive_ms": 782.5583,
+          "exclusive_ms": 1.0727,
+          "calls": 1
+        },
+        "annotate": {
+          "inclusive_ms": 17.6156,
+          "exclusive_ms": 17.6156,
+          "calls": 1
+        },
+        "jpeg_encoding": {
+          "inclusive_ms": 22.9733,
+          "exclusive_ms": 22.9733,
+          "calls": 1
+        },
+        "jpeg_base64": {
+          "inclusive_ms": 0.3746,
+          "exclusive_ms": 0.3746,
+          "calls": 1
+        },
+        "upload_sha256": {
+          "inclusive_ms": 0.1444,
+          "exclusive_ms": 0.1444,
+          "calls": 1
+        },
+        "response_construction": {
+          "inclusive_ms": 0.0734,
+          "exclusive_ms": 0.0734,
+          "calls": 1
+        },
+        "upload_close": {
+          "inclusive_ms": 0.0108,
+          "exclusive_ms": 0.0108,
+          "calls": 1
+        },
+        "response_schema_serialization": {
+          "inclusive_ms": 1.045,
+          "exclusive_ms": 1.045,
+          "calls": 1
+        },
+        "json_render": {
+          "inclusive_ms": 0.7977,
+          "exclusive_ms": 0.7977,
+          "calls": 1
+        },
+        "asgi_send": {
+          "inclusive_ms": 0.8131,
+          "exclusive_ms": 0.8131,
+          "calls": 3
+        },
+        "request": {
+          "inclusive_ms": 837.9036,
+          "exclusive_ms": 1.7529,
+          "calls": 1
+        }
+      },
+      "digest": "a57b59c4591bf04c86dd754ba5469cbd3d283a825968d4c1a67fede83681d29c"
+    },
+    {
+      "case": "portrait",
+      "phase": "warm",
+      "client_ms": 140.9128,
+      "face_count": 2,
+      "backend_ms": 133.41229999969073,
+      "original_backend_residual_ms": 1.5318000014303834,
+      "residual_less_new_spans_ms": 0.1893000014303834,
+      "timings": {
+        "post_lock_wait": {
+          "inclusive_ms": 0.0059,
+          "exclusive_ms": 0.0059,
+          "calls": 1
+        },
+        "asgi_receive": {
+          "inclusive_ms": 0.0076,
+          "exclusive_ms": 0.0076,
+          "calls": 1
+        },
+        "multipart": {
+          "inclusive_ms": 0.6756,
+          "exclusive_ms": 0.668,
+          "calls": 1
+        },
+        "gallery_retrieval": {
+          "inclusive_ms": 0.0074,
+          "exclusive_ms": 0.0074,
+          "calls": 1
+        },
+        "image_decode": {
+          "inclusive_ms": 1.1362,
+          "exclusive_ms": 1.1362,
+          "calls": 1
+        },
+        "rgb_to_bgr": {
+          "inclusive_ms": 0.0387,
+          "exclusive_ms": 0.0387,
+          "calls": 1
+        },
+        "detector_resize": {
+          "inclusive_ms": 0.0015,
+          "exclusive_ms": 0.0015,
+          "calls": 1
+        },
+        "detector_padding": {
+          "inclusive_ms": 0.0715,
+          "exclusive_ms": 0.0715,
+          "calls": 1
+        },
+        "detector_blob": {
+          "inclusive_ms": 1.3285,
+          "exclusive_ms": 1.3285,
+          "calls": 1
+        },
+        "detector_inference": {
+          "inclusive_ms": 46.4853,
+          "exclusive_ms": 46.4853,
+          "calls": 1
+        },
+        "detector_box_decode": {
+          "inclusive_ms": 0.20709999999999998,
+          "exclusive_ms": 0.20709999999999998,
+          "calls": 3
+        },
+        "detector_landmark_decode": {
+          "inclusive_ms": 0.3012,
+          "exclusive_ms": 0.3012,
+          "calls": 3
+        },
+        "detector_nms": {
+          "inclusive_ms": 0.2329,
+          "exclusive_ms": 0.2329,
+          "calls": 1
+        },
+        "scrfd_adapter": {
+          "inclusive_ms": 49.3498,
+          "exclusive_ms": 0.7948,
+          "calls": 1
+        },
+        "landmark_and_box_mapping": {
+          "inclusive_ms": 0.1166,
+          "exclusive_ms": 0.1166,
+          "calls": 1
+        },
+        "detection": {
+          "inclusive_ms": 49.6559,
+          "exclusive_ms": 0.1165,
+          "calls": 1
+        },
+        "face_alignment": {
+          "inclusive_ms": 1.4306,
+          "exclusive_ms": 1.4306,
+          "calls": 2
+        },
+        "embedding_preprocessing": {
+          "inclusive_ms": 0.3871,
+          "exclusive_ms": 0.3871,
+          "calls": 1
+        },
+        "recognizer_session_run": {
+          "inclusive_ms": 74.8807,
+          "exclusive_ms": 74.8807,
+          "calls": 1
+        },
+        "embedding_inference": {
+          "inclusive_ms": 74.9321,
+          "exclusive_ms": 0.0514,
+          "calls": 1
+        },
+        "embedding_normalization": {
+          "inclusive_ms": 0.0943,
+          "exclusive_ms": 0.0943,
+          "calls": 2
+        },
+        "similarity_calculation": {
+          "inclusive_ms": 0.5546,
+          "exclusive_ms": 0.5546,
+          "calls": 2
+        },
+        "ranking_and_decision": {
+          "inclusive_ms": 0.0508,
+          "exclusive_ms": 0.0508,
+          "calls": 2
+        },
+        "matching": {
+          "inclusive_ms": 0.6753,
+          "exclusive_ms": 0.06989999999999999,
+          "calls": 2
+        },
+        "duplicate_resolution": {
+          "inclusive_ms": 0.0067,
+          "exclusive_ms": 0.0067,
+          "calls": 1
+        },
+        "recognition": {
+          "inclusive_ms": 127.4122,
+          "exclusive_ms": 0.2302,
+          "calls": 1
+        },
+        "annotate": {
+          "inclusive_ms": 1.8707,
+          "exclusive_ms": 1.8707,
+          "calls": 1
+        },
+        "jpeg_encoding": {
+          "inclusive_ms": 2.5436,
+          "exclusive_ms": 2.5436,
+          "calls": 1
+        },
+        "jpeg_base64": {
+          "inclusive_ms": 0.1549,
+          "exclusive_ms": 0.1549,
+          "calls": 1
+        },
+        "upload_sha256": {
+          "inclusive_ms": 0.091,
+          "exclusive_ms": 0.091,
+          "calls": 1
+        },
+        "response_construction": {
+          "inclusive_ms": 0.0625,
+          "exclusive_ms": 0.0625,
+          "calls": 1
+        },
+        "upload_close": {
+          "inclusive_ms": 0.009,
+          "exclusive_ms": 0.009,
+          "calls": 1
+        },
+        "response_schema_serialization": {
+          "inclusive_ms": 0.7947,
+          "exclusive_ms": 0.7947,
+          "calls": 1
+        },
+        "json_render": {
+          "inclusive_ms": 0.4878,
+          "exclusive_ms": 0.4878,
+          "calls": 1
+        },
+        "asgi_send": {
+          "inclusive_ms": 1.0742,
+          "exclusive_ms": 1.0742,
+          "calls": 3
+        },
+        "request": {
+          "inclusive_ms": 138.6925,
+          "exclusive_ms": 2.3281,
+          "calls": 1
+        }
+      },
+      "digest": "0531c008978c7bebd599ef34176609cb89540eccff9df45777cadc4e43e7bfa7"
+    },
+    {
+      "case": "group-00",
+      "phase": "warm",
+      "client_ms": 986.5016,
+      "face_count": 11,
+      "backend_ms": 976.6803000002255,
+      "original_backend_residual_ms": 9.713700002976111,
+      "residual_less_new_spans_ms": 0.6942000029761122,
+      "timings": {
+        "post_lock_wait": {
+          "inclusive_ms": 0.0068,
+          "exclusive_ms": 0.0068,
+          "calls": 1
+        },
+        "asgi_receive": {
+          "inclusive_ms": 0.0083,
+          "exclusive_ms": 0.0083,
+          "calls": 1
+        },
+        "multipart": {
+          "inclusive_ms": 0.7485,
+          "exclusive_ms": 0.7402,
+          "calls": 1
+        },
+        "gallery_retrieval": {
+          "inclusive_ms": 0.0098,
+          "exclusive_ms": 0.0098,
+          "calls": 1
+        },
+        "image_decode": {
+          "inclusive_ms": 8.3221,
+          "exclusive_ms": 8.3221,
+          "calls": 1
+        },
+        "rgb_to_bgr": {
+          "inclusive_ms": 0.4043,
+          "exclusive_ms": 0.4043,
+          "calls": 1
+        },
+        "detector_resize": {
+          "inclusive_ms": 9.5318,
+          "exclusive_ms": 9.5318,
+          "calls": 1
+        },
+        "detector_padding": {
+          "inclusive_ms": 0.0171,
+          "exclusive_ms": 0.0171,
+          "calls": 1
+        },
+        "detector_blob": {
+          "inclusive_ms": 14.8012,
+          "exclusive_ms": 14.8012,
+          "calls": 1
+        },
+        "detector_inference": {
+          "inclusive_ms": 387.5752,
+          "exclusive_ms": 387.5752,
+          "calls": 1
+        },
+        "detector_box_decode": {
+          "inclusive_ms": 0.7867999999999999,
+          "exclusive_ms": 0.7867999999999999,
+          "calls": 3
+        },
+        "detector_landmark_decode": {
+          "inclusive_ms": 1.7176999999999998,
+          "exclusive_ms": 1.7176999999999998,
+          "calls": 3
+        },
+        "detector_nms": {
+          "inclusive_ms": 0.6589,
+          "exclusive_ms": 0.6589,
+          "calls": 1
+        },
+        "scrfd_adapter": {
+          "inclusive_ms": 409.5376,
+          "exclusive_ms": 3.9978,
+          "calls": 1
+        },
+        "landmark_and_box_mapping": {
+          "inclusive_ms": 0.4341,
+          "exclusive_ms": 0.4341,
+          "calls": 1
+        },
+        "detection": {
+          "inclusive_ms": 419.8196,
+          "exclusive_ms": 0.299,
+          "calls": 1
+        },
+        "face_alignment": {
+          "inclusive_ms": 9.0259,
+          "exclusive_ms": 9.0259,
+          "calls": 11
+        },
+        "embedding_preprocessing": {
+          "inclusive_ms": 2.4952,
+          "exclusive_ms": 2.4952,
+          "calls": 6
+        },
+        "recognizer_session_run": {
+          "inclusive_ms": 486.93260000000004,
+          "exclusive_ms": 486.93260000000004,
+          "calls": 6
+        },
+        "embedding_inference": {
+          "inclusive_ms": 487.2618,
+          "exclusive_ms": 0.3292,
+          "calls": 6
+        },
+        "embedding_normalization": {
+          "inclusive_ms": 0.7023000000000001,
+          "exclusive_ms": 0.7023000000000001,
+          "calls": 11
+        },
+        "similarity_calculation": {
+          "inclusive_ms": 4.0798,
+          "exclusive_ms": 4.0798,
+          "calls": 11
+        },
+        "ranking_and_decision": {
+          "inclusive_ms": 0.33980000000000005,
+          "exclusive_ms": 0.33980000000000005,
+          "calls": 11
+        },
+        "matching": {
+          "inclusive_ms": 4.9182,
+          "exclusive_ms": 0.49860000000000004,
+          "calls": 11
+        },
+        "duplicate_resolution": {
+          "inclusive_ms": 0.0156,
+          "exclusive_ms": 0.0156,
+          "calls": 1
+        },
+        "recognition": {
+          "inclusive_ms": 925.667,
+          "exclusive_ms": 1.4284,
+          "calls": 1
+        },
+        "annotate": {
+          "inclusive_ms": 18.1717,
+          "exclusive_ms": 18.1717,
+          "calls": 1
+        },
+        "jpeg_encoding": {
+          "inclusive_ms": 23.2546,
+          "exclusive_ms": 23.2546,
+          "calls": 1
+        },
+        "jpeg_base64": {
+          "inclusive_ms": 0.3817,
+          "exclusive_ms": 0.3817,
+          "calls": 1
+        },
+        "upload_sha256": {
+          "inclusive_ms": 0.1775,
+          "exclusive_ms": 0.1775,
+          "calls": 1
+        },
+        "response_construction": {
+          "inclusive_ms": 0.0902,
+          "exclusive_ms": 0.0902,
+          "calls": 1
+        },
+        "upload_close": {
+          "inclusive_ms": 0.0108,
+          "exclusive_ms": 0.0108,
+          "calls": 1
+        },
+        "response_schema_serialization": {
+          "inclusive_ms": 1.6891,
+          "exclusive_ms": 1.6891,
+          "calls": 1
+        },
+        "json_render": {
+          "inclusive_ms": 1.7475,
+          "exclusive_ms": 1.7475,
+          "calls": 1
+        },
+        "asgi_send": {
+          "inclusive_ms": 0.8606,
+          "exclusive_ms": 0.8606,
+          "calls": 3
+        },
+        "request": {
+          "inclusive_ms": 983.8006,
+          "exclusive_ms": 2.2584,
+          "calls": 1
+        }
+      },
+      "digest": "a8b388745971213edcc047dd4f34cef08f70ce62438050c206bee10abfc96f09"
+    },
+    {
+      "case": "group-04",
+      "phase": "warm",
+      "client_ms": 868.1749,
+      "face_count": 10,
+      "backend_ms": 860.5311999999685,
+      "original_backend_residual_ms": 4.810999997971521,
+      "residual_less_new_spans_ms": null,
+      "timings": null,
+      "digest": "27ecf097809968e7c1cced7f19a3689a4c8b0c97a90c6a9f20ef9927ee4efdc5"
+    },
+    {
+      "case": "group-08",
+      "phase": "warm",
+      "client_ms": 1050.2893,
+      "face_count": 10,
+      "backend_ms": 1038.6208999998416,
+      "original_backend_residual_ms": 13.910600002418505,
+      "residual_less_new_spans_ms": 0.6947000024185055,
+      "timings": {
+        "post_lock_wait": {
+          "inclusive_ms": 0.0078,
+          "exclusive_ms": 0.0078,
+          "calls": 1
+        },
+        "asgi_receive": {
+          "inclusive_ms": 0.0125,
+          "exclusive_ms": 0.0125,
+          "calls": 1
+        },
+        "multipart": {
+          "inclusive_ms": 1.1481,
+          "exclusive_ms": 1.1356,
+          "calls": 1
+        },
+        "gallery_retrieval": {
+          "inclusive_ms": 0.0094,
+          "exclusive_ms": 0.0094,
+          "calls": 1
+        },
+        "image_decode": {
+          "inclusive_ms": 12.4542,
+          "exclusive_ms": 12.4542,
+          "calls": 1
+        },
+        "rgb_to_bgr": {
+          "inclusive_ms": 0.4232,
+          "exclusive_ms": 0.4232,
+          "calls": 1
+        },
+        "detector_resize": {
+          "inclusive_ms": 7.0366,
+          "exclusive_ms": 7.0366,
+          "calls": 1
+        },
+        "detector_padding": {
+          "inclusive_ms": 0.0178,
+          "exclusive_ms": 0.0178,
+          "calls": 1
+        },
+        "detector_blob": {
+          "inclusive_ms": 18.6745,
+          "exclusive_ms": 18.6745,
+          "calls": 1
+        },
+        "detector_inference": {
+          "inclusive_ms": 411.5365,
+          "exclusive_ms": 411.5365,
+          "calls": 1
+        },
+        "detector_box_decode": {
+          "inclusive_ms": 0.8596,
+          "exclusive_ms": 0.8596,
+          "calls": 3
+        },
+        "detector_landmark_decode": {
+          "inclusive_ms": 2.3495,
+          "exclusive_ms": 2.3495,
+          "calls": 3
+        },
+        "detector_nms": {
+          "inclusive_ms": 0.9967,
+          "exclusive_ms": 0.9967,
+          "calls": 1
+        },
+        "scrfd_adapter": {
+          "inclusive_ms": 438.8518,
+          "exclusive_ms": 4.435,
+          "calls": 1
+        },
+        "landmark_and_box_mapping": {
+          "inclusive_ms": 0.5516,
+          "exclusive_ms": 0.5516,
+          "calls": 1
+        },
+        "detection": {
+          "inclusive_ms": 446.8021,
+          "exclusive_ms": 0.3443,
+          "calls": 1
+        },
+        "face_alignment": {
+          "inclusive_ms": 14.275100000000002,
+          "exclusive_ms": 14.275100000000002,
+          "calls": 10
+        },
+        "embedding_preprocessing": {
+          "inclusive_ms": 2.3023,
+          "exclusive_ms": 2.3023,
+          "calls": 5
+        },
+        "recognizer_session_run": {
+          "inclusive_ms": 487.03470000000004,
+          "exclusive_ms": 487.03470000000004,
+          "calls": 5
+        },
+        "embedding_inference": {
+          "inclusive_ms": 487.339,
+          "exclusive_ms": 0.3043,
+          "calls": 5
+        },
+        "embedding_normalization": {
+          "inclusive_ms": 0.5282000000000001,
+          "exclusive_ms": 0.5282000000000001,
+          "calls": 10
+        },
+        "similarity_calculation": {
+          "inclusive_ms": 3.5648000000000004,
+          "exclusive_ms": 3.5648000000000004,
+          "calls": 10
+        },
+        "ranking_and_decision": {
+          "inclusive_ms": 0.296,
+          "exclusive_ms": 0.296,
+          "calls": 10
+        },
+        "matching": {
+          "inclusive_ms": 4.2722999999999995,
+          "exclusive_ms": 0.4115,
+          "calls": 10
+        },
+        "duplicate_resolution": {
+          "inclusive_ms": 0.0147,
+          "exclusive_ms": 0.0147,
+          "calls": 1
+        },
+        "recognition": {
+          "inclusive_ms": 956.911,
+          "exclusive_ms": 1.3773,
+          "calls": 1
+        },
+        "annotate": {
+          "inclusive_ms": 20.4875,
+          "exclusive_ms": 20.4875,
+          "calls": 1
+        },
+        "jpeg_encoding": {
+          "inclusive_ms": 47.3314,
+          "exclusive_ms": 47.3314,
+          "calls": 1
+        },
+        "jpeg_base64": {
+          "inclusive_ms": 0.4522,
+          "exclusive_ms": 0.4522,
+          "calls": 1
+        },
+        "upload_sha256": {
+          "inclusive_ms": 0.2042,
+          "exclusive_ms": 0.2042,
+          "calls": 1
+        },
+        "response_construction": {
+          "inclusive_ms": 0.1102,
+          "exclusive_ms": 0.1102,
+          "calls": 1
+        },
+        "upload_close": {
+          "inclusive_ms": 0.0141,
+          "exclusive_ms": 0.0141,
+          "calls": 1
+        },
+        "response_schema_serialization": {
+          "inclusive_ms": 1.9006,
+          "exclusive_ms": 1.9006,
+          "calls": 1
+        },
+        "json_render": {
+          "inclusive_ms": 1.4271,
+          "exclusive_ms": 1.4271,
+          "calls": 1
+        },
+        "asgi_send": {
+          "inclusive_ms": 0.9742999999999999,
+          "exclusive_ms": 0.9742999999999999,
+          "calls": 3
+        },
+        "request": {
+          "inclusive_ms": 1046.6417,
+          "exclusive_ms": 2.7864,
+          "calls": 1
+        }
+      },
+      "digest": "a57b59c4591bf04c86dd754ba5469cbd3d283a825968d4c1a67fede83681d29c"
+    },
+    {
+      "case": "portrait",
+      "phase": "warm",
+      "client_ms": 278.506,
+      "face_count": 2,
+      "backend_ms": 270.51570000003267,
+      "original_backend_residual_ms": 1.9942999988415977,
+      "residual_less_new_spans_ms": 0.23439999884159746,
+      "timings": {
+        "post_lock_wait": {
+          "inclusive_ms": 0.0072,
+          "exclusive_ms": 0.0072,
+          "calls": 1
+        },
+        "asgi_receive": {
+          "inclusive_ms": 0.5703,
+          "exclusive_ms": 0.5703,
+          "calls": 1
+        },
+        "multipart": {
+          "inclusive_ms": 1.1817,
+          "exclusive_ms": 0.6114,
+          "calls": 1
+        },
+        "gallery_retrieval": {
+          "inclusive_ms": 0.0102,
+          "exclusive_ms": 0.0102,
+          "calls": 1
+        },
+        "image_decode": {
+          "inclusive_ms": 1.4273,
+          "exclusive_ms": 1.4273,
+          "calls": 1
+        },
+        "rgb_to_bgr": {
+          "inclusive_ms": 0.0617,
+          "exclusive_ms": 0.0617,
+          "calls": 1
+        },
+        "detector_resize": {
+          "inclusive_ms": 0.0025,
+          "exclusive_ms": 0.0025,
+          "calls": 1
+        },
+        "detector_padding": {
+          "inclusive_ms": 0.1097,
+          "exclusive_ms": 0.1097,
+          "calls": 1
+        },
+        "detector_blob": {
+          "inclusive_ms": 1.5038,
+          "exclusive_ms": 1.5038,
+          "calls": 1
+        },
+        "detector_inference": {
+          "inclusive_ms": 55.0002,
+          "exclusive_ms": 55.0002,
+          "calls": 1
+        },
+        "detector_box_decode": {
+          "inclusive_ms": 0.2452,
+          "exclusive_ms": 0.2452,
+          "calls": 3
+        },
+        "detector_landmark_decode": {
+          "inclusive_ms": 0.28090000000000004,
+          "exclusive_ms": 0.28090000000000004,
+          "calls": 3
+        },
+        "detector_nms": {
+          "inclusive_ms": 0.1741,
+          "exclusive_ms": 0.1741,
+          "calls": 1
+        },
+        "scrfd_adapter": {
+          "inclusive_ms": 58.0822,
+          "exclusive_ms": 0.878,
+          "calls": 1
+        },
+        "landmark_and_box_mapping": {
+          "inclusive_ms": 0.1186,
+          "exclusive_ms": 0.1186,
+          "calls": 1
+        },
+        "detection": {
+          "inclusive_ms": 58.4653,
+          "exclusive_ms": 0.1523,
+          "calls": 1
+        },
+        "face_alignment": {
+          "inclusive_ms": 1.5625,
+          "exclusive_ms": 1.5625,
+          "calls": 2
+        },
+        "embedding_preprocessing": {
+          "inclusive_ms": 0.4304,
+          "exclusive_ms": 0.4304,
+          "calls": 1
+        },
+        "recognizer_session_run": {
+          "inclusive_ms": 200.8511,
+          "exclusive_ms": 200.8511,
+          "calls": 1
+        },
+        "embedding_inference": {
+          "inclusive_ms": 200.9087,
+          "exclusive_ms": 0.0576,
+          "calls": 1
+        },
+        "embedding_normalization": {
+          "inclusive_ms": 0.1293,
+          "exclusive_ms": 0.1293,
+          "calls": 2
+        },
+        "similarity_calculation": {
+          "inclusive_ms": 0.7403,
+          "exclusive_ms": 0.7403,
+          "calls": 2
+        },
+        "ranking_and_decision": {
+          "inclusive_ms": 0.0719,
+          "exclusive_ms": 0.0719,
+          "calls": 2
+        },
+        "matching": {
+          "inclusive_ms": 0.9242,
+          "exclusive_ms": 0.112,
+          "calls": 2
+        },
+        "duplicate_resolution": {
+          "inclusive_ms": 0.0058,
+          "exclusive_ms": 0.0058,
+          "calls": 1
+        },
+        "recognition": {
+          "inclusive_ms": 262.7097,
+          "exclusive_ms": 0.2835,
+          "calls": 1
+        },
+        "annotate": {
+          "inclusive_ms": 2.5051,
+          "exclusive_ms": 2.5051,
+          "calls": 1
+        },
+        "jpeg_encoding": {
+          "inclusive_ms": 3.2072,
+          "exclusive_ms": 3.2072,
+          "calls": 1
+        },
+        "jpeg_base64": {
+          "inclusive_ms": 0.1902,
+          "exclusive_ms": 0.1902,
+          "calls": 1
+        },
+        "upload_sha256": {
+          "inclusive_ms": 0.1632,
+          "exclusive_ms": 0.1632,
+          "calls": 1
+        },
+        "response_construction": {
+          "inclusive_ms": 0.0917,
+          "exclusive_ms": 0.0917,
+          "calls": 1
+        },
+        "upload_close": {
+          "inclusive_ms": 0.013,
+          "exclusive_ms": 0.013,
+          "calls": 1
+        },
+        "response_schema_serialization": {
+          "inclusive_ms": 0.7723,
+          "exclusive_ms": 0.7723,
+          "calls": 1
+        },
+        "json_render": {
+          "inclusive_ms": 0.5681,
+          "exclusive_ms": 0.5681,
+          "calls": 1
+        },
+        "asgi_send": {
+          "inclusive_ms": 0.9157,
+          "exclusive_ms": 0.9157,
+          "calls": 3
+        },
+        "request": {
+          "inclusive_ms": 276.0976,
+          "exclusive_ms": 2.2733,
+          "calls": 1
+        }
+      },
+      "digest": "0531c008978c7bebd599ef34176609cb89540eccff9df45777cadc4e43e7bfa7"
+    },
+    {
+      "case": "group-00",
+      "phase": "warm",
+      "client_ms": 1059.3732,
+      "face_count": 11,
+      "backend_ms": 1050.4792000001544,
+      "original_backend_residual_ms": 9.316999996372033,
+      "residual_less_new_spans_ms": 0.742699996372032,
+      "timings": {
+        "post_lock_wait": {
+          "inclusive_ms": 0.005,
+          "exclusive_ms": 0.005,
+          "calls": 1
+        },
+        "asgi_receive": {
+          "inclusive_ms": 0.0062,
+          "exclusive_ms": 0.0062,
+          "calls": 1
+        },
+        "multipart": {
+          "inclusive_ms": 0.6308,
+          "exclusive_ms": 0.6246,
+          "calls": 1
+        },
+        "gallery_retrieval": {
+          "inclusive_ms": 0.0079,
+          "exclusive_ms": 0.0079,
+          "calls": 1
+        },
+        "image_decode": {
+          "inclusive_ms": 7.9466,
+          "exclusive_ms": 7.9466,
+          "calls": 1
+        },
+        "rgb_to_bgr": {
+          "inclusive_ms": 0.3188,
+          "exclusive_ms": 0.3188,
+          "calls": 1
+        },
+        "detector_resize": {
+          "inclusive_ms": 8.8408,
+          "exclusive_ms": 8.8408,
+          "calls": 1
+        },
+        "detector_padding": {
+          "inclusive_ms": 0.0174,
+          "exclusive_ms": 0.0174,
+          "calls": 1
+        },
+        "detector_blob": {
+          "inclusive_ms": 14.6307,
+          "exclusive_ms": 14.6307,
+          "calls": 1
+        },
+        "detector_inference": {
+          "inclusive_ms": 432.3917,
+          "exclusive_ms": 432.3917,
+          "calls": 1
+        },
+        "detector_box_decode": {
+          "inclusive_ms": 0.7020000000000001,
+          "exclusive_ms": 0.7020000000000001,
+          "calls": 3
+        },
+        "detector_landmark_decode": {
+          "inclusive_ms": 1.5705,
+          "exclusive_ms": 1.5705,
+          "calls": 3
+        },
+        "detector_nms": {
+          "inclusive_ms": 0.8334,
+          "exclusive_ms": 0.8334,
+          "calls": 1
+        },
+        "scrfd_adapter": {
+          "inclusive_ms": 458.023,
+          "exclusive_ms": 7.8947,
+          "calls": 1
+        },
+        "landmark_and_box_mapping": {
+          "inclusive_ms": 0.6372,
+          "exclusive_ms": 0.6372,
+          "calls": 1
+        },
+        "detection": {
+          "inclusive_ms": 467.9043,
+          "exclusive_ms": 0.3859,
+          "calls": 1
+        },
+        "face_alignment": {
+          "inclusive_ms": 10.0914,
+          "exclusive_ms": 10.0914,
+          "calls": 11
+        },
+        "embedding_preprocessing": {
+          "inclusive_ms": 2.5464,
+          "exclusive_ms": 2.5464,
+          "calls": 6
+        },
+        "recognizer_session_run": {
+          "inclusive_ms": 507.0542,
+          "exclusive_ms": 507.0542,
+          "calls": 6
+        },
+        "embedding_inference": {
+          "inclusive_ms": 507.4724999999999,
+          "exclusive_ms": 0.4183,
+          "calls": 6
+        },
+        "embedding_normalization": {
+          "inclusive_ms": 1.1140999999999999,
+          "exclusive_ms": 1.1140999999999999,
+          "calls": 11
+        },
+        "similarity_calculation": {
+          "inclusive_ms": 3.7282,
+          "exclusive_ms": 3.7282,
+          "calls": 11
+        },
+        "ranking_and_decision": {
+          "inclusive_ms": 0.31700000000000006,
+          "exclusive_ms": 0.31700000000000006,
+          "calls": 11
+        },
+        "matching": {
+          "inclusive_ms": 4.4686,
+          "exclusive_ms": 0.4234,
+          "calls": 11
+        },
+        "duplicate_resolution": {
+          "inclusive_ms": 0.0146,
+          "exclusive_ms": 0.0146,
+          "calls": 1
+        },
+        "recognition": {
+          "inclusive_ms": 995.1231,
+          "exclusive_ms": 1.5112,
+          "calls": 1
+        },
+        "annotate": {
+          "inclusive_ms": 19.4321,
+          "exclusive_ms": 19.4321,
+          "calls": 1
+        },
+        "jpeg_encoding": {
+          "inclusive_ms": 26.7235,
+          "exclusive_ms": 26.7235,
+          "calls": 1
+        },
+        "jpeg_base64": {
+          "inclusive_ms": 0.3809,
+          "exclusive_ms": 0.3809,
+          "calls": 1
+        },
+        "upload_sha256": {
+          "inclusive_ms": 0.1906,
+          "exclusive_ms": 0.1906,
+          "calls": 1
+        },
+        "response_construction": {
+          "inclusive_ms": 0.0958,
+          "exclusive_ms": 0.0958,
+          "calls": 1
+        },
+        "upload_close": {
+          "inclusive_ms": 0.0115,
+          "exclusive_ms": 0.0115,
+          "calls": 1
+        },
+        "response_schema_serialization": {
+          "inclusive_ms": 1.5922,
+          "exclusive_ms": 1.5922,
+          "calls": 1
+        },
+        "json_render": {
+          "inclusive_ms": 1.0918,
+          "exclusive_ms": 1.0918,
+          "calls": 1
+        },
+        "asgi_send": {
+          "inclusive_ms": 0.81,
+          "exclusive_ms": 0.81,
+          "calls": 3
+        },
+        "request": {
+          "inclusive_ms": 1056.4616,
+          "exclusive_ms": 2.101,
+          "calls": 1
+        }
+      },
+      "digest": "a8b388745971213edcc047dd4f34cef08f70ce62438050c206bee10abfc96f09"
+    },
+    {
+      "case": "group-04",
+      "phase": "warm",
+      "client_ms": 799.5132,
+      "face_count": 10,
+      "backend_ms": 789.827200000218,
+      "original_backend_residual_ms": 6.1024000015095226,
+      "residual_less_new_spans_ms": 0.6353000015095223,
+      "timings": {
+        "post_lock_wait": {
+          "inclusive_ms": 0.008,
+          "exclusive_ms": 0.008,
+          "calls": 1
+        },
+        "asgi_receive": {
+          "inclusive_ms": 0.0083,
+          "exclusive_ms": 0.0083,
+          "calls": 1
+        },
+        "multipart": {
+          "inclusive_ms": 0.8002,
+          "exclusive_ms": 0.7919,
+          "calls": 1
+        },
+        "gallery_retrieval": {
+          "inclusive_ms": 0.0114,
+          "exclusive_ms": 0.0114,
+          "calls": 1
+        },
+        "image_decode": {
+          "inclusive_ms": 4.9552,
+          "exclusive_ms": 4.9552,
+          "calls": 1
+        },
+        "rgb_to_bgr": {
+          "inclusive_ms": 0.1524,
+          "exclusive_ms": 0.1524,
+          "calls": 1
+        },
+        "detector_resize": {
+          "inclusive_ms": 0.002,
+          "exclusive_ms": 0.002,
+          "calls": 1
+        },
+        "detector_padding": {
+          "inclusive_ms": 0.2967,
+          "exclusive_ms": 0.2967,
+          "calls": 1
+        },
+        "detector_blob": {
+          "inclusive_ms": 6.7239,
+          "exclusive_ms": 6.7239,
+          "calls": 1
+        },
+        "detector_inference": {
+          "inclusive_ms": 273.3032,
+          "exclusive_ms": 273.3032,
+          "calls": 1
+        },
+        "detector_box_decode": {
+          "inclusive_ms": 0.8337,
+          "exclusive_ms": 0.8337,
+          "calls": 3
+        },
+        "detector_landmark_decode": {
+          "inclusive_ms": 1.5408,
+          "exclusive_ms": 1.5408,
+          "calls": 3
+        },
+        "detector_nms": {
+          "inclusive_ms": 0.7188,
+          "exclusive_ms": 0.7188,
+          "calls": 1
+        },
+        "scrfd_adapter": {
+          "inclusive_ms": 285.968,
+          "exclusive_ms": 2.8476,
+          "calls": 1
+        },
+        "landmark_and_box_mapping": {
+          "inclusive_ms": 0.5773,
+          "exclusive_ms": 0.5773,
+          "calls": 1
+        },
+        "detection": {
+          "inclusive_ms": 287.1874,
+          "exclusive_ms": 0.3434,
+          "calls": 1
+        },
+        "face_alignment": {
+          "inclusive_ms": 8.5984,
+          "exclusive_ms": 8.5984,
+          "calls": 10
+        },
+        "embedding_preprocessing": {
+          "inclusive_ms": 2.1974,
+          "exclusive_ms": 2.1974,
+          "calls": 5
+        },
+        "recognizer_session_run": {
+          "inclusive_ms": 457.03639999999996,
+          "exclusive_ms": 457.03639999999996,
+          "calls": 5
+        },
+        "embedding_inference": {
+          "inclusive_ms": 457.4224,
+          "exclusive_ms": 0.386,
+          "calls": 5
+        },
+        "embedding_normalization": {
+          "inclusive_ms": 0.5588000000000001,
+          "exclusive_ms": 0.5588000000000001,
+          "calls": 10
+        },
+        "similarity_calculation": {
+          "inclusive_ms": 3.6740999999999997,
+          "exclusive_ms": 3.6740999999999997,
+          "calls": 10
+        },
+        "ranking_and_decision": {
+          "inclusive_ms": 0.3578,
+          "exclusive_ms": 0.3578,
+          "calls": 10
+        },
+        "matching": {
+          "inclusive_ms": 4.5488,
+          "exclusive_ms": 0.5169,
+          "calls": 10
+        },
+        "duplicate_resolution": {
+          "inclusive_ms": 0.0124,
+          "exclusive_ms": 0.0124,
+          "calls": 1
+        },
+        "recognition": {
+          "inclusive_ms": 761.7012,
+          "exclusive_ms": 1.1756,
+          "calls": 1
+        },
+        "annotate": {
+          "inclusive_ms": 12.0076,
+          "exclusive_ms": 12.0076,
+          "calls": 1
+        },
+        "jpeg_encoding": {
+          "inclusive_ms": 9.9803,
+          "exclusive_ms": 9.9803,
+          "calls": 1
+        },
+        "jpeg_base64": {
+          "inclusive_ms": 0.4609,
+          "exclusive_ms": 0.4609,
+          "calls": 1
+        },
+        "upload_sha256": {
+          "inclusive_ms": 0.2342,
+          "exclusive_ms": 0.2342,
+          "calls": 1
+        },
+        "response_construction": {
+          "inclusive_ms": 0.1015,
+          "exclusive_ms": 0.1015,
+          "calls": 1
+        },
+        "upload_close": {
+          "inclusive_ms": 0.0138,
+          "exclusive_ms": 0.0138,
+          "calls": 1
+        },
+        "response_schema_serialization": {
+          "inclusive_ms": 1.9313,
+          "exclusive_ms": 1.9313,
+          "calls": 1
+        },
+        "json_render": {
+          "inclusive_ms": 0.9046,
+          "exclusive_ms": 0.9046,
+          "calls": 1
+        },
+        "asgi_send": {
+          "inclusive_ms": 0.7243,
+          "exclusive_ms": 0.7243,
+          "calls": 3
+        },
+        "request": {
+          "inclusive_ms": 796.4324,
+          "exclusive_ms": 2.4455,
+          "calls": 1
+        }
+      },
+      "digest": "27ecf097809968e7c1cced7f19a3689a4c8b0c97a90c6a9f20ef9927ee4efdc5"
+    },
+    {
+      "case": "group-08",
+      "phase": "warm",
+      "client_ms": 1013.6643,
+      "face_count": 10,
+      "backend_ms": 1003.239399999984,
+      "original_backend_residual_ms": 13.071700001091813,
+      "residual_less_new_spans_ms": 0.7696000010918134,
+      "timings": {
+        "post_lock_wait": {
+          "inclusive_ms": 0.0066,
+          "exclusive_ms": 0.0066,
+          "calls": 1
+        },
+        "asgi_receive": {
+          "inclusive_ms": 0.0092,
+          "exclusive_ms": 0.0092,
+          "calls": 1
+        },
+        "multipart": {
+          "inclusive_ms": 1.0957,
+          "exclusive_ms": 1.0865,
+          "calls": 1
+        },
+        "gallery_retrieval": {
+          "inclusive_ms": 0.0116,
+          "exclusive_ms": 0.0116,
+          "calls": 1
+        },
+        "image_decode": {
+          "inclusive_ms": 11.5177,
+          "exclusive_ms": 11.5177,
+          "calls": 1
+        },
+        "rgb_to_bgr": {
+          "inclusive_ms": 0.4454,
+          "exclusive_ms": 0.4454,
+          "calls": 1
+        },
+        "detector_resize": {
+          "inclusive_ms": 7.0682,
+          "exclusive_ms": 7.0682,
+          "calls": 1
+        },
+        "detector_padding": {
+          "inclusive_ms": 0.0174,
+          "exclusive_ms": 0.0174,
+          "calls": 1
+        },
+        "detector_blob": {
+          "inclusive_ms": 17.2863,
+          "exclusive_ms": 17.2863,
+          "calls": 1
+        },
+        "detector_inference": {
+          "inclusive_ms": 370.5746,
+          "exclusive_ms": 370.5746,
+          "calls": 1
+        },
+        "detector_box_decode": {
+          "inclusive_ms": 1.0307,
+          "exclusive_ms": 1.0307,
+          "calls": 3
+        },
+        "detector_landmark_decode": {
+          "inclusive_ms": 2.9692,
+          "exclusive_ms": 2.9692,
+          "calls": 3
+        },
+        "detector_nms": {
+          "inclusive_ms": 0.711,
+          "exclusive_ms": 0.711,
+          "calls": 1
+        },
+        "scrfd_adapter": {
+          "inclusive_ms": 396.7992,
+          "exclusive_ms": 4.2274,
+          "calls": 1
+        },
+        "landmark_and_box_mapping": {
+          "inclusive_ms": 0.7026,
+          "exclusive_ms": 0.7026,
+          "calls": 1
+        },
+        "detection": {
+          "inclusive_ms": 405.1301,
+          "exclusive_ms": 0.5427,
+          "calls": 1
+        },
+        "face_alignment": {
+          "inclusive_ms": 9.0399,
+          "exclusive_ms": 9.0399,
+          "calls": 10
+        },
+        "embedding_preprocessing": {
+          "inclusive_ms": 2.8221000000000003,
+          "exclusive_ms": 2.8221000000000003,
+          "calls": 5
+        },
+        "recognizer_session_run": {
+          "inclusive_ms": 503.9325,
+          "exclusive_ms": 503.9325,
+          "calls": 5
+        },
+        "embedding_inference": {
+          "inclusive_ms": 504.29080000000005,
+          "exclusive_ms": 0.35829999999999995,
+          "calls": 5
+        },
+        "embedding_normalization": {
+          "inclusive_ms": 1.0312,
+          "exclusive_ms": 1.0312,
+          "calls": 10
+        },
+        "similarity_calculation": {
+          "inclusive_ms": 4.7317,
+          "exclusive_ms": 4.7317,
+          "calls": 10
+        },
+        "ranking_and_decision": {
+          "inclusive_ms": 0.42110000000000003,
+          "exclusive_ms": 0.42110000000000003,
+          "calls": 10
+        },
+        "matching": {
+          "inclusive_ms": 6.0217,
+          "exclusive_ms": 0.8689,
+          "calls": 10
+        },
+        "duplicate_resolution": {
+          "inclusive_ms": 0.0161,
+          "exclusive_ms": 0.0161,
+          "calls": 1
+        },
+        "recognition": {
+          "inclusive_ms": 929.9959,
+          "exclusive_ms": 1.644,
+          "calls": 1
+        },
+        "annotate": {
+          "inclusive_ms": 24.1743,
+          "exclusive_ms": 24.1743,
+          "calls": 1
+        },
+        "jpeg_encoding": {
+          "inclusive_ms": 36.1113,
+          "exclusive_ms": 36.1113,
+          "calls": 1
+        },
+        "jpeg_base64": {
+          "inclusive_ms": 0.4442,
+          "exclusive_ms": 0.4442,
+          "calls": 1
+        },
+        "upload_sha256": {
+          "inclusive_ms": 0.2042,
+          "exclusive_ms": 0.2042,
+          "calls": 1
+        },
+        "response_construction": {
+          "inclusive_ms": 0.1071,
+          "exclusive_ms": 0.1071,
+          "calls": 1
+        },
+        "upload_close": {
+          "inclusive_ms": 0.0141,
+          "exclusive_ms": 0.0141,
+          "calls": 1
+        },
+        "response_schema_serialization": {
+          "inclusive_ms": 1.9667,
+          "exclusive_ms": 1.9667,
+          "calls": 1
+        },
+        "json_render": {
+          "inclusive_ms": 1.4794,
+          "exclusive_ms": 1.4794,
+          "calls": 1
+        },
+        "asgi_send": {
+          "inclusive_ms": 1.0924,
+          "exclusive_ms": 1.0924,
+          "calls": 3
+        },
+        "request": {
+          "inclusive_ms": 1011.3789,
+          "exclusive_ms": 2.7123,
+          "calls": 1
+        }
+      },
+      "digest": "a57b59c4591bf04c86dd754ba5469cbd3d283a825968d4c1a67fede83681d29c"
+    },
+    {
+      "case": "portrait",
+      "phase": "warm",
+      "client_ms": 178.8224,
+      "face_count": 2,
+      "backend_ms": 171.46090000005643,
+      "original_backend_residual_ms": 1.990299999306444,
+      "residual_less_new_spans_ms": null,
+      "timings": null,
+      "digest": "0531c008978c7bebd599ef34176609cb89540eccff9df45777cadc4e43e7bfa7"
+    },
+    {
+      "case": "group-00",
+      "phase": "warm",
+      "client_ms": 1185.4484,
+      "face_count": 11,
+      "backend_ms": 1175.2889999997933,
+      "original_backend_residual_ms": 9.49909999508236,
+      "residual_less_new_spans_ms": 1.28899999508236,
+      "timings": {
+        "post_lock_wait": {
+          "inclusive_ms": 0.0051,
+          "exclusive_ms": 0.0051,
+          "calls": 1
+        },
+        "asgi_receive": {
+          "inclusive_ms": 0.0066,
+          "exclusive_ms": 0.0066,
+          "calls": 1
+        },
+        "multipart": {
+          "inclusive_ms": 0.7632,
+          "exclusive_ms": 0.7566,
+          "calls": 1
+        },
+        "gallery_retrieval": {
+          "inclusive_ms": 0.0093,
+          "exclusive_ms": 0.0093,
+          "calls": 1
+        },
+        "image_decode": {
+          "inclusive_ms": 7.6121,
+          "exclusive_ms": 7.6121,
+          "calls": 1
+        },
+        "rgb_to_bgr": {
+          "inclusive_ms": 0.2929,
+          "exclusive_ms": 0.2929,
+          "calls": 1
+        },
+        "detector_resize": {
+          "inclusive_ms": 9.8631,
+          "exclusive_ms": 9.8631,
+          "calls": 1
+        },
+        "detector_padding": {
+          "inclusive_ms": 0.0167,
+          "exclusive_ms": 0.0167,
+          "calls": 1
+        },
+        "detector_blob": {
+          "inclusive_ms": 13.3433,
+          "exclusive_ms": 13.3433,
+          "calls": 1
+        },
+        "detector_inference": {
+          "inclusive_ms": 396.0153,
+          "exclusive_ms": 396.0153,
+          "calls": 1
+        },
+        "detector_box_decode": {
+          "inclusive_ms": 0.5068,
+          "exclusive_ms": 0.5068,
+          "calls": 3
+        },
+        "detector_landmark_decode": {
+          "inclusive_ms": 1.2042,
+          "exclusive_ms": 1.2042,
+          "calls": 3
+        },
+        "detector_nms": {
+          "inclusive_ms": 0.7337,
+          "exclusive_ms": 0.7337,
+          "calls": 1
+        },
+        "scrfd_adapter": {
+          "inclusive_ms": 415.0231,
+          "exclusive_ms": 3.2198,
+          "calls": 1
+        },
+        "landmark_and_box_mapping": {
+          "inclusive_ms": 0.4743,
+          "exclusive_ms": 0.4743,
+          "calls": 1
+        },
+        "detection": {
+          "inclusive_ms": 425.7158,
+          "exclusive_ms": 0.3386,
+          "calls": 1
+        },
+        "face_alignment": {
+          "inclusive_ms": 10.099300000000001,
+          "exclusive_ms": 10.099300000000001,
+          "calls": 11
+        },
+        "embedding_preprocessing": {
+          "inclusive_ms": 2.4671,
+          "exclusive_ms": 2.4671,
+          "calls": 6
+        },
+        "recognizer_session_run": {
+          "inclusive_ms": 665.0106000000001,
+          "exclusive_ms": 665.0106000000001,
+          "calls": 6
+        },
+        "embedding_inference": {
+          "inclusive_ms": 665.3403000000001,
+          "exclusive_ms": 0.3297,
+          "calls": 6
+        },
+        "embedding_normalization": {
+          "inclusive_ms": 0.6176,
+          "exclusive_ms": 0.6176,
+          "calls": 11
+        },
+        "similarity_calculation": {
+          "inclusive_ms": 3.979800000000001,
+          "exclusive_ms": 3.979800000000001,
+          "calls": 11
+        },
+        "ranking_and_decision": {
+          "inclusive_ms": 0.3265,
+          "exclusive_ms": 0.3265,
+          "calls": 11
+        },
+        "matching": {
+          "inclusive_ms": 4.797,
+          "exclusive_ms": 0.49069999999999997,
+          "calls": 11
+        },
+        "duplicate_resolution": {
+          "inclusive_ms": 0.0143,
+          "exclusive_ms": 0.0143,
+          "calls": 1
+        },
+        "recognition": {
+          "inclusive_ms": 1110.9245,
+          "exclusive_ms": 1.8731,
+          "calls": 1
+        },
+        "annotate": {
+          "inclusive_ms": 21.0698,
+          "exclusive_ms": 21.0698,
+          "calls": 1
+        },
+        "jpeg_encoding": {
+          "inclusive_ms": 34.495,
+          "exclusive_ms": 34.495,
+          "calls": 1
+        },
+        "jpeg_base64": {
+          "inclusive_ms": 0.4061,
+          "exclusive_ms": 0.4061,
+          "calls": 1
+        },
+        "upload_sha256": {
+          "inclusive_ms": 0.1787,
+          "exclusive_ms": 0.1787,
+          "calls": 1
+        },
+        "response_construction": {
+          "inclusive_ms": 0.1028,
+          "exclusive_ms": 0.1028,
+          "calls": 1
+        },
+        "upload_close": {
+          "inclusive_ms": 0.0108,
+          "exclusive_ms": 0.0108,
+          "calls": 1
+        },
+        "response_schema_serialization": {
+          "inclusive_ms": 1.7718,
+          "exclusive_ms": 1.7718,
+          "calls": 1
+        },
+        "json_render": {
+          "inclusive_ms": 1.5648,
+          "exclusive_ms": 1.5648,
+          "calls": 1
+        },
+        "asgi_send": {
+          "inclusive_ms": 0.7337,
+          "exclusive_ms": 0.7337,
+          "calls": 3
+        },
+        "request": {
+          "inclusive_ms": 1182.3703,
+          "exclusive_ms": 2.4297,
+          "calls": 1
+        }
+      },
+      "digest": "a8b388745971213edcc047dd4f34cef08f70ce62438050c206bee10abfc96f09"
+    },
+    {
+      "case": "group-04",
+      "phase": "warm",
+      "client_ms": 1068.584,
+      "face_count": 10,
+      "backend_ms": 1057.4530000003506,
+      "original_backend_residual_ms": 6.2459999971906655,
+      "residual_less_new_spans_ms": null,
+      "timings": null,
+      "digest": "27ecf097809968e7c1cced7f19a3689a4c8b0c97a90c6a9f20ef9927ee4efdc5"
+    },
+    {
+      "case": "group-08",
+      "phase": "warm",
+      "client_ms": 1841.9382,
+      "face_count": 10,
+      "backend_ms": 1815.1943000002575,
+      "original_backend_residual_ms": 14.203100003214786,
+      "residual_less_new_spans_ms": 0.726300003214785,
+      "timings": {
+        "post_lock_wait": {
+          "inclusive_ms": 0.0078,
+          "exclusive_ms": 0.0078,
+          "calls": 1
+        },
+        "asgi_receive": {
+          "inclusive_ms": 0.0119,
+          "exclusive_ms": 0.0119,
+          "calls": 1
+        },
+        "multipart": {
+          "inclusive_ms": 1.2203,
+          "exclusive_ms": 1.2084,
+          "calls": 1
+        },
+        "gallery_retrieval": {
+          "inclusive_ms": 0.0104,
+          "exclusive_ms": 0.0104,
+          "calls": 1
+        },
+        "image_decode": {
+          "inclusive_ms": 12.6318,
+          "exclusive_ms": 12.6318,
+          "calls": 1
+        },
+        "rgb_to_bgr": {
+          "inclusive_ms": 0.5503,
+          "exclusive_ms": 0.5503,
+          "calls": 1
+        },
+        "detector_resize": {
+          "inclusive_ms": 17.8831,
+          "exclusive_ms": 17.8831,
+          "calls": 1
+        },
+        "detector_padding": {
+          "inclusive_ms": 0.0201,
+          "exclusive_ms": 0.0201,
+          "calls": 1
+        },
+        "detector_blob": {
+          "inclusive_ms": 29.0724,
+          "exclusive_ms": 29.0724,
+          "calls": 1
+        },
+        "detector_inference": {
+          "inclusive_ms": 730.2146,
+          "exclusive_ms": 730.2146,
+          "calls": 1
+        },
+        "detector_box_decode": {
+          "inclusive_ms": 0.7725,
+          "exclusive_ms": 0.7725,
+          "calls": 3
+        },
+        "detector_landmark_decode": {
+          "inclusive_ms": 3.5403,
+          "exclusive_ms": 3.5403,
+          "calls": 3
+        },
+        "detector_nms": {
+          "inclusive_ms": 0.8553,
+          "exclusive_ms": 0.8553,
+          "calls": 1
+        },
+        "scrfd_adapter": {
+          "inclusive_ms": 770.4529,
+          "exclusive_ms": 5.9978,
+          "calls": 1
+        },
+        "landmark_and_box_mapping": {
+          "inclusive_ms": 0.779,
+          "exclusive_ms": 0.779,
+          "calls": 1
+        },
+        "detection": {
+          "inclusive_ms": 789.5305,
+          "exclusive_ms": 0.3954,
+          "calls": 1
+        },
+        "face_alignment": {
+          "inclusive_ms": 10.9176,
+          "exclusive_ms": 10.9176,
+          "calls": 10
+        },
+        "embedding_preprocessing": {
+          "inclusive_ms": 2.8651999999999997,
+          "exclusive_ms": 2.8651999999999997,
+          "calls": 5
+        },
+        "recognizer_session_run": {
+          "inclusive_ms": 918.0637,
+          "exclusive_ms": 918.0637,
+          "calls": 5
+        },
+        "embedding_inference": {
+          "inclusive_ms": 918.6162999999999,
+          "exclusive_ms": 0.5526,
+          "calls": 5
+        },
+        "embedding_normalization": {
+          "inclusive_ms": 0.6684,
+          "exclusive_ms": 0.6684,
+          "calls": 10
+        },
+        "similarity_calculation": {
+          "inclusive_ms": 3.9702,
+          "exclusive_ms": 3.9702,
+          "calls": 10
+        },
+        "ranking_and_decision": {
+          "inclusive_ms": 0.4074999999999999,
+          "exclusive_ms": 0.4074999999999999,
+          "calls": 10
+        },
+        "matching": {
+          "inclusive_ms": 4.9671,
+          "exclusive_ms": 0.5894,
+          "calls": 10
+        },
+        "duplicate_resolution": {
+          "inclusive_ms": 0.0152,
+          "exclusive_ms": 0.0152,
+          "calls": 1
+        },
+        "recognition": {
+          "inclusive_ms": 1728.9439,
+          "exclusive_ms": 1.3636,
+          "calls": 1
+        },
+        "annotate": {
+          "inclusive_ms": 33.1274,
+          "exclusive_ms": 33.1274,
+          "calls": 1
+        },
+        "jpeg_encoding": {
+          "inclusive_ms": 38.9678,
+          "exclusive_ms": 38.9678,
+          "calls": 1
+        },
+        "jpeg_base64": {
+          "inclusive_ms": 0.4547,
+          "exclusive_ms": 0.4547,
+          "calls": 1
+        },
+        "upload_sha256": {
+          "inclusive_ms": 0.1796,
+          "exclusive_ms": 0.1796,
+          "calls": 1
+        },
+        "response_construction": {
+          "inclusive_ms": 0.0895,
+          "exclusive_ms": 0.0895,
+          "calls": 1
+        },
+        "upload_close": {
+          "inclusive_ms": 0.015,
+          "exclusive_ms": 0.015,
+          "calls": 1
+        },
+        "response_schema_serialization": {
+          "inclusive_ms": 2.0306,
+          "exclusive_ms": 2.0306,
+          "calls": 1
+        },
+        "json_render": {
+          "inclusive_ms": 1.5315,
+          "exclusive_ms": 1.5315,
+          "calls": 1
+        },
+        "asgi_send": {
+          "inclusive_ms": 1.9381,
+          "exclusive_ms": 1.9381,
+          "calls": 3
+        },
+        "request": {
+          "inclusive_ms": 1824.8106,
+          "exclusive_ms": 3.1119,
+          "calls": 1
+        }
+      },
+      "digest": "a57b59c4591bf04c86dd754ba5469cbd3d283a825968d4c1a67fede83681d29c"
+    },
+    {
+      "case": "portrait",
+      "phase": "warm",
+      "client_ms": 302.0874,
+      "face_count": 2,
+      "backend_ms": 294.00989999976446,
+      "original_backend_residual_ms": 2.0102999997106963,
+      "residual_less_new_spans_ms": 0.2634999997106964,
+      "timings": {
+        "post_lock_wait": {
+          "inclusive_ms": 0.0068,
+          "exclusive_ms": 0.0068,
+          "calls": 1
+        },
+        "asgi_receive": {
+          "inclusive_ms": 0.0115,
+          "exclusive_ms": 0.0115,
+          "calls": 1
+        },
+        "multipart": {
+          "inclusive_ms": 0.8794,
+          "exclusive_ms": 0.8679,
+          "calls": 1
+        },
+        "gallery_retrieval": {
+          "inclusive_ms": 0.0116,
+          "exclusive_ms": 0.0116,
+          "calls": 1
+        },
+        "image_decode": {
+          "inclusive_ms": 1.3797,
+          "exclusive_ms": 1.3797,
+          "calls": 1
+        },
+        "rgb_to_bgr": {
+          "inclusive_ms": 0.061,
+          "exclusive_ms": 0.061,
+          "calls": 1
+        },
+        "detector_resize": {
+          "inclusive_ms": 0.0026,
+          "exclusive_ms": 0.0026,
+          "calls": 1
+        },
+        "detector_padding": {
+          "inclusive_ms": 0.1134,
+          "exclusive_ms": 0.1134,
+          "calls": 1
+        },
+        "detector_blob": {
+          "inclusive_ms": 1.7997,
+          "exclusive_ms": 1.7997,
+          "calls": 1
+        },
+        "detector_inference": {
+          "inclusive_ms": 93.9725,
+          "exclusive_ms": 93.9725,
+          "calls": 1
+        },
+        "detector_box_decode": {
+          "inclusive_ms": 0.3261,
+          "exclusive_ms": 0.3261,
+          "calls": 3
+        },
+        "detector_landmark_decode": {
+          "inclusive_ms": 0.8694,
+          "exclusive_ms": 0.8694,
+          "calls": 3
+        },
+        "detector_nms": {
+          "inclusive_ms": 0.309,
+          "exclusive_ms": 0.309,
+          "calls": 1
+        },
+        "scrfd_adapter": {
+          "inclusive_ms": 98.5251,
+          "exclusive_ms": 1.2484,
+          "calls": 1
+        },
+        "landmark_and_box_mapping": {
+          "inclusive_ms": 0.2867,
+          "exclusive_ms": 0.2867,
+          "calls": 1
+        },
+        "detection": {
+          "inclusive_ms": 99.091,
+          "exclusive_ms": 0.1632,
+          "calls": 1
+        },
+        "face_alignment": {
+          "inclusive_ms": 2.1672000000000002,
+          "exclusive_ms": 2.1672000000000002,
+          "calls": 2
+        },
+        "embedding_preprocessing": {
+          "inclusive_ms": 0.8634,
+          "exclusive_ms": 0.8634,
+          "calls": 1
+        },
+        "recognizer_session_run": {
+          "inclusive_ms": 160.8282,
+          "exclusive_ms": 160.8282,
+          "calls": 1
+        },
+        "embedding_inference": {
+          "inclusive_ms": 160.8892,
+          "exclusive_ms": 0.061,
+          "calls": 1
+        },
+        "embedding_normalization": {
+          "inclusive_ms": 20.802200000000003,
+          "exclusive_ms": 20.802200000000003,
+          "calls": 2
+        },
+        "similarity_calculation": {
+          "inclusive_ms": 0.8309,
+          "exclusive_ms": 0.8309,
+          "calls": 2
+        },
+        "ranking_and_decision": {
+          "inclusive_ms": 0.0586,
+          "exclusive_ms": 0.0586,
+          "calls": 2
+        },
+        "matching": {
+          "inclusive_ms": 0.9784999999999999,
+          "exclusive_ms": 0.089,
+          "calls": 2
+        },
+        "duplicate_resolution": {
+          "inclusive_ms": 0.0063,
+          "exclusive_ms": 0.0063,
+          "calls": 1
+        },
+        "recognition": {
+          "inclusive_ms": 285.1759,
+          "exclusive_ms": 0.3781,
+          "calls": 1
+        },
+        "annotate": {
+          "inclusive_ms": 2.9222,
+          "exclusive_ms": 2.9222,
+          "calls": 1
+        },
+        "jpeg_encoding": {
+          "inclusive_ms": 3.8351,
+          "exclusive_ms": 3.8351,
+          "calls": 1
+        },
+        "jpeg_base64": {
+          "inclusive_ms": 0.1817,
+          "exclusive_ms": 0.1817,
+          "calls": 1
+        },
+        "upload_sha256": {
+          "inclusive_ms": 0.217,
+          "exclusive_ms": 0.217,
+          "calls": 1
+        },
+        "response_construction": {
+          "inclusive_ms": 0.0712,
+          "exclusive_ms": 0.0712,
+          "calls": 1
+        },
+        "upload_close": {
+          "inclusive_ms": 0.01,
+          "exclusive_ms": 0.01,
+          "calls": 1
+        },
+        "response_schema_serialization": {
+          "inclusive_ms": 0.6621,
+          "exclusive_ms": 0.6621,
+          "calls": 1
+        },
+        "json_render": {
+          "inclusive_ms": 0.6302,
+          "exclusive_ms": 0.6302,
+          "calls": 1
+        },
+        "asgi_send": {
+          "inclusive_ms": 0.9230999999999999,
+          "exclusive_ms": 0.9230999999999999,
+          "calls": 3
+        },
+        "request": {
+          "inclusive_ms": 299.4613,
+          "exclusive_ms": 2.4943,
+          "calls": 1
+        }
+      },
+      "digest": "0531c008978c7bebd599ef34176609cb89540eccff9df45777cadc4e43e7bfa7"
+    },
+    {
+      "case": "group-00",
+      "phase": "warm",
+      "client_ms": 1349.2822,
+      "face_count": 11,
+      "backend_ms": 1338.6956999993345,
+      "original_backend_residual_ms": 15.1387000005343,
+      "residual_less_new_spans_ms": 0.7275000005343006,
+      "timings": {
+        "post_lock_wait": {
+          "inclusive_ms": 0.0069,
+          "exclusive_ms": 0.0069,
+          "calls": 1
+        },
+        "asgi_receive": {
+          "inclusive_ms": 0.0084,
+          "exclusive_ms": 0.0084,
+          "calls": 1
+        },
+        "multipart": {
+          "inclusive_ms": 0.8268,
+          "exclusive_ms": 0.8184,
+          "calls": 1
+        },
+        "gallery_retrieval": {
+          "inclusive_ms": 0.0113,
+          "exclusive_ms": 0.0113,
+          "calls": 1
+        },
+        "image_decode": {
+          "inclusive_ms": 13.6545,
+          "exclusive_ms": 13.6545,
+          "calls": 1
+        },
+        "rgb_to_bgr": {
+          "inclusive_ms": 0.4089,
+          "exclusive_ms": 0.4089,
+          "calls": 1
+        },
+        "detector_resize": {
+          "inclusive_ms": 15.1635,
+          "exclusive_ms": 15.1635,
+          "calls": 1
+        },
+        "detector_padding": {
+          "inclusive_ms": 0.017,
+          "exclusive_ms": 0.017,
+          "calls": 1
+        },
+        "detector_blob": {
+          "inclusive_ms": 18.772,
+          "exclusive_ms": 18.772,
+          "calls": 1
+        },
+        "detector_inference": {
+          "inclusive_ms": 523.2556,
+          "exclusive_ms": 523.2556,
+          "calls": 1
+        },
+        "detector_box_decode": {
+          "inclusive_ms": 0.5559999999999999,
+          "exclusive_ms": 0.5559999999999999,
+          "calls": 3
+        },
+        "detector_landmark_decode": {
+          "inclusive_ms": 4.7625,
+          "exclusive_ms": 4.7625,
+          "calls": 3
+        },
+        "detector_nms": {
+          "inclusive_ms": 0.6694,
+          "exclusive_ms": 0.6694,
+          "calls": 1
+        },
+        "scrfd_adapter": {
+          "inclusive_ms": 551.9436,
+          "exclusive_ms": 3.9281,
+          "calls": 1
+        },
+        "landmark_and_box_mapping": {
+          "inclusive_ms": 0.4771,
+          "exclusive_ms": 0.4771,
+          "calls": 1
+        },
+        "detection": {
+          "inclusive_ms": 567.9234,
+          "exclusive_ms": 0.3222,
+          "calls": 1
+        },
+        "face_alignment": {
+          "inclusive_ms": 10.6036,
+          "exclusive_ms": 10.6036,
+          "calls": 11
+        },
+        "embedding_preprocessing": {
+          "inclusive_ms": 2.7306000000000004,
+          "exclusive_ms": 2.7306000000000004,
+          "calls": 6
+        },
+        "recognizer_session_run": {
+          "inclusive_ms": 685.7018999999999,
+          "exclusive_ms": 685.7018999999999,
+          "calls": 6
+        },
+        "embedding_inference": {
+          "inclusive_ms": 686.0517,
+          "exclusive_ms": 0.3498,
+          "calls": 6
+        },
+        "embedding_normalization": {
+          "inclusive_ms": 0.6887000000000001,
+          "exclusive_ms": 0.6887000000000001,
+          "calls": 11
+        },
+        "similarity_calculation": {
+          "inclusive_ms": 4.208900000000001,
+          "exclusive_ms": 4.208900000000001,
+          "calls": 11
+        },
+        "ranking_and_decision": {
+          "inclusive_ms": 0.34490000000000004,
+          "exclusive_ms": 0.34490000000000004,
+          "calls": 11
+        },
+        "matching": {
+          "inclusive_ms": 5.046999999999999,
+          "exclusive_ms": 0.4932000000000001,
+          "calls": 11
+        },
+        "duplicate_resolution": {
+          "inclusive_ms": 0.0154,
+          "exclusive_ms": 0.0154,
+          "calls": 1
+        },
+        "recognition": {
+          "inclusive_ms": 1274.4468,
+          "exclusive_ms": 1.3864,
+          "calls": 1
+        },
+        "annotate": {
+          "inclusive_ms": 22.3199,
+          "exclusive_ms": 22.3199,
+          "calls": 1
+        },
+        "jpeg_encoding": {
+          "inclusive_ms": 26.9153,
+          "exclusive_ms": 26.9153,
+          "calls": 1
+        },
+        "jpeg_base64": {
+          "inclusive_ms": 0.4159,
+          "exclusive_ms": 0.4159,
+          "calls": 1
+        },
+        "upload_sha256": {
+          "inclusive_ms": 0.2103,
+          "exclusive_ms": 0.2103,
+          "calls": 1
+        },
+        "response_construction": {
+          "inclusive_ms": 0.1108,
+          "exclusive_ms": 0.1108,
+          "calls": 1
+        },
+        "upload_close": {
+          "inclusive_ms": 0.0131,
+          "exclusive_ms": 0.0131,
+          "calls": 1
+        },
+        "response_schema_serialization": {
+          "inclusive_ms": 2.1012,
+          "exclusive_ms": 2.1012,
+          "calls": 1
+        },
+        "json_render": {
+          "inclusive_ms": 1.3843,
+          "exclusive_ms": 1.3843,
+          "calls": 1
+        },
+        "asgi_send": {
+          "inclusive_ms": 1.1237,
+          "exclusive_ms": 1.1237,
+          "calls": 3
+        },
+        "request": {
+          "inclusive_ms": 1346.5248,
+          "exclusive_ms": 2.5751,
+          "calls": 1
+        }
+      },
+      "digest": "a8b388745971213edcc047dd4f34cef08f70ce62438050c206bee10abfc96f09"
+    },
+    {
+      "case": "group-04",
+      "phase": "warm",
+      "client_ms": 1012.638,
+      "face_count": 10,
+      "backend_ms": 1003.1143999995038,
+      "original_backend_residual_ms": 6.828300000051968,
+      "residual_less_new_spans_ms": 0.6812000000519687,
+      "timings": {
+        "post_lock_wait": {
+          "inclusive_ms": 0.0088,
+          "exclusive_ms": 0.0088,
+          "calls": 1
+        },
+        "asgi_receive": {
+          "inclusive_ms": 0.008,
+          "exclusive_ms": 0.008,
+          "calls": 1
+        },
+        "multipart": {
+          "inclusive_ms": 0.843,
+          "exclusive_ms": 0.835,
+          "calls": 1
+        },
+        "gallery_retrieval": {
+          "inclusive_ms": 0.012,
+          "exclusive_ms": 0.012,
+          "calls": 1
+        },
+        "image_decode": {
+          "inclusive_ms": 5.6448,
+          "exclusive_ms": 5.6448,
+          "calls": 1
+        },
+        "rgb_to_bgr": {
+          "inclusive_ms": 0.1995,
+          "exclusive_ms": 0.1995,
+          "calls": 1
+        },
+        "detector_resize": {
+          "inclusive_ms": 0.0022,
+          "exclusive_ms": 0.0022,
+          "calls": 1
+        },
+        "detector_padding": {
+          "inclusive_ms": 0.2289,
+          "exclusive_ms": 0.2289,
+          "calls": 1
+        },
+        "detector_blob": {
+          "inclusive_ms": 7.2495,
+          "exclusive_ms": 7.2495,
+          "calls": 1
+        },
+        "detector_inference": {
+          "inclusive_ms": 281.1452,
+          "exclusive_ms": 281.1452,
+          "calls": 1
+        },
+        "detector_box_decode": {
+          "inclusive_ms": 0.45539999999999997,
+          "exclusive_ms": 0.45539999999999997,
+          "calls": 3
+        },
+        "detector_landmark_decode": {
+          "inclusive_ms": 1.3321,
+          "exclusive_ms": 1.3321,
+          "calls": 3
+        },
+        "detector_nms": {
+          "inclusive_ms": 2.2092,
+          "exclusive_ms": 2.2092,
+          "calls": 1
+        },
+        "scrfd_adapter": {
+          "inclusive_ms": 295.5654,
+          "exclusive_ms": 3.174,
+          "calls": 1
+        },
+        "landmark_and_box_mapping": {
+          "inclusive_ms": 0.4741,
+          "exclusive_ms": 0.4741,
+          "calls": 1
+        },
+        "detection": {
+          "inclusive_ms": 296.8555,
+          "exclusive_ms": 0.5849,
+          "calls": 1
+        },
+        "face_alignment": {
+          "inclusive_ms": 12.385100000000001,
+          "exclusive_ms": 12.385100000000001,
+          "calls": 10
+        },
+        "embedding_preprocessing": {
+          "inclusive_ms": 2.4703,
+          "exclusive_ms": 2.4703,
+          "calls": 5
+        },
+        "recognizer_session_run": {
+          "inclusive_ms": 644.8271,
+          "exclusive_ms": 644.8271,
+          "calls": 5
+        },
+        "embedding_inference": {
+          "inclusive_ms": 645.2251,
+          "exclusive_ms": 0.39799999999999996,
+          "calls": 5
+        },
+        "embedding_normalization": {
+          "inclusive_ms": 0.7903000000000001,
+          "exclusive_ms": 0.7903000000000001,
+          "calls": 10
+        },
+        "similarity_calculation": {
+          "inclusive_ms": 6.506399999999999,
+          "exclusive_ms": 6.506399999999999,
+          "calls": 10
+        },
+        "ranking_and_decision": {
+          "inclusive_ms": 0.3715,
+          "exclusive_ms": 0.3715,
+          "calls": 10
+        },
+        "matching": {
+          "inclusive_ms": 7.430999999999999,
+          "exclusive_ms": 0.5530999999999999,
+          "calls": 10
+        },
+        "duplicate_resolution": {
+          "inclusive_ms": 0.0128,
+          "exclusive_ms": 0.0128,
+          "calls": 1
+        },
+        "recognition": {
+          "inclusive_ms": 966.4508,
+          "exclusive_ms": 1.2807,
+          "calls": 1
+        },
+        "annotate": {
+          "inclusive_ms": 12.2914,
+          "exclusive_ms": 12.2914,
+          "calls": 1
+        },
+        "jpeg_encoding": {
+          "inclusive_ms": 17.7443,
+          "exclusive_ms": 17.7443,
+          "calls": 1
+        },
+        "jpeg_base64": {
+          "inclusive_ms": 0.3021,
+          "exclusive_ms": 0.3021,
+          "calls": 1
+        },
+        "upload_sha256": {
+          "inclusive_ms": 0.1831,
+          "exclusive_ms": 0.1831,
+          "calls": 1
+        },
+        "response_construction": {
+          "inclusive_ms": 0.0949,
+          "exclusive_ms": 0.0949,
+          "calls": 1
+        },
+        "upload_close": {
+          "inclusive_ms": 0.0107,
+          "exclusive_ms": 0.0107,
+          "calls": 1
+        },
+        "response_schema_serialization": {
+          "inclusive_ms": 1.9039,
+          "exclusive_ms": 1.9039,
+          "calls": 1
+        },
+        "json_render": {
+          "inclusive_ms": 0.9599,
+          "exclusive_ms": 0.9599,
+          "calls": 1
+        },
+        "asgi_send": {
+          "inclusive_ms": 0.8972,
+          "exclusive_ms": 0.8972,
+          "calls": 3
+        },
+        "request": {
+          "inclusive_ms": 1009.8936,
+          "exclusive_ms": 2.3472,
+          "calls": 1
+        }
+      },
+      "digest": "27ecf097809968e7c1cced7f19a3689a4c8b0c97a90c6a9f20ef9927ee4efdc5"
+    },
+    {
+      "case": "group-08",
+      "phase": "warm",
+      "client_ms": 1462.4323,
+      "face_count": 10,
+      "backend_ms": 1450.8254000002125,
+      "original_backend_residual_ms": 14.560599997821555,
+      "residual_less_new_spans_ms": 0.6764999978215567,
+      "timings": {
+        "post_lock_wait": {
+          "inclusive_ms": 0.0162,
+          "exclusive_ms": 0.0162,
+          "calls": 1
+        },
+        "asgi_receive": {
+          "inclusive_ms": 0.0097,
+          "exclusive_ms": 0.0097,
+          "calls": 1
+        },
+        "multipart": {
+          "inclusive_ms": 1.2585,
+          "exclusive_ms": 1.2488,
+          "calls": 1
+        },
+        "gallery_retrieval": {
+          "inclusive_ms": 0.0115,
+          "exclusive_ms": 0.0115,
+          "calls": 1
+        },
+        "image_decode": {
+          "inclusive_ms": 13.1019,
+          "exclusive_ms": 13.1019,
+          "calls": 1
+        },
+        "rgb_to_bgr": {
+          "inclusive_ms": 0.5034,
+          "exclusive_ms": 0.5034,
+          "calls": 1
+        },
+        "detector_resize": {
+          "inclusive_ms": 24.8282,
+          "exclusive_ms": 24.8282,
+          "calls": 1
+        },
+        "detector_padding": {
+          "inclusive_ms": 1.3798,
+          "exclusive_ms": 1.3798,
+          "calls": 1
+        },
+        "detector_blob": {
+          "inclusive_ms": 23.2988,
+          "exclusive_ms": 23.2988,
+          "calls": 1
+        },
+        "detector_inference": {
+          "inclusive_ms": 597.0897,
+          "exclusive_ms": 597.0897,
+          "calls": 1
+        },
+        "detector_box_decode": {
+          "inclusive_ms": 2.8301,
+          "exclusive_ms": 2.8301,
+          "calls": 3
+        },
+        "detector_landmark_decode": {
+          "inclusive_ms": 5.6720999999999995,
+          "exclusive_ms": 5.6720999999999995,
+          "calls": 3
+        },
+        "detector_nms": {
+          "inclusive_ms": 0.7434,
+          "exclusive_ms": 0.7434,
+          "calls": 1
+        },
+        "scrfd_adapter": {
+          "inclusive_ms": 635.3303,
+          "exclusive_ms": 5.6962,
+          "calls": 1
+        },
+        "landmark_and_box_mapping": {
+          "inclusive_ms": 0.5915,
+          "exclusive_ms": 0.5915,
+          "calls": 1
+        },
+        "detection": {
+          "inclusive_ms": 662.5612,
+          "exclusive_ms": 0.4314,
+          "calls": 1
+        },
+        "face_alignment": {
+          "inclusive_ms": 10.264700000000001,
+          "exclusive_ms": 10.264700000000001,
+          "calls": 10
+        },
+        "embedding_preprocessing": {
+          "inclusive_ms": 2.6459,
+          "exclusive_ms": 2.6459,
+          "calls": 5
+        },
+        "recognizer_session_run": {
+          "inclusive_ms": 665.0494,
+          "exclusive_ms": 665.0494,
+          "calls": 5
+        },
+        "embedding_inference": {
+          "inclusive_ms": 665.3472,
+          "exclusive_ms": 0.2978,
+          "calls": 5
+        },
+        "embedding_normalization": {
+          "inclusive_ms": 0.5307,
+          "exclusive_ms": 0.5307,
+          "calls": 10
+        },
+        "similarity_calculation": {
+          "inclusive_ms": 3.3987999999999996,
+          "exclusive_ms": 3.3987999999999996,
+          "calls": 10
+        },
+        "ranking_and_decision": {
+          "inclusive_ms": 0.28369999999999995,
+          "exclusive_ms": 0.28369999999999995,
+          "calls": 10
+        },
+        "matching": {
+          "inclusive_ms": 4.1137999999999995,
+          "exclusive_ms": 0.4313,
+          "calls": 10
+        },
+        "duplicate_resolution": {
+          "inclusive_ms": 0.0155,
+          "exclusive_ms": 0.0155,
+          "calls": 1
+        },
+        "recognition": {
+          "inclusive_ms": 1346.8677,
+          "exclusive_ms": 1.3887,
+          "calls": 1
+        },
+        "annotate": {
+          "inclusive_ms": 35.3183,
+          "exclusive_ms": 35.3183,
+          "calls": 1
+        },
+        "jpeg_encoding": {
+          "inclusive_ms": 54.1944,
+          "exclusive_ms": 54.1944,
+          "calls": 1
+        },
+        "jpeg_base64": {
+          "inclusive_ms": 0.3588,
+          "exclusive_ms": 0.3588,
+          "calls": 1
+        },
+        "upload_sha256": {
+          "inclusive_ms": 0.1725,
+          "exclusive_ms": 0.1725,
+          "calls": 1
+        },
+        "response_construction": {
+          "inclusive_ms": 0.0793,
+          "exclusive_ms": 0.0793,
+          "calls": 1
+        },
+        "upload_close": {
+          "inclusive_ms": 0.0115,
+          "exclusive_ms": 0.0115,
+          "calls": 1
+        },
+        "response_schema_serialization": {
+          "inclusive_ms": 2.0036,
+          "exclusive_ms": 2.0036,
+          "calls": 1
+        },
+        "json_render": {
+          "inclusive_ms": 1.4531,
+          "exclusive_ms": 1.4531,
+          "calls": 1
+        },
+        "asgi_send": {
+          "inclusive_ms": 1.1488,
+          "exclusive_ms": 1.1488,
+          "calls": 3
+        },
+        "request": {
+          "inclusive_ms": 1459.7821,
+          "exclusive_ms": 3.2826,
+          "calls": 1
+        }
+      },
+      "digest": "a57b59c4591bf04c86dd754ba5469cbd3d283a825968d4c1a67fede83681d29c"
+    },
+    {
+      "case": "portrait",
+      "phase": "warm",
+      "client_ms": 212.7962,
+      "face_count": 2,
+      "backend_ms": 205.93290000033448,
+      "original_backend_residual_ms": 11.638499999207852,
+      "residual_less_new_spans_ms": 0.2143999992078527,
+      "timings": {
+        "post_lock_wait": {
+          "inclusive_ms": 0.0057,
+          "exclusive_ms": 0.0057,
+          "calls": 1
+        },
+        "asgi_receive": {
+          "inclusive_ms": 0.0077,
+          "exclusive_ms": 0.0077,
+          "calls": 1
+        },
+        "multipart": {
+          "inclusive_ms": 0.6957,
+          "exclusive_ms": 0.688,
+          "calls": 1
+        },
+        "gallery_retrieval": {
+          "inclusive_ms": 0.0105,
+          "exclusive_ms": 0.0105,
+          "calls": 1
+        },
+        "image_decode": {
+          "inclusive_ms": 1.4679,
+          "exclusive_ms": 1.4679,
+          "calls": 1
+        },
+        "rgb_to_bgr": {
+          "inclusive_ms": 0.058,
+          "exclusive_ms": 0.058,
+          "calls": 1
+        },
+        "detector_resize": {
+          "inclusive_ms": 0.0026,
+          "exclusive_ms": 0.0026,
+          "calls": 1
+        },
+        "detector_padding": {
+          "inclusive_ms": 0.0992,
+          "exclusive_ms": 0.0992,
+          "calls": 1
+        },
+        "detector_blob": {
+          "inclusive_ms": 1.6176,
+          "exclusive_ms": 1.6176,
+          "calls": 1
+        },
+        "detector_inference": {
+          "inclusive_ms": 44.1592,
+          "exclusive_ms": 44.1592,
+          "calls": 1
+        },
+        "detector_box_decode": {
+          "inclusive_ms": 0.23820000000000002,
+          "exclusive_ms": 0.23820000000000002,
+          "calls": 3
+        },
+        "detector_landmark_decode": {
+          "inclusive_ms": 0.4002,
+          "exclusive_ms": 0.4002,
+          "calls": 3
+        },
+        "detector_nms": {
+          "inclusive_ms": 0.192,
+          "exclusive_ms": 0.192,
+          "calls": 1
+        },
+        "scrfd_adapter": {
+          "inclusive_ms": 47.6235,
+          "exclusive_ms": 1.0163,
+          "calls": 1
+        },
+        "landmark_and_box_mapping": {
+          "inclusive_ms": 0.144,
+          "exclusive_ms": 0.144,
+          "calls": 1
+        },
+        "detection": {
+          "inclusive_ms": 48.0096,
+          "exclusive_ms": 0.1403,
+          "calls": 1
+        },
+        "face_alignment": {
+          "inclusive_ms": 1.9578000000000002,
+          "exclusive_ms": 1.9578000000000002,
+          "calls": 2
+        },
+        "embedding_preprocessing": {
+          "inclusive_ms": 0.5778,
+          "exclusive_ms": 0.5778,
+          "calls": 1
+        },
+        "recognizer_session_run": {
+          "inclusive_ms": 137.578,
+          "exclusive_ms": 137.578,
+          "calls": 1
+        },
+        "embedding_inference": {
+          "inclusive_ms": 137.6341,
+          "exclusive_ms": 0.0561,
+          "calls": 1
+        },
+        "embedding_normalization": {
+          "inclusive_ms": 0.1088,
+          "exclusive_ms": 0.1088,
+          "calls": 2
+        },
+        "similarity_calculation": {
+          "inclusive_ms": 0.5676,
+          "exclusive_ms": 0.5676,
+          "calls": 2
+        },
+        "ranking_and_decision": {
+          "inclusive_ms": 0.0463,
+          "exclusive_ms": 0.0463,
+          "calls": 2
+        },
+        "matching": {
+          "inclusive_ms": 0.6759,
+          "exclusive_ms": 0.062,
+          "calls": 2
+        },
+        "duplicate_resolution": {
+          "inclusive_ms": 0.0049,
+          "exclusive_ms": 0.0049,
+          "calls": 1
+        },
+        "recognition": {
+          "inclusive_ms": 189.2449,
+          "exclusive_ms": 0.276,
+          "calls": 1
+        },
+        "annotate": {
+          "inclusive_ms": 1.8209,
+          "exclusive_ms": 1.8209,
+          "calls": 1
+        },
+        "jpeg_encoding": {
+          "inclusive_ms": 2.6077,
+          "exclusive_ms": 2.6077,
+          "calls": 1
+        },
+        "jpeg_base64": {
+          "inclusive_ms": 0.7196,
+          "exclusive_ms": 0.7196,
+          "calls": 1
+        },
+        "upload_sha256": {
+          "inclusive_ms": 0.1072,
+          "exclusive_ms": 0.1072,
+          "calls": 1
+        },
+        "response_construction": {
+          "inclusive_ms": 9.7756,
+          "exclusive_ms": 9.7756,
+          "calls": 1
+        },
+        "upload_close": {
+          "inclusive_ms": 0.0147,
+          "exclusive_ms": 0.0147,
+          "calls": 1
+        },
+        "response_schema_serialization": {
+          "inclusive_ms": 0.6015,
+          "exclusive_ms": 0.6015,
+          "calls": 1
+        },
+        "json_render": {
+          "inclusive_ms": 0.4592,
+          "exclusive_ms": 0.4592,
+          "calls": 1
+        },
+        "asgi_send": {
+          "inclusive_ms": 0.7614,
+          "exclusive_ms": 0.7614,
+          "calls": 3
+        },
+        "request": {
+          "inclusive_ms": 210.3773,
+          "exclusive_ms": 2.0268,
+          "calls": 1
+        }
+      },
+      "digest": "0531c008978c7bebd599ef34176609cb89540eccff9df45777cadc4e43e7bfa7"
+    },
+    {
+      "case": "group-00",
+      "phase": "warm",
+      "client_ms": 1229.8112,
+      "face_count": 11,
+      "backend_ms": 1217.1649000001707,
+      "original_backend_residual_ms": 9.034700000484008,
+      "residual_less_new_spans_ms": 0.6285000004840064,
+      "timings": {
+        "post_lock_wait": {
+          "inclusive_ms": 0.0051,
+          "exclusive_ms": 0.0051,
+          "calls": 1
+        },
+        "asgi_receive": {
+          "inclusive_ms": 0.0069,
+          "exclusive_ms": 0.0069,
+          "calls": 1
+        },
+        "multipart": {
+          "inclusive_ms": 0.6387,
+          "exclusive_ms": 0.6318,
+          "calls": 1
+        },
+        "gallery_retrieval": {
+          "inclusive_ms": 0.008,
+          "exclusive_ms": 0.008,
+          "calls": 1
+        },
+        "image_decode": {
+          "inclusive_ms": 7.817,
+          "exclusive_ms": 7.817,
+          "calls": 1
+        },
+        "rgb_to_bgr": {
+          "inclusive_ms": 0.2906,
+          "exclusive_ms": 0.2906,
+          "calls": 1
+        },
+        "detector_resize": {
+          "inclusive_ms": 12.1407,
+          "exclusive_ms": 12.1407,
+          "calls": 1
+        },
+        "detector_padding": {
+          "inclusive_ms": 0.0148,
+          "exclusive_ms": 0.0148,
+          "calls": 1
+        },
+        "detector_blob": {
+          "inclusive_ms": 14.9115,
+          "exclusive_ms": 14.9115,
+          "calls": 1
+        },
+        "detector_inference": {
+          "inclusive_ms": 501.216,
+          "exclusive_ms": 501.216,
+          "calls": 1
+        },
+        "detector_box_decode": {
+          "inclusive_ms": 0.8993,
+          "exclusive_ms": 0.8993,
+          "calls": 3
+        },
+        "detector_landmark_decode": {
+          "inclusive_ms": 2.4067,
+          "exclusive_ms": 2.4067,
+          "calls": 3
+        },
+        "detector_nms": {
+          "inclusive_ms": 0.6658,
+          "exclusive_ms": 0.6658,
+          "calls": 1
+        },
+        "scrfd_adapter": {
+          "inclusive_ms": 523.949,
+          "exclusive_ms": 3.8497,
+          "calls": 1
+        },
+        "landmark_and_box_mapping": {
+          "inclusive_ms": 0.4683,
+          "exclusive_ms": 0.4683,
+          "calls": 1
+        },
+        "detection": {
+          "inclusive_ms": 536.8768,
+          "exclusive_ms": 0.304,
+          "calls": 1
+        },
+        "face_alignment": {
+          "inclusive_ms": 9.7814,
+          "exclusive_ms": 9.7814,
+          "calls": 11
+        },
+        "embedding_preprocessing": {
+          "inclusive_ms": 2.636,
+          "exclusive_ms": 2.636,
+          "calls": 6
+        },
+        "recognizer_session_run": {
+          "inclusive_ms": 604.0124999999999,
+          "exclusive_ms": 604.0124999999999,
+          "calls": 6
+        },
+        "embedding_inference": {
+          "inclusive_ms": 604.3892000000001,
+          "exclusive_ms": 0.3767,
+          "calls": 6
+        },
+        "embedding_normalization": {
+          "inclusive_ms": 0.6512000000000001,
+          "exclusive_ms": 0.6512000000000001,
+          "calls": 11
+        },
+        "similarity_calculation": {
+          "inclusive_ms": 4.0817000000000005,
+          "exclusive_ms": 4.0817000000000005,
+          "calls": 11
+        },
+        "ranking_and_decision": {
+          "inclusive_ms": 0.339,
+          "exclusive_ms": 0.339,
+          "calls": 11
+        },
+        "matching": {
+          "inclusive_ms": 4.9,
+          "exclusive_ms": 0.47929999999999995,
+          "calls": 11
+        },
+        "duplicate_resolution": {
+          "inclusive_ms": 0.0126,
+          "exclusive_ms": 0.0126,
+          "calls": 1
+        },
+        "recognition": {
+          "inclusive_ms": 1160.447,
+          "exclusive_ms": 1.1998,
+          "calls": 1
+        },
+        "annotate": {
+          "inclusive_ms": 19.2496,
+          "exclusive_ms": 19.2496,
+          "calls": 1
+        },
+        "jpeg_encoding": {
+          "inclusive_ms": 27.075,
+          "exclusive_ms": 27.075,
+          "calls": 1
+        },
+        "jpeg_base64": {
+          "inclusive_ms": 1.7956,
+          "exclusive_ms": 1.7956,
+          "calls": 1
+        },
+        "upload_sha256": {
+          "inclusive_ms": 0.1799,
+          "exclusive_ms": 0.1799,
+          "calls": 1
+        },
+        "response_construction": {
+          "inclusive_ms": 0.0981,
+          "exclusive_ms": 0.0981,
+          "calls": 1
+        },
+        "upload_close": {
+          "inclusive_ms": 0.0125,
+          "exclusive_ms": 0.0125,
+          "calls": 1
+        },
+        "response_schema_serialization": {
+          "inclusive_ms": 2.0766,
+          "exclusive_ms": 2.0766,
+          "calls": 1
+        },
+        "json_render": {
+          "inclusive_ms": 3.5987,
+          "exclusive_ms": 3.5987,
+          "calls": 1
+        },
+        "asgi_send": {
+          "inclusive_ms": 1.4991,
+          "exclusive_ms": 1.4991,
+          "calls": 3
+        },
+        "request": {
+          "inclusive_ms": 1227.0659,
+          "exclusive_ms": 2.2744,
+          "calls": 1
+        }
+      },
+      "digest": "a8b388745971213edcc047dd4f34cef08f70ce62438050c206bee10abfc96f09"
+    },
+    {
+      "case": "group-04",
+      "phase": "warm",
+      "client_ms": 926.3057,
+      "face_count": 10,
+      "backend_ms": 916.1977999992814,
+      "original_backend_residual_ms": 6.962900002690731,
+      "residual_less_new_spans_ms": 0.6200000026907313,
+      "timings": {
+        "post_lock_wait": {
+          "inclusive_ms": 0.0074,
+          "exclusive_ms": 0.0074,
+          "calls": 1
+        },
+        "asgi_receive": {
+          "inclusive_ms": 0.0091,
+          "exclusive_ms": 0.0091,
+          "calls": 1
+        },
+        "multipart": {
+          "inclusive_ms": 0.7855,
+          "exclusive_ms": 0.7764,
+          "calls": 1
+        },
+        "gallery_retrieval": {
+          "inclusive_ms": 0.0111,
+          "exclusive_ms": 0.0111,
+          "calls": 1
+        },
+        "image_decode": {
+          "inclusive_ms": 5.8965,
+          "exclusive_ms": 5.8965,
+          "calls": 1
+        },
+        "rgb_to_bgr": {
+          "inclusive_ms": 0.1785,
+          "exclusive_ms": 0.1785,
+          "calls": 1
+        },
+        "detector_resize": {
+          "inclusive_ms": 0.0022,
+          "exclusive_ms": 0.0022,
+          "calls": 1
+        },
+        "detector_padding": {
+          "inclusive_ms": 0.3118,
+          "exclusive_ms": 0.3118,
+          "calls": 1
+        },
+        "detector_blob": {
+          "inclusive_ms": 7.4885,
+          "exclusive_ms": 7.4885,
+          "calls": 1
+        },
+        "detector_inference": {
+          "inclusive_ms": 352.1573,
+          "exclusive_ms": 352.1573,
+          "calls": 1
+        },
+        "detector_box_decode": {
+          "inclusive_ms": 0.5123,
+          "exclusive_ms": 0.5123,
+          "calls": 3
+        },
+        "detector_landmark_decode": {
+          "inclusive_ms": 1.1442,
+          "exclusive_ms": 1.1442,
+          "calls": 3
+        },
+        "detector_nms": {
+          "inclusive_ms": 0.733,
+          "exclusive_ms": 0.733,
+          "calls": 1
+        },
+        "scrfd_adapter": {
+          "inclusive_ms": 365.2824,
+          "exclusive_ms": 3.2471,
+          "calls": 1
+        },
+        "landmark_and_box_mapping": {
+          "inclusive_ms": 0.4781,
+          "exclusive_ms": 0.4781,
+          "calls": 1
+        },
+        "detection": {
+          "inclusive_ms": 366.6701,
+          "exclusive_ms": 0.5956,
+          "calls": 1
+        },
+        "face_alignment": {
+          "inclusive_ms": 9.6768,
+          "exclusive_ms": 9.6768,
+          "calls": 10
+        },
+        "embedding_preprocessing": {
+          "inclusive_ms": 4.6594,
+          "exclusive_ms": 4.6594,
+          "calls": 5
+        },
+        "recognizer_session_run": {
+          "inclusive_ms": 497.8759,
+          "exclusive_ms": 497.8759,
+          "calls": 5
+        },
+        "embedding_inference": {
+          "inclusive_ms": 498.56410000000005,
+          "exclusive_ms": 0.6882,
+          "calls": 5
+        },
+        "embedding_normalization": {
+          "inclusive_ms": 0.5142,
+          "exclusive_ms": 0.5142,
+          "calls": 10
+        },
+        "similarity_calculation": {
+          "inclusive_ms": 3.5115,
+          "exclusive_ms": 3.5115,
+          "calls": 10
+        },
+        "ranking_and_decision": {
+          "inclusive_ms": 0.3111,
+          "exclusive_ms": 0.3111,
+          "calls": 10
+        },
+        "matching": {
+          "inclusive_ms": 4.2942,
+          "exclusive_ms": 0.47159999999999996,
+          "calls": 10
+        },
+        "duplicate_resolution": {
+          "inclusive_ms": 0.013,
+          "exclusive_ms": 0.013,
+          "calls": 1
+        },
+        "recognition": {
+          "inclusive_ms": 885.7109,
+          "exclusive_ms": 1.3191,
+          "calls": 1
+        },
+        "annotate": {
+          "inclusive_ms": 11.5975,
+          "exclusive_ms": 11.5975,
+          "calls": 1
+        },
+        "jpeg_encoding": {
+          "inclusive_ms": 12.0472,
+          "exclusive_ms": 12.0472,
+          "calls": 1
+        },
+        "jpeg_base64": {
+          "inclusive_ms": 0.3213,
+          "exclusive_ms": 0.3213,
+          "calls": 1
+        },
+        "upload_sha256": {
+          "inclusive_ms": 0.1429,
+          "exclusive_ms": 0.1429,
+          "calls": 1
+        },
+        "response_construction": {
+          "inclusive_ms": 0.1009,
+          "exclusive_ms": 0.1009,
+          "calls": 1
+        },
+        "upload_close": {
+          "inclusive_ms": 0.0126,
+          "exclusive_ms": 0.0126,
+          "calls": 1
+        },
+        "response_schema_serialization": {
+          "inclusive_ms": 2.5111,
+          "exclusive_ms": 2.5111,
+          "calls": 1
+        },
+        "json_render": {
+          "inclusive_ms": 0.8605,
+          "exclusive_ms": 0.8605,
+          "calls": 1
+        },
+        "asgi_send": {
+          "inclusive_ms": 1.0449,
+          "exclusive_ms": 1.0449,
+          "calls": 3
+        },
+        "request": {
+          "inclusive_ms": 923.5962,
+          "exclusive_ms": 2.3674,
+          "calls": 1
+        }
+      },
+      "digest": "27ecf097809968e7c1cced7f19a3689a4c8b0c97a90c6a9f20ef9927ee4efdc5"
+    },
+    {
+      "case": "group-08",
+      "phase": "warm",
+      "client_ms": 1078.4926,
+      "face_count": 10,
+      "backend_ms": 1068.0545000004713,
+      "original_backend_residual_ms": 9.56410000253527,
+      "residual_less_new_spans_ms": null,
+      "timings": null,
+      "digest": "a57b59c4591bf04c86dd754ba5469cbd3d283a825968d4c1a67fede83681d29c"
+    },
+    {
+      "case": "group-04",
+      "phase": "concurrent",
+      "client_ms": 913.0932,
+      "face_count": 10,
+      "backend_ms": 901.6503000002558,
+      "original_backend_residual_ms": 7.160499999372405,
+      "residual_less_new_spans_ms": null,
+      "timings": null,
+      "digest": "27ecf097809968e7c1cced7f19a3689a4c8b0c97a90c6a9f20ef9927ee4efdc5"
+    },
+    {
+      "case": "group-08",
+      "phase": "concurrent",
+      "client_ms": 1982.646,
+      "face_count": 10,
+      "backend_ms": 1063.7526000000435,
+      "original_backend_residual_ms": 10.425300003589655,
+      "residual_less_new_spans_ms": null,
+      "timings": null,
+      "digest": "a57b59c4591bf04c86dd754ba5469cbd3d283a825968d4c1a67fede83681d29c"
+    },
+    {
+      "phase": "concurrent_pair",
+      "wall_ms": 2001.0698,
+      "health_ms": 1984.3872,
+      "health_ok": true
+    },
+    {
+      "case": "group-04",
+      "phase": "concurrent",
+      "client_ms": 866.6972,
+      "face_count": 10,
+      "backend_ms": 850.9280999996918,
+      "original_backend_residual_ms": 6.270799996855203,
+      "residual_less_new_spans_ms": null,
+      "timings": null,
+      "digest": "27ecf097809968e7c1cced7f19a3689a4c8b0c97a90c6a9f20ef9927ee4efdc5"
+    },
+    {
+      "case": "group-08",
+      "phase": "concurrent",
+      "client_ms": 2006.4671,
+      "face_count": 10,
+      "backend_ms": 1128.2809999993333,
+      "original_backend_residual_ms": 12.216900002385955,
+      "residual_less_new_spans_ms": 0.738700002385956,
+      "timings": {
+        "post_lock_wait": {
+          "inclusive_ms": 859.3894,
+          "exclusive_ms": 859.3894,
+          "calls": 1
+        },
+        "asgi_receive": {
+          "inclusive_ms": 0.0089,
+          "exclusive_ms": 0.0089,
+          "calls": 1
+        },
+        "multipart": {
+          "inclusive_ms": 3.5985,
+          "exclusive_ms": 3.5896,
+          "calls": 1
+        },
+        "gallery_retrieval": {
+          "inclusive_ms": 0.0145,
+          "exclusive_ms": 0.0145,
+          "calls": 1
+        },
+        "image_decode": {
+          "inclusive_ms": 10.7347,
+          "exclusive_ms": 10.7347,
+          "calls": 1
+        },
+        "rgb_to_bgr": {
+          "inclusive_ms": 0.3836,
+          "exclusive_ms": 0.3836,
+          "calls": 1
+        },
+        "detector_resize": {
+          "inclusive_ms": 7.1979,
+          "exclusive_ms": 7.1979,
+          "calls": 1
+        },
+        "detector_padding": {
+          "inclusive_ms": 0.0153,
+          "exclusive_ms": 0.0153,
+          "calls": 1
+        },
+        "detector_blob": {
+          "inclusive_ms": 18.1802,
+          "exclusive_ms": 18.1802,
+          "calls": 1
+        },
+        "detector_inference": {
+          "inclusive_ms": 477.2982,
+          "exclusive_ms": 477.2982,
+          "calls": 1
+        },
+        "detector_box_decode": {
+          "inclusive_ms": 0.9267,
+          "exclusive_ms": 0.9267,
+          "calls": 3
+        },
+        "detector_landmark_decode": {
+          "inclusive_ms": 2.0218000000000003,
+          "exclusive_ms": 2.0218000000000003,
+          "calls": 3
+        },
+        "detector_nms": {
+          "inclusive_ms": 0.6437,
+          "exclusive_ms": 0.6437,
+          "calls": 1
+        },
+        "scrfd_adapter": {
+          "inclusive_ms": 503.1241,
+          "exclusive_ms": 4.0535,
+          "calls": 1
+        },
+        "landmark_and_box_mapping": {
+          "inclusive_ms": 0.4851,
+          "exclusive_ms": 0.4851,
+          "calls": 1
+        },
+        "detection": {
+          "inclusive_ms": 511.1556,
+          "exclusive_ms": 0.3332,
+          "calls": 1
+        },
+        "face_alignment": {
+          "inclusive_ms": 10.330099999999998,
+          "exclusive_ms": 10.330099999999998,
+          "calls": 10
+        },
+        "embedding_preprocessing": {
+          "inclusive_ms": 2.7667,
+          "exclusive_ms": 2.7667,
+          "calls": 5
+        },
+        "recognizer_session_run": {
+          "inclusive_ms": 522.4816,
+          "exclusive_ms": 522.4816,
+          "calls": 5
+        },
+        "embedding_inference": {
+          "inclusive_ms": 522.7724,
+          "exclusive_ms": 0.2908,
+          "calls": 5
+        },
+        "embedding_normalization": {
+          "inclusive_ms": 0.5494,
+          "exclusive_ms": 0.5494,
+          "calls": 10
+        },
+        "similarity_calculation": {
+          "inclusive_ms": 5.2154,
+          "exclusive_ms": 5.2154,
+          "calls": 10
+        },
+        "ranking_and_decision": {
+          "inclusive_ms": 0.33849999999999997,
+          "exclusive_ms": 0.33849999999999997,
+          "calls": 10
+        },
+        "matching": {
+          "inclusive_ms": 6.0699000000000005,
+          "exclusive_ms": 0.5159999999999999,
+          "calls": 10
+        },
+        "duplicate_resolution": {
+          "inclusive_ms": 0.0154,
+          "exclusive_ms": 0.0154,
+          "calls": 1
+        },
+        "recognition": {
+          "inclusive_ms": 1054.9274,
+          "exclusive_ms": 1.2679,
+          "calls": 1
+        },
+        "annotate": {
+          "inclusive_ms": 22.3212,
+          "exclusive_ms": 22.3212,
+          "calls": 1
+        },
+        "jpeg_encoding": {
+          "inclusive_ms": 38.8709,
+          "exclusive_ms": 38.8709,
+          "calls": 1
+        },
+        "jpeg_base64": {
+          "inclusive_ms": 0.4687,
+          "exclusive_ms": 0.4687,
+          "calls": 1
+        },
+        "upload_sha256": {
+          "inclusive_ms": 0.2257,
+          "exclusive_ms": 0.2257,
+          "calls": 1
+        },
+        "response_construction": {
+          "inclusive_ms": 0.1043,
+          "exclusive_ms": 0.1043,
+          "calls": 1
+        },
+        "upload_close": {
+          "inclusive_ms": 0.0124,
+          "exclusive_ms": 0.0124,
+          "calls": 1
+        },
+        "response_schema_serialization": {
+          "inclusive_ms": 2.1372,
+          "exclusive_ms": 2.1372,
+          "calls": 1
+        },
+        "json_render": {
+          "inclusive_ms": 1.2271,
+          "exclusive_ms": 1.2271,
+          "calls": 1
+        },
+        "asgi_send": {
+          "inclusive_ms": 1.3084,
+          "exclusive_ms": 1.3084,
+          "calls": 3
+        },
+        "request": {
+          "inclusive_ms": 1999.9773,
+          "exclusive_ms": 4.2533,
+          "calls": 1
+        }
+      },
+      "digest": "a57b59c4591bf04c86dd754ba5469cbd3d283a825968d4c1a67fede83681d29c"
+    },
+    {
+      "phase": "concurrent_pair",
+      "wall_ms": 2008.2299,
+      "health_ms": 869.6419,
+      "health_ok": true
+    },
+    {
+      "case": "group-04",
+      "phase": "concurrent",
+      "client_ms": 917.1469,
+      "face_count": 10,
+      "backend_ms": 899.6373999998468,
+      "original_backend_residual_ms": 7.428599992636009,
+      "residual_less_new_spans_ms": null,
+      "timings": null,
+      "digest": "27ecf097809968e7c1cced7f19a3689a4c8b0c97a90c6a9f20ef9927ee4efdc5"
+    },
+    {
+      "case": "group-08",
+      "phase": "concurrent",
+      "client_ms": 2007.9767,
+      "face_count": 10,
+      "backend_ms": 1078.8132000006954,
+      "original_backend_residual_ms": 17.272500002036395,
+      "residual_less_new_spans_ms": 0.7406000020363983,
+      "timings": {
+        "post_lock_wait": {
+          "inclusive_ms": 907.537,
+          "exclusive_ms": 907.537,
+          "calls": 1
+        },
+        "asgi_receive": {
+          "inclusive_ms": 0.0101,
+          "exclusive_ms": 0.0101,
+          "calls": 1
+        },
+        "multipart": {
+          "inclusive_ms": 8.0699,
+          "exclusive_ms": 8.0598,
+          "calls": 1
+        },
+        "gallery_retrieval": {
+          "inclusive_ms": 0.2022,
+          "exclusive_ms": 0.2022,
+          "calls": 1
+        },
+        "image_decode": {
+          "inclusive_ms": 15.5796,
+          "exclusive_ms": 15.5796,
+          "calls": 1
+        },
+        "rgb_to_bgr": {
+          "inclusive_ms": 0.4845,
+          "exclusive_ms": 0.4845,
+          "calls": 1
+        },
+        "detector_resize": {
+          "inclusive_ms": 11.7358,
+          "exclusive_ms": 11.7358,
+          "calls": 1
+        },
+        "detector_padding": {
+          "inclusive_ms": 0.0187,
+          "exclusive_ms": 0.0187,
+          "calls": 1
+        },
+        "detector_blob": {
+          "inclusive_ms": 22.376,
+          "exclusive_ms": 22.376,
+          "calls": 1
+        },
+        "detector_inference": {
+          "inclusive_ms": 446.3309,
+          "exclusive_ms": 446.3309,
+          "calls": 1
+        },
+        "detector_box_decode": {
+          "inclusive_ms": 1.0899,
+          "exclusive_ms": 1.0899,
+          "calls": 3
+        },
+        "detector_landmark_decode": {
+          "inclusive_ms": 2.3253999999999997,
+          "exclusive_ms": 2.3253999999999997,
+          "calls": 3
+        },
+        "detector_nms": {
+          "inclusive_ms": 1.3266,
+          "exclusive_ms": 1.3266,
+          "calls": 1
+        },
+        "scrfd_adapter": {
+          "inclusive_ms": 478.0278,
+          "exclusive_ms": 4.579,
+          "calls": 1
+        },
+        "landmark_and_box_mapping": {
+          "inclusive_ms": 0.5065,
+          "exclusive_ms": 0.5065,
+          "calls": 1
+        },
+        "detection": {
+          "inclusive_ms": 490.7419,
+          "exclusive_ms": 0.4531,
+          "calls": 1
+        },
+        "face_alignment": {
+          "inclusive_ms": 10.623099999999999,
+          "exclusive_ms": 10.623099999999999,
+          "calls": 10
+        },
+        "embedding_preprocessing": {
+          "inclusive_ms": 2.8793999999999995,
+          "exclusive_ms": 2.8793999999999995,
+          "calls": 5
+        },
+        "recognizer_session_run": {
+          "inclusive_ms": 499.8784,
+          "exclusive_ms": 499.8784,
+          "calls": 5
+        },
+        "embedding_inference": {
+          "inclusive_ms": 500.2008,
+          "exclusive_ms": 0.3224,
+          "calls": 5
+        },
+        "embedding_normalization": {
+          "inclusive_ms": 0.5176,
+          "exclusive_ms": 0.5176,
+          "calls": 10
+        },
+        "similarity_calculation": {
+          "inclusive_ms": 4.636699999999999,
+          "exclusive_ms": 4.636699999999999,
+          "calls": 10
+        },
+        "ranking_and_decision": {
+          "inclusive_ms": 0.6352,
+          "exclusive_ms": 0.6352,
+          "calls": 10
+        },
+        "matching": {
+          "inclusive_ms": 5.758399999999999,
+          "exclusive_ms": 0.4865,
+          "calls": 10
+        },
+        "duplicate_resolution": {
+          "inclusive_ms": 0.0165,
+          "exclusive_ms": 0.0165,
+          "calls": 1
+        },
+        "recognition": {
+          "inclusive_ms": 1011.9587,
+          "exclusive_ms": 1.221,
+          "calls": 1
+        },
+        "annotate": {
+          "inclusive_ms": 18.8808,
+          "exclusive_ms": 18.8808,
+          "calls": 1
+        },
+        "jpeg_encoding": {
+          "inclusive_ms": 30.7813,
+          "exclusive_ms": 30.7813,
+          "calls": 1
+        },
+        "jpeg_base64": {
+          "inclusive_ms": 0.4061,
+          "exclusive_ms": 0.4061,
+          "calls": 1
+        },
+        "upload_sha256": {
+          "inclusive_ms": 0.1662,
+          "exclusive_ms": 0.1662,
+          "calls": 1
+        },
+        "response_construction": {
+          "inclusive_ms": 0.0829,
+          "exclusive_ms": 0.0829,
+          "calls": 1
+        },
+        "upload_close": {
+          "inclusive_ms": 0.0116,
+          "exclusive_ms": 0.0116,
+          "calls": 1
+        },
+        "response_schema_serialization": {
+          "inclusive_ms": 1.7362,
+          "exclusive_ms": 1.7362,
+          "calls": 1
+        },
+        "json_render": {
+          "inclusive_ms": 0.859,
+          "exclusive_ms": 0.859,
+          "calls": 1
+        },
+        "asgi_send": {
+          "inclusive_ms": 1.0467,
+          "exclusive_ms": 1.0467,
+          "calls": 3
+        },
+        "request": {
+          "inclusive_ms": 2002.1395,
+          "exclusive_ms": 4.3368,
+          "calls": 1
+        }
+      },
+      "digest": "a57b59c4591bf04c86dd754ba5469cbd3d283a825968d4c1a67fede83681d29c"
+    },
+    {
+      "phase": "concurrent_pair",
+      "wall_ms": 2009.5268,
+      "health_ms": 919.532,
+      "health_ok": true
+    },
+    {
+      "case": "group-00",
+      "phase": "group_evaluation",
+      "client_ms": 1147.2612,
+      "face_count": 11,
+      "backend_ms": 1137.66459999988,
+      "original_backend_residual_ms": 9.841799998866918,
+      "residual_less_new_spans_ms": null,
+      "timings": null,
+      "digest": "a8b388745971213edcc047dd4f34cef08f70ce62438050c206bee10abfc96f09"
+    },
+    {
+      "case": "group-01",
+      "phase": "group_evaluation",
+      "client_ms": 1276.4508,
+      "face_count": 10,
+      "backend_ms": 1264.5320999999967,
+      "original_backend_residual_ms": 10.054099997432786,
+      "residual_less_new_spans_ms": 0.6360999974327868,
+      "timings": {
+        "post_lock_wait": {
+          "inclusive_ms": 0.0108,
+          "exclusive_ms": 0.0108,
+          "calls": 1
+        },
+        "asgi_receive": {
+          "inclusive_ms": 0.0104,
+          "exclusive_ms": 0.0104,
+          "calls": 1
+        },
+        "multipart": {
+          "inclusive_ms": 0.9987,
+          "exclusive_ms": 0.9883,
+          "calls": 1
+        },
+        "gallery_retrieval": {
+          "inclusive_ms": 0.0131,
+          "exclusive_ms": 0.0131,
+          "calls": 1
+        },
+        "image_decode": {
+          "inclusive_ms": 8.7843,
+          "exclusive_ms": 8.7843,
+          "calls": 1
+        },
+        "rgb_to_bgr": {
+          "inclusive_ms": 0.3319,
+          "exclusive_ms": 0.3319,
+          "calls": 1
+        },
+        "detector_resize": {
+          "inclusive_ms": 20.8887,
+          "exclusive_ms": 20.8887,
+          "calls": 1
+        },
+        "detector_padding": {
+          "inclusive_ms": 0.017,
+          "exclusive_ms": 0.017,
+          "calls": 1
+        },
+        "detector_blob": {
+          "inclusive_ms": 12.4708,
+          "exclusive_ms": 12.4708,
+          "calls": 1
+        },
+        "detector_inference": {
+          "inclusive_ms": 516.774,
+          "exclusive_ms": 516.774,
+          "calls": 1
+        },
+        "detector_box_decode": {
+          "inclusive_ms": 0.8786,
+          "exclusive_ms": 0.8786,
+          "calls": 3
+        },
+        "detector_landmark_decode": {
+          "inclusive_ms": 2.4332,
+          "exclusive_ms": 2.4332,
+          "calls": 3
+        },
+        "detector_nms": {
+          "inclusive_ms": 0.6753,
+          "exclusive_ms": 0.6753,
+          "calls": 1
+        },
+        "scrfd_adapter": {
+          "inclusive_ms": 536.1956,
+          "exclusive_ms": 2.9637,
+          "calls": 1
+        },
+        "landmark_and_box_mapping": {
+          "inclusive_ms": 0.4621,
+          "exclusive_ms": 0.4621,
+          "calls": 1
+        },
+        "detection": {
+          "inclusive_ms": 557.9332,
+          "exclusive_ms": 0.3698,
+          "calls": 1
+        },
+        "face_alignment": {
+          "inclusive_ms": 9.450600000000001,
+          "exclusive_ms": 9.450600000000001,
+          "calls": 10
+        },
+        "embedding_preprocessing": {
+          "inclusive_ms": 2.5715,
+          "exclusive_ms": 2.5715,
+          "calls": 5
+        },
+        "recognizer_session_run": {
+          "inclusive_ms": 610.7035,
+          "exclusive_ms": 610.7035,
+          "calls": 5
+        },
+        "embedding_inference": {
+          "inclusive_ms": 611.0671,
+          "exclusive_ms": 0.3636,
+          "calls": 5
+        },
+        "embedding_normalization": {
+          "inclusive_ms": 0.49129999999999996,
+          "exclusive_ms": 0.49129999999999996,
+          "calls": 10
+        },
+        "similarity_calculation": {
+          "inclusive_ms": 4.6669,
+          "exclusive_ms": 4.6669,
+          "calls": 10
+        },
+        "ranking_and_decision": {
+          "inclusive_ms": 0.312,
+          "exclusive_ms": 0.312,
+          "calls": 10
+        },
+        "matching": {
+          "inclusive_ms": 5.445800000000001,
+          "exclusive_ms": 0.4669,
+          "calls": 10
+        },
+        "duplicate_resolution": {
+          "inclusive_ms": 0.016,
+          "exclusive_ms": 0.016,
+          "calls": 1
+        },
+        "recognition": {
+          "inclusive_ms": 1188.1406,
+          "exclusive_ms": 1.1651,
+          "calls": 1
+        },
+        "annotate": {
+          "inclusive_ms": 20.4136,
+          "exclusive_ms": 20.4136,
+          "calls": 1
+        },
+        "jpeg_encoding": {
+          "inclusive_ms": 45.9531,
+          "exclusive_ms": 45.9531,
+          "calls": 1
+        },
+        "jpeg_base64": {
+          "inclusive_ms": 0.3961,
+          "exclusive_ms": 0.3961,
+          "calls": 1
+        },
+        "upload_sha256": {
+          "inclusive_ms": 0.1818,
+          "exclusive_ms": 0.1818,
+          "calls": 1
+        },
+        "response_construction": {
+          "inclusive_ms": 0.0909,
+          "exclusive_ms": 0.0909,
+          "calls": 1
+        },
+        "upload_close": {
+          "inclusive_ms": 0.0106,
+          "exclusive_ms": 0.0106,
+          "calls": 1
+        },
+        "response_schema_serialization": {
+          "inclusive_ms": 1.5664,
+          "exclusive_ms": 1.5664,
+          "calls": 1
+        },
+        "json_render": {
+          "inclusive_ms": 1.1842,
+          "exclusive_ms": 1.1842,
+          "calls": 1
+        },
+        "asgi_send": {
+          "inclusive_ms": 0.8268,
+          "exclusive_ms": 0.8268,
+          "calls": 3
+        },
+        "request": {
+          "inclusive_ms": 1272.1072,
+          "exclusive_ms": 3.2043,
+          "calls": 1
+        }
+      },
+      "digest": "08e1ba311109763ca6afc12ad995bb85e7adc47afa8e62401b7357f8b91db890"
+    },
+    {
+      "case": "group-02",
+      "phase": "group_evaluation",
+      "client_ms": 1145.0375,
+      "face_count": 11,
+      "backend_ms": 1135.412499999802,
+      "original_backend_residual_ms": 6.968800000322517,
+      "residual_less_new_spans_ms": null,
+      "timings": null,
+      "digest": "15d2e2e0f6d98e81151a5ee37bac4f24abf5a61fb740dd6466859ef37c08ff71"
+    },
+    {
+      "case": "group-03",
+      "phase": "group_evaluation",
+      "client_ms": 985.1029,
+      "face_count": 9,
+      "backend_ms": 970.0962999995681,
+      "original_backend_residual_ms": 7.820699999683711,
+      "residual_less_new_spans_ms": 0.6193999996837114,
+      "timings": {
+        "post_lock_wait": {
+          "inclusive_ms": 0.0098,
+          "exclusive_ms": 0.0098,
+          "calls": 1
+        },
+        "asgi_receive": {
+          "inclusive_ms": 0.0084,
+          "exclusive_ms": 0.0084,
+          "calls": 1
+        },
+        "multipart": {
+          "inclusive_ms": 1.1453,
+          "exclusive_ms": 1.1369,
+          "calls": 1
+        },
+        "gallery_retrieval": {
+          "inclusive_ms": 0.0091,
+          "exclusive_ms": 0.0091,
+          "calls": 1
+        },
+        "image_decode": {
+          "inclusive_ms": 6.1476,
+          "exclusive_ms": 6.1476,
+          "calls": 1
+        },
+        "rgb_to_bgr": {
+          "inclusive_ms": 0.2466,
+          "exclusive_ms": 0.2466,
+          "calls": 1
+        },
+        "detector_resize": {
+          "inclusive_ms": 0.0027,
+          "exclusive_ms": 0.0027,
+          "calls": 1
+        },
+        "detector_padding": {
+          "inclusive_ms": 0.0086,
+          "exclusive_ms": 0.0086,
+          "calls": 1
+        },
+        "detector_blob": {
+          "inclusive_ms": 16.5576,
+          "exclusive_ms": 16.5576,
+          "calls": 1
+        },
+        "detector_inference": {
+          "inclusive_ms": 433.1344,
+          "exclusive_ms": 433.1344,
+          "calls": 1
+        },
+        "detector_box_decode": {
+          "inclusive_ms": 0.8431,
+          "exclusive_ms": 0.8431,
+          "calls": 3
+        },
+        "detector_landmark_decode": {
+          "inclusive_ms": 2.3681,
+          "exclusive_ms": 2.3681,
+          "calls": 3
+        },
+        "detector_nms": {
+          "inclusive_ms": 0.7382,
+          "exclusive_ms": 0.7382,
+          "calls": 1
+        },
+        "scrfd_adapter": {
+          "inclusive_ms": 456.5119,
+          "exclusive_ms": 2.8705,
+          "calls": 1
+        },
+        "landmark_and_box_mapping": {
+          "inclusive_ms": 0.5063,
+          "exclusive_ms": 0.5063,
+          "calls": 1
+        },
+        "detection": {
+          "inclusive_ms": 457.328,
+          "exclusive_ms": 0.2985,
+          "calls": 1
+        },
+        "face_alignment": {
+          "inclusive_ms": 8.2626,
+          "exclusive_ms": 8.2626,
+          "calls": 9
+        },
+        "embedding_preprocessing": {
+          "inclusive_ms": 2.1888,
+          "exclusive_ms": 2.1888,
+          "calls": 5
+        },
+        "recognizer_session_run": {
+          "inclusive_ms": 456.61539999999997,
+          "exclusive_ms": 456.61539999999997,
+          "calls": 5
+        },
+        "embedding_inference": {
+          "inclusive_ms": 456.9236,
+          "exclusive_ms": 0.30820000000000003,
+          "calls": 5
+        },
+        "embedding_normalization": {
+          "inclusive_ms": 0.48680000000000007,
+          "exclusive_ms": 0.48680000000000007,
+          "calls": 9
+        },
+        "similarity_calculation": {
+          "inclusive_ms": 3.1357,
+          "exclusive_ms": 3.1357,
+          "calls": 9
+        },
+        "ranking_and_decision": {
+          "inclusive_ms": 0.28900000000000003,
+          "exclusive_ms": 0.28900000000000003,
+          "calls": 9
+        },
+        "matching": {
+          "inclusive_ms": 3.9305,
+          "exclusive_ms": 0.5058,
+          "calls": 9
+        },
+        "duplicate_resolution": {
+          "inclusive_ms": 0.0138,
+          "exclusive_ms": 0.0138,
+          "calls": 1
+        },
+        "recognition": {
+          "inclusive_ms": 930.1979,
+          "exclusive_ms": 1.0638,
+          "calls": 1
+        },
+        "annotate": {
+          "inclusive_ms": 13.1097,
+          "exclusive_ms": 13.1097,
+          "calls": 1
+        },
+        "jpeg_encoding": {
+          "inclusive_ms": 19.0804,
+          "exclusive_ms": 19.0804,
+          "calls": 1
+        },
+        "jpeg_base64": {
+          "inclusive_ms": 0.3053,
+          "exclusive_ms": 0.3053,
+          "calls": 1
+        },
+        "upload_sha256": {
+          "inclusive_ms": 0.676,
+          "exclusive_ms": 0.676,
+          "calls": 1
+        },
+        "response_construction": {
+          "inclusive_ms": 0.1082,
+          "exclusive_ms": 0.1082,
+          "calls": 1
+        },
+        "upload_close": {
+          "inclusive_ms": 0.0149,
+          "exclusive_ms": 0.0149,
+          "calls": 1
+        },
+        "response_schema_serialization": {
+          "inclusive_ms": 1.7925,
+          "exclusive_ms": 1.7925,
+          "calls": 1
+        },
+        "json_render": {
+          "inclusive_ms": 1.1356,
+          "exclusive_ms": 1.1356,
+          "calls": 1
+        },
+        "asgi_send": {
+          "inclusive_ms": 4.2473,
+          "exclusive_ms": 4.2473,
+          "calls": 3
+        },
+        "request": {
+          "inclusive_ms": 980.7281,
+          "exclusive_ms": 2.5019,
+          "calls": 1
+        }
+      },
+      "digest": "2dd51226975ced27067d5836191d687a3c283f06ee7d581df3e7b4577df6c86a"
+    },
+    {
+      "case": "group-04",
+      "phase": "group_evaluation",
+      "client_ms": 1123.68,
+      "face_count": 10,
+      "backend_ms": 1108.0959999999322,
+      "original_backend_residual_ms": 8.028200002627273,
+      "residual_less_new_spans_ms": 0.6568000026272722,
+      "timings": {
+        "post_lock_wait": {
+          "inclusive_ms": 0.0115,
+          "exclusive_ms": 0.0115,
+          "calls": 1
+        },
+        "asgi_receive": {
+          "inclusive_ms": 0.0094,
+          "exclusive_ms": 0.0094,
+          "calls": 1
+        },
+        "multipart": {
+          "inclusive_ms": 0.86,
+          "exclusive_ms": 0.8506,
+          "calls": 1
+        },
+        "gallery_retrieval": {
+          "inclusive_ms": 0.0134,
+          "exclusive_ms": 0.0134,
+          "calls": 1
+        },
+        "image_decode": {
+          "inclusive_ms": 6.8177,
+          "exclusive_ms": 6.8177,
+          "calls": 1
+        },
+        "rgb_to_bgr": {
+          "inclusive_ms": 0.2388,
+          "exclusive_ms": 0.2388,
+          "calls": 1
+        },
+        "detector_resize": {
+          "inclusive_ms": 0.0057,
+          "exclusive_ms": 0.0057,
+          "calls": 1
+        },
+        "detector_padding": {
+          "inclusive_ms": 0.3294,
+          "exclusive_ms": 0.3294,
+          "calls": 1
+        },
+        "detector_blob": {
+          "inclusive_ms": 9.8776,
+          "exclusive_ms": 9.8776,
+          "calls": 1
+        },
+        "detector_inference": {
+          "inclusive_ms": 362.8934,
+          "exclusive_ms": 362.8934,
+          "calls": 1
+        },
+        "detector_box_decode": {
+          "inclusive_ms": 0.8451,
+          "exclusive_ms": 0.8451,
+          "calls": 3
+        },
+        "detector_landmark_decode": {
+          "inclusive_ms": 1.8076,
+          "exclusive_ms": 1.8076,
+          "calls": 3
+        },
+        "detector_nms": {
+          "inclusive_ms": 0.6166,
+          "exclusive_ms": 0.6166,
+          "calls": 1
+        },
+        "scrfd_adapter": {
+          "inclusive_ms": 379.6071,
+          "exclusive_ms": 3.5668,
+          "calls": 1
+        },
+        "landmark_and_box_mapping": {
+          "inclusive_ms": 0.4359,
+          "exclusive_ms": 0.4359,
+          "calls": 1
+        },
+        "detection": {
+          "inclusive_ms": 380.6567,
+          "exclusive_ms": 0.2786,
+          "calls": 1
+        },
+        "face_alignment": {
+          "inclusive_ms": 9.7461,
+          "exclusive_ms": 9.7461,
+          "calls": 10
+        },
+        "embedding_preprocessing": {
+          "inclusive_ms": 2.7879,
+          "exclusive_ms": 2.7879,
+          "calls": 5
+        },
+        "recognizer_session_run": {
+          "inclusive_ms": 673.4371,
+          "exclusive_ms": 673.4371,
+          "calls": 5
+        },
+        "embedding_inference": {
+          "inclusive_ms": 673.7419,
+          "exclusive_ms": 0.30479999999999996,
+          "calls": 5
+        },
+        "embedding_normalization": {
+          "inclusive_ms": 0.48300000000000004,
+          "exclusive_ms": 0.48300000000000004,
+          "calls": 10
+        },
+        "similarity_calculation": {
+          "inclusive_ms": 4.0878000000000005,
+          "exclusive_ms": 4.0878000000000005,
+          "calls": 10
+        },
+        "ranking_and_decision": {
+          "inclusive_ms": 0.3003,
+          "exclusive_ms": 0.3003,
+          "calls": 10
+        },
+        "matching": {
+          "inclusive_ms": 4.8273,
+          "exclusive_ms": 0.4392,
+          "calls": 10
+        },
+        "duplicate_resolution": {
+          "inclusive_ms": 0.0126,
+          "exclusive_ms": 0.0126,
+          "calls": 1
+        },
+        "recognition": {
+          "inclusive_ms": 1073.5235,
+          "exclusive_ms": 1.268,
+          "calls": 1
+        },
+        "annotate": {
+          "inclusive_ms": 14.1311,
+          "exclusive_ms": 14.1311,
+          "calls": 1
+        },
+        "jpeg_encoding": {
+          "inclusive_ms": 12.4973,
+          "exclusive_ms": 12.4973,
+          "calls": 1
+        },
+        "jpeg_base64": {
+          "inclusive_ms": 0.3699,
+          "exclusive_ms": 0.3699,
+          "calls": 1
+        },
+        "upload_sha256": {
+          "inclusive_ms": 0.1819,
+          "exclusive_ms": 0.1819,
+          "calls": 1
+        },
+        "response_construction": {
+          "inclusive_ms": 0.107,
+          "exclusive_ms": 0.107,
+          "calls": 1
+        },
+        "upload_close": {
+          "inclusive_ms": 0.0143,
+          "exclusive_ms": 0.0143,
+          "calls": 1
+        },
+        "response_schema_serialization": {
+          "inclusive_ms": 1.9941,
+          "exclusive_ms": 1.9941,
+          "calls": 1
+        },
+        "json_render": {
+          "inclusive_ms": 6.5053,
+          "exclusive_ms": 6.5053,
+          "calls": 1
+        },
+        "asgi_send": {
+          "inclusive_ms": 1.1092,
+          "exclusive_ms": 1.1092,
+          "calls": 3
+        },
+        "request": {
+          "inclusive_ms": 1120.8134,
+          "exclusive_ms": 2.4384,
+          "calls": 1
+        }
+      },
+      "digest": "27ecf097809968e7c1cced7f19a3689a4c8b0c97a90c6a9f20ef9927ee4efdc5"
+    },
+    {
+      "case": "group-05",
+      "phase": "group_evaluation",
+      "client_ms": 924.8332,
+      "face_count": 10,
+      "backend_ms": 914.2254999997022,
+      "original_backend_residual_ms": 5.136199997650692,
+      "residual_less_new_spans_ms": null,
+      "timings": null,
+      "digest": "707d34ad28b76911cba47994cf2d58d6629aded5c962948598f0b3ec458a7b67"
+    },
+    {
+      "case": "group-06",
+      "phase": "group_evaluation",
+      "client_ms": 981.7901,
+      "face_count": 10,
+      "backend_ms": 971.5894000000844,
+      "original_backend_residual_ms": 5.214299998442584,
+      "residual_less_new_spans_ms": null,
+      "timings": null,
+      "digest": "71c65bfd7c940ae3dba4feb9a2c02cc2cbd906c9261204cc3b385ebd4dcf5035"
+    },
+    {
+      "case": "group-07",
+      "phase": "group_evaluation",
+      "client_ms": 1072.4155,
+      "face_count": 11,
+      "backend_ms": 1061.1116999998558,
+      "original_backend_residual_ms": 7.017099998847698,
+      "residual_less_new_spans_ms": 0.9334999988476973,
+      "timings": {
+        "post_lock_wait": {
+          "inclusive_ms": 0.0082,
+          "exclusive_ms": 0.0082,
+          "calls": 1
+        },
+        "asgi_receive": {
+          "inclusive_ms": 0.0079,
+          "exclusive_ms": 0.0079,
+          "calls": 1
+        },
+        "multipart": {
+          "inclusive_ms": 1.0461,
+          "exclusive_ms": 1.0382,
+          "calls": 1
+        },
+        "gallery_retrieval": {
+          "inclusive_ms": 0.0106,
+          "exclusive_ms": 0.0106,
+          "calls": 1
+        },
+        "image_decode": {
+          "inclusive_ms": 5.5355,
+          "exclusive_ms": 5.5355,
+          "calls": 1
+        },
+        "rgb_to_bgr": {
+          "inclusive_ms": 0.2197,
+          "exclusive_ms": 0.2197,
+          "calls": 1
+        },
+        "detector_resize": {
+          "inclusive_ms": 0.0026,
+          "exclusive_ms": 0.0026,
+          "calls": 1
+        },
+        "detector_padding": {
+          "inclusive_ms": 0.0083,
+          "exclusive_ms": 0.0083,
+          "calls": 1
+        },
+        "detector_blob": {
+          "inclusive_ms": 14.6584,
+          "exclusive_ms": 14.6584,
+          "calls": 1
+        },
+        "detector_inference": {
+          "inclusive_ms": 431.1187,
+          "exclusive_ms": 431.1187,
+          "calls": 1
+        },
+        "detector_box_decode": {
+          "inclusive_ms": 1.1883,
+          "exclusive_ms": 1.1883,
+          "calls": 3
+        },
+        "detector_landmark_decode": {
+          "inclusive_ms": 2.0060000000000002,
+          "exclusive_ms": 2.0060000000000002,
+          "calls": 3
+        },
+        "detector_nms": {
+          "inclusive_ms": 1.2291,
+          "exclusive_ms": 1.2291,
+          "calls": 1
+        },
+        "scrfd_adapter": {
+          "inclusive_ms": 452.7623,
+          "exclusive_ms": 2.5618,
+          "calls": 1
+        },
+        "landmark_and_box_mapping": {
+          "inclusive_ms": 0.7189,
+          "exclusive_ms": 0.7189,
+          "calls": 1
+        },
+        "detection": {
+          "inclusive_ms": 454.1579,
+          "exclusive_ms": 0.6658,
+          "calls": 1
+        },
+        "face_alignment": {
+          "inclusive_ms": 11.756200000000002,
+          "exclusive_ms": 11.756200000000002,
+          "calls": 11
+        },
+        "embedding_preprocessing": {
+          "inclusive_ms": 3.3476,
+          "exclusive_ms": 3.3476,
+          "calls": 6
+        },
+        "recognizer_session_run": {
+          "inclusive_ms": 534.6551000000001,
+          "exclusive_ms": 534.6551000000001,
+          "calls": 6
+        },
+        "embedding_inference": {
+          "inclusive_ms": 535.0913,
+          "exclusive_ms": 0.4362,
+          "calls": 6
+        },
+        "embedding_normalization": {
+          "inclusive_ms": 0.6056,
+          "exclusive_ms": 0.6056,
+          "calls": 11
+        },
+        "similarity_calculation": {
+          "inclusive_ms": 6.9768,
+          "exclusive_ms": 6.9768,
+          "calls": 11
+        },
+        "ranking_and_decision": {
+          "inclusive_ms": 0.7498000000000001,
+          "exclusive_ms": 0.7498000000000001,
+          "calls": 11
+        },
+        "matching": {
+          "inclusive_ms": 8.438,
+          "exclusive_ms": 0.7114,
+          "calls": 11
+        },
+        "duplicate_resolution": {
+          "inclusive_ms": 0.0155,
+          "exclusive_ms": 0.0155,
+          "calls": 1
+        },
+        "recognition": {
+          "inclusive_ms": 1015.1523,
+          "exclusive_ms": 1.7402,
+          "calls": 1
+        },
+        "annotate": {
+          "inclusive_ms": 14.8305,
+          "exclusive_ms": 14.8305,
+          "calls": 1
+        },
+        "jpeg_encoding": {
+          "inclusive_ms": 24.5182,
+          "exclusive_ms": 24.5182,
+          "calls": 1
+        },
+        "jpeg_base64": {
+          "inclusive_ms": 0.3467,
+          "exclusive_ms": 0.3467,
+          "calls": 1
+        },
+        "upload_sha256": {
+          "inclusive_ms": 0.2118,
+          "exclusive_ms": 0.2118,
+          "calls": 1
+        },
+        "response_construction": {
+          "inclusive_ms": 0.0905,
+          "exclusive_ms": 0.0905,
+          "calls": 1
+        },
+        "upload_close": {
+          "inclusive_ms": 0.0111,
+          "exclusive_ms": 0.0111,
+          "calls": 1
+        },
+        "response_schema_serialization": {
+          "inclusive_ms": 2.5489,
+          "exclusive_ms": 2.5489,
+          "calls": 1
+        },
+        "json_render": {
+          "inclusive_ms": 1.087,
+          "exclusive_ms": 1.087,
+          "calls": 1
+        },
+        "asgi_send": {
+          "inclusive_ms": 0.8149000000000001,
+          "exclusive_ms": 0.8149000000000001,
+          "calls": 3
+        },
+        "request": {
+          "inclusive_ms": 1068.6697,
+          "exclusive_ms": 2.2377,
+          "calls": 1
+        }
+      },
+      "digest": "e6d6e7eb8f2fc523f361331fdd0f58e21d95f91ae0df132ef56fd2e039a38548"
+    },
+    {
+      "case": "group-08",
+      "phase": "group_evaluation",
+      "client_ms": 1045.6827,
+      "face_count": 10,
+      "backend_ms": 1035.5030000000625,
+      "original_backend_residual_ms": 10.390200000983896,
+      "residual_less_new_spans_ms": 0.7680000009838963,
+      "timings": {
+        "post_lock_wait": {
+          "inclusive_ms": 0.011,
+          "exclusive_ms": 0.011,
+          "calls": 1
+        },
+        "asgi_receive": {
+          "inclusive_ms": 0.0082,
+          "exclusive_ms": 0.0082,
+          "calls": 1
+        },
+        "multipart": {
+          "inclusive_ms": 0.819,
+          "exclusive_ms": 0.8108,
+          "calls": 1
+        },
+        "gallery_retrieval": {
+          "inclusive_ms": 0.0109,
+          "exclusive_ms": 0.0109,
+          "calls": 1
+        },
+        "image_decode": {
+          "inclusive_ms": 8.7496,
+          "exclusive_ms": 8.7496,
+          "calls": 1
+        },
+        "rgb_to_bgr": {
+          "inclusive_ms": 0.3748,
+          "exclusive_ms": 0.3748,
+          "calls": 1
+        },
+        "detector_resize": {
+          "inclusive_ms": 11.5741,
+          "exclusive_ms": 11.5741,
+          "calls": 1
+        },
+        "detector_padding": {
+          "inclusive_ms": 0.0177,
+          "exclusive_ms": 0.0177,
+          "calls": 1
+        },
+        "detector_blob": {
+          "inclusive_ms": 14.3466,
+          "exclusive_ms": 14.3466,
+          "calls": 1
+        },
+        "detector_inference": {
+          "inclusive_ms": 496.0214,
+          "exclusive_ms": 496.0214,
+          "calls": 1
+        },
+        "detector_box_decode": {
+          "inclusive_ms": 0.9594,
+          "exclusive_ms": 0.9594,
+          "calls": 3
+        },
+        "detector_landmark_decode": {
+          "inclusive_ms": 2.2542999999999997,
+          "exclusive_ms": 2.2542999999999997,
+          "calls": 3
+        },
+        "detector_nms": {
+          "inclusive_ms": 0.7442,
+          "exclusive_ms": 0.7442,
+          "calls": 1
+        },
+        "scrfd_adapter": {
+          "inclusive_ms": 517.7736,
+          "exclusive_ms": 3.4477,
+          "calls": 1
+        },
+        "landmark_and_box_mapping": {
+          "inclusive_ms": 0.5513,
+          "exclusive_ms": 0.5513,
+          "calls": 1
+        },
+        "detection": {
+          "inclusive_ms": 530.2665,
+          "exclusive_ms": 0.3498,
+          "calls": 1
+        },
+        "face_alignment": {
+          "inclusive_ms": 8.7443,
+          "exclusive_ms": 8.7443,
+          "calls": 10
+        },
+        "embedding_preprocessing": {
+          "inclusive_ms": 3.1076,
+          "exclusive_ms": 3.1076,
+          "calls": 5
+        },
+        "recognizer_session_run": {
+          "inclusive_ms": 425.6617,
+          "exclusive_ms": 425.6617,
+          "calls": 5
+        },
+        "embedding_inference": {
+          "inclusive_ms": 425.9989,
+          "exclusive_ms": 0.3372,
+          "calls": 5
+        },
+        "embedding_normalization": {
+          "inclusive_ms": 0.5604,
+          "exclusive_ms": 0.5604,
+          "calls": 10
+        },
+        "similarity_calculation": {
+          "inclusive_ms": 3.5991,
+          "exclusive_ms": 3.5991,
+          "calls": 10
+        },
+        "ranking_and_decision": {
+          "inclusive_ms": 0.29900000000000004,
+          "exclusive_ms": 0.29900000000000004,
+          "calls": 10
+        },
+        "matching": {
+          "inclusive_ms": 4.3699,
+          "exclusive_ms": 0.4718,
+          "calls": 10
+        },
+        "duplicate_resolution": {
+          "inclusive_ms": 0.0199,
+          "exclusive_ms": 0.0199,
+          "calls": 1
+        },
+        "recognition": {
+          "inclusive_ms": 974.3396,
+          "exclusive_ms": 1.2721,
+          "calls": 1
+        },
+        "annotate": {
+          "inclusive_ms": 21.3518,
+          "exclusive_ms": 21.3518,
+          "calls": 1
+        },
+        "jpeg_encoding": {
+          "inclusive_ms": 29.3474,
+          "exclusive_ms": 29.3474,
+          "calls": 1
+        },
+        "jpeg_base64": {
+          "inclusive_ms": 0.5523,
+          "exclusive_ms": 0.5523,
+          "calls": 1
+        },
+        "upload_sha256": {
+          "inclusive_ms": 0.2611,
+          "exclusive_ms": 0.2611,
+          "calls": 1
+        },
+        "response_construction": {
+          "inclusive_ms": 0.2059,
+          "exclusive_ms": 0.2059,
+          "calls": 1
+        },
+        "upload_close": {
+          "inclusive_ms": 0.0143,
+          "exclusive_ms": 0.0143,
+          "calls": 1
+        },
+        "response_schema_serialization": {
+          "inclusive_ms": 1.714,
+          "exclusive_ms": 1.714,
+          "calls": 1
+        },
+        "json_render": {
+          "inclusive_ms": 1.1709,
+          "exclusive_ms": 1.1709,
+          "calls": 1
+        },
+        "asgi_send": {
+          "inclusive_ms": 1.1715,
+          "exclusive_ms": 1.1715,
+          "calls": 3
+        },
+        "request": {
+          "inclusive_ms": 1042.5235,
+          "exclusive_ms": 2.4294,
+          "calls": 1
+        }
+      },
+      "digest": "a57b59c4591bf04c86dd754ba5469cbd3d283a825968d4c1a67fede83681d29c"
+    },
+    {
+      "case": "group-09",
+      "phase": "group_evaluation",
+      "client_ms": 674.8298,
+      "face_count": 10,
+      "backend_ms": 665.310600000339,
+      "original_backend_residual_ms": 4.351100000349106,
+      "residual_less_new_spans_ms": 0.7093000003491059,
+      "timings": {
+        "post_lock_wait": {
+          "inclusive_ms": 0.0104,
+          "exclusive_ms": 0.0104,
+          "calls": 1
+        },
+        "asgi_receive": {
+          "inclusive_ms": 0.0078,
+          "exclusive_ms": 0.0078,
+          "calls": 1
+        },
+        "multipart": {
+          "inclusive_ms": 1.0604,
+          "exclusive_ms": 1.0526,
+          "calls": 1
+        },
+        "gallery_retrieval": {
+          "inclusive_ms": 0.0101,
+          "exclusive_ms": 0.0101,
+          "calls": 1
+        },
+        "image_decode": {
+          "inclusive_ms": 3.0735,
+          "exclusive_ms": 3.0735,
+          "calls": 1
+        },
+        "rgb_to_bgr": {
+          "inclusive_ms": 0.1406,
+          "exclusive_ms": 0.1406,
+          "calls": 1
+        },
+        "detector_resize": {
+          "inclusive_ms": 0.0157,
+          "exclusive_ms": 0.0157,
+          "calls": 1
+        },
+        "detector_padding": {
+          "inclusive_ms": 0.0076,
+          "exclusive_ms": 0.0076,
+          "calls": 1
+        },
+        "detector_blob": {
+          "inclusive_ms": 3.7131,
+          "exclusive_ms": 3.7131,
+          "calls": 1
+        },
+        "detector_inference": {
+          "inclusive_ms": 171.8962,
+          "exclusive_ms": 171.8962,
+          "calls": 1
+        },
+        "detector_box_decode": {
+          "inclusive_ms": 0.5952,
+          "exclusive_ms": 0.5952,
+          "calls": 3
+        },
+        "detector_landmark_decode": {
+          "inclusive_ms": 1.1569,
+          "exclusive_ms": 1.1569,
+          "calls": 3
+        },
+        "detector_nms": {
+          "inclusive_ms": 0.6956,
+          "exclusive_ms": 0.6956,
+          "calls": 1
+        },
+        "scrfd_adapter": {
+          "inclusive_ms": 180.0876,
+          "exclusive_ms": 2.0306,
+          "calls": 1
+        },
+        "landmark_and_box_mapping": {
+          "inclusive_ms": 0.5467,
+          "exclusive_ms": 0.5467,
+          "calls": 1
+        },
+        "detection": {
+          "inclusive_ms": 180.9944,
+          "exclusive_ms": 0.3368,
+          "calls": 1
+        },
+        "face_alignment": {
+          "inclusive_ms": 10.977,
+          "exclusive_ms": 10.977,
+          "calls": 10
+        },
+        "embedding_preprocessing": {
+          "inclusive_ms": 3.2001,
+          "exclusive_ms": 3.2001,
+          "calls": 5
+        },
+        "recognizer_session_run": {
+          "inclusive_ms": 440.8458,
+          "exclusive_ms": 440.8458,
+          "calls": 5
+        },
+        "embedding_inference": {
+          "inclusive_ms": 441.18319999999994,
+          "exclusive_ms": 0.33740000000000003,
+          "calls": 5
+        },
+        "embedding_normalization": {
+          "inclusive_ms": 0.5249,
+          "exclusive_ms": 0.5249,
+          "calls": 10
+        },
+        "similarity_calculation": {
+          "inclusive_ms": 3.9496999999999995,
+          "exclusive_ms": 3.9496999999999995,
+          "calls": 10
+        },
+        "ranking_and_decision": {
+          "inclusive_ms": 0.4035000000000001,
+          "exclusive_ms": 0.4035000000000001,
+          "calls": 10
+        },
+        "matching": {
+          "inclusive_ms": 4.9067,
+          "exclusive_ms": 0.5535,
+          "calls": 10
+        },
+        "duplicate_resolution": {
+          "inclusive_ms": 0.0424,
+          "exclusive_ms": 0.0424,
+          "calls": 1
+        },
+        "recognition": {
+          "inclusive_ms": 643.1848,
+          "exclusive_ms": 1.3561,
+          "calls": 1
+        },
+        "annotate": {
+          "inclusive_ms": 10.9998,
+          "exclusive_ms": 10.9998,
+          "calls": 1
+        },
+        "jpeg_encoding": {
+          "inclusive_ms": 7.1488,
+          "exclusive_ms": 7.1488,
+          "calls": 1
+        },
+        "jpeg_base64": {
+          "inclusive_ms": 0.2245,
+          "exclusive_ms": 0.2245,
+          "calls": 1
+        },
+        "upload_sha256": {
+          "inclusive_ms": 0.2537,
+          "exclusive_ms": 0.2537,
+          "calls": 1
+        },
+        "response_construction": {
+          "inclusive_ms": 0.1215,
+          "exclusive_ms": 0.1215,
+          "calls": 1
+        },
+        "upload_close": {
+          "inclusive_ms": 0.0119,
+          "exclusive_ms": 0.0119,
+          "calls": 1
+        },
+        "response_schema_serialization": {
+          "inclusive_ms": 1.6735,
+          "exclusive_ms": 1.6735,
+          "calls": 1
+        },
+        "json_render": {
+          "inclusive_ms": 0.8342,
+          "exclusive_ms": 0.8342,
+          "calls": 1
+        },
+        "asgi_send": {
+          "inclusive_ms": 0.9954000000000001,
+          "exclusive_ms": 0.9954000000000001,
+          "calls": 3
+        },
+        "request": {
+          "inclusive_ms": 671.9482,
+          "exclusive_ms": 2.2051,
+          "calls": 1
+        }
+      },
+      "digest": "57fa20c82ac3e6a154c0c1975e105567e80c3e8ef8fb7c646e63129177eba47d"
+    }
+  ],
+  "input_sizes": {
+    "portrait": [
+      13316,
+      "49c7e583cf8c146c2e04128deda022f7aaf3462b0e30e1a7e54ac4b30aed73cb"
+    ],
+    "group-00": [
+      42540,
+      "ca4e649634ddb6519b2f856b496c5b4e8015dc7d6edc20c692073f7ffad283c9"
+    ],
+    "group-01": [
+      43368,
+      "ff3e945a3635deef7342e9f54f42636a22bcbd11f4aa2ac2e66bbed37157af56"
+    ],
+    "group-02": [
+      24669,
+      "2fc0dcd19fbd4749500db0e5b42ebcfba5c1c3fda6ef3c4a5cc4c4f0dd54bb6d"
+    ],
+    "group-03": [
+      28353,
+      "983e2f2c7ae3d04b9b281735e690d180397bce293ec3ed0ba0e4f79a3bdc60b0"
+    ],
+    "group-04": [
+      20765,
+      "7cea917b1ff4523d2802c5bec763064ced84beb8c4a4e641844a6f647c384d14"
+    ],
+    "group-05": [
+      20157,
+      "73489f05a1ba8dbc3f4dd6871165ca8850f2e47576012aff326f6498c974d46b"
+    ],
+    "group-06": [
+      13331,
+      "8c53dd36404f2ed0c8428075a6eea220174ecf369044db0b45a6f176108c864d"
+    ],
+    "group-07": [
+      29797,
+      "0e00cce24547f68a7345dbf02c39e98aa7bb4e02edcc82617876da5500b5fdb4"
+    ],
+    "group-08": [
+      40090,
+      "c236f672cb151d5e4ed5e88d065bb1461586e025bbd2f61940fd09b100e4cbc7"
+    ],
+    "group-09": [
+      15716,
+      "e055bfb6a2b1c34177042e4b3d5cd773fdc69cc0b7596c313c7f48e135be9af1"
+    ]
+  },
+  "groups": {
+    "group-00": {
+      "tp": 0,
+      "fn": 10,
+      "fp": 11,
+      "known": 5,
+      "unknown": 5,
+      "correct_known": 0,
+      "correct_unknown": 0,
+      "unknown_accepted": 0,
+      "errors": 0
+    },
+    "group-01": {
+      "tp": 0,
+      "fn": 10,
+      "fp": 10,
+      "known": 5,
+      "unknown": 5,
+      "correct_known": 0,
+      "correct_unknown": 0,
+      "unknown_accepted": 0,
+      "errors": 0
+    },
+    "group-02": {
+      "tp": 0,
+      "fn": 10,
+      "fp": 11,
+      "known": 5,
+      "unknown": 5,
+      "correct_known": 0,
+      "correct_unknown": 0,
+      "unknown_accepted": 0,
+      "errors": 0
+    },
+    "group-03": {
+      "tp": 0,
+      "fn": 10,
+      "fp": 9,
+      "known": 5,
+      "unknown": 5,
+      "correct_known": 0,
+      "correct_unknown": 0,
+      "unknown_accepted": 0,
+      "errors": 0
+    },
+    "group-04": {
+      "tp": 0,
+      "fn": 10,
+      "fp": 10,
+      "known": 5,
+      "unknown": 5,
+      "correct_known": 0,
+      "correct_unknown": 0,
+      "unknown_accepted": 0,
+      "errors": 0
+    },
+    "group-05": {
+      "tp": 0,
+      "fn": 10,
+      "fp": 10,
+      "known": 5,
+      "unknown": 5,
+      "correct_known": 0,
+      "correct_unknown": 0,
+      "unknown_accepted": 0,
+      "errors": 0
+    },
+    "group-06": {
+      "tp": 0,
+      "fn": 10,
+      "fp": 10,
+      "known": 5,
+      "unknown": 5,
+      "correct_known": 0,
+      "correct_unknown": 0,
+      "unknown_accepted": 0,
+      "errors": 0
+    },
+    "group-07": {
+      "tp": 0,
+      "fn": 10,
+      "fp": 11,
+      "known": 5,
+      "unknown": 5,
+      "correct_known": 0,
+      "correct_unknown": 0,
+      "unknown_accepted": 0,
+      "errors": 0
+    },
+    "group-08": {
+      "tp": 0,
+      "fn": 10,
+      "fp": 10,
+      "known": 5,
+      "unknown": 5,
+      "correct_known": 0,
+      "correct_unknown": 0,
+      "unknown_accepted": 0,
+      "errors": 0
+    },
+    "group-09": {
+      "tp": 0,
+      "fn": 10,
+      "fp": 10,
+      "known": 5,
+      "unknown": 5,
+      "correct_known": 0,
+      "correct_unknown": 0,
+      "unknown_accepted": 0,
+      "errors": 0
+    }
+  }
+}

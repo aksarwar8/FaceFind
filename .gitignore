@@ -9,6 +9,10 @@ __pycache__/
 data/private/
 data/benchmarks/
 
+# Local review bundle and diagnostic photo export
+/FaceFind-review.zip
+/widerface_single_face_diagnostic_seed42_01.zip
+
 # One-off diagnostics tied to local photographs or local evaluation data
 /scripts/debug_detector.py
 /scripts/debug_group.py

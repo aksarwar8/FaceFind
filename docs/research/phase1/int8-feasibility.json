@@ -1,0 +1,32 @@
+{
+  "model_sha256": "6b6a35772fb636cdd4fa86520c1a259d0c41472a76f70f802b351837a00d9870",
+  "model_bytes": 96105345,
+  "onnx_ir": 8,
+  "opsets": {
+    "": 16
+  },
+  "operators": {
+    "Conv": 20,
+    "PRelu": 9,
+    "MaxPool": 5,
+    "BatchNormalization": 10,
+    "Add": 8,
+    "Shape": 1,
+    "Constant": 5,
+    "Gather": 1,
+    "Unsqueeze": 1,
+    "Concat": 1,
+    "Reshape": 1,
+    "Gemm": 1,
+    "ReduceL2": 1,
+    "Div": 1
+  },
+  "opencv_cpu_features": "SSE SSE2 SSE3 *SSE4.1 *SSE4.2 *FP16 *AVX *AVX2",
+  "runtime": "1.32.0",
+  "available_providers": [
+    "AzureExecutionProvider",
+    "CPUExecutionProvider"
+  ],
+  "int8_model": null,
+  "reason": "Separate permission to create an AdaFace-derived checkpoint was not established."
+}

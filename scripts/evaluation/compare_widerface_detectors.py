@@ -473,7 +473,7 @@ def create_retinaface_adapter(checkpoint_path, confidence_threshold=0.4,
 
 
 def create_scrfd_adapter(checkpoint_path, score_threshold=0.5,
-                         nms_threshold=0.4, max_dimension=MAX_DIMENSION):
+                         nms_threshold=0.4, max_dimension=MAX_DIMENSION, *, dynamic_only=False):
     checkpoint_path = Path(checkpoint_path).resolve()
     if not checkpoint_path.is_file():
         raise FileNotFoundError(f"SCRFD KPS checkpoint not found: {checkpoint_path}")
@@ -482,9 +482,17 @@ def create_scrfd_adapter(checkpoint_path, score_threshold=0.5,
     except ImportError as error:
         raise RuntimeError("SCRFD evaluation requires the InsightFace package.") from error
 
-    model = SCRFD(str(checkpoint_path))
+    if dynamic_only:
+        import onnxruntime as ort
+        options = ort.SessionOptions()
+        options.log_severity_level = 3  # Dynamic exports declare reference output sizes.
+        session = ort.InferenceSession(str(checkpoint_path), sess_options=options,
+                                       providers=["CPUExecutionProvider"])
+        model = SCRFD(str(checkpoint_path), session=session, static_shape_sessions=False)
+    else:
+        model = SCRFD(str(checkpoint_path))
     model.prepare(
-        ctx_id=-1,
+        ctx_id=0 if dynamic_only else -1,
         det_thresh=score_threshold,
         nms_thresh=nms_threshold,
         input_size=(max_dimension, max_dimension),

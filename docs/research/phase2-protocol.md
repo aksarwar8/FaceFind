@@ -1,0 +1,22 @@
+# Phase 2 frozen protocol and promotion criteria
+
+Freeze the existing 500-image historical protocol before changing detector behavior. SCRFD-10G-KPS uses score .50 and per-pass NMS IoU .40. The baseline resizes only down to a 1280-pixel long-edge cap, pads bottom and right to stride 32, and evaluates original-coordinate XYXY against positive-size annotation rows using confidence-ordered greedy one-to-one IoU ≥ .50. Height buckets use original annotation height: ≤20, >20–40, >40 px. The historical 500 and the prior whole single-annotation census have already influenced development.
+
+## Separation and fixed workloads
+
+- Screen historical WIDER FACE prediction logs and manifests by exact relative path. Use the first 24 of the seeded, mixed-density 500 for development. Use a seed-926 sample of 64 images from the remainder of WIDER FACE validation, excluding the entire original 500, the single-annotation census, and all available prior YOLO/SCRFD JSONL prediction paths. Exclude annotations with fewer than two eligible faces. Holdout is new to the Phase 2 tuning loop and screened against recoverable evidence. It is not a claim of absence from model training or unlogged historical exploration. No new images are downloaded. Do not use held-out group outcomes to tune these settings.
+- Develop with a bounded matrix: single 1280 (C equals A), 640 cap, 640+1280, single 1600 (aspect-preserving upscale), 1280+1600, 640px tile-only and full+tiles at 25%, full+640px tiles at 15% and 35%, full+1024px tiles at 25%, and one adaptive policy. Compare standard overlap NMS at .55 to .45 only on the 1280+1600 setting during development. Run all core strategy families and overlap endpoints on held-out selected independently of outcomes. Graph shape probes precede scoring.
+- Multi-pass processing uses a single dynamic CPU session. Keep the original specialized session behavior available in production single mode. Compare strategies with the same dynamic session policy in the controlled benchmark. Before timing, run shape checks and per-configuration warm-ups. Interleave configuration order per image. Repeat timing on a fixed six-image prefix in a second rotation. Use process working set as a high-water measurement and add isolated peaks for selected conditions when feasible.
+- Compare the existing ten composites with fixed 50-reference gallery, unchanged AdaFace FP32, batch cap 1, default automatic threads, deployed .26362 score and .07940 margin gates, and duplicate-claim logic. Score from API or its measured direct pipeline equivalent with geometry checks. Include misses, accepted extra detections, matched known failures/rejections, unknown accepts and duplicate detections. Do not treat composites as evidence of genuine performance.
+- Confidence-ranked observed-score AP at IoU .50 and .75 uses only predictions retained by the deployed .50 confidence floor and merges ties deterministically. Missing low-score PR tail is zero coverage by this operational definition. This is custom subset AP. Official subset masks, ignore policy and full WIDER FACE output are separate. Use paired image-level bootstrap draws (fixed seed, 2,000 draws) for matched small-face recall deltas.
+
+## Promotion gates
+
+All gates must pass on held-out data. A proposal that fails or is missing a gate stays opt-in:
+
+1. Small-face recall improves at least **5 percentage points** and the paired image-bootstrap 95% lower limit is above zero. Overall recall loss is at most 1 percentage point.
+2. FP/image increases at most **0.15**, and duplicate-FP fraction among all predictions at most **1 percentage point**, under the same IoU policy.
+3. On all ten composite images, compared with the Phase 2 single replay, correct known and correct unknown outcomes each lose at most **one of 50**. No more than one additional unknown person is accepted. No increase in alignment/embedding errors.
+4. Interleaved detector p95 stays within **1.50×** single and complete composite p95 within **1.50×** single. Fresh-process detector working-set peak stays within **256 MiB** of comparable single. The experiment always enforces the validated source dimensions, total inference work, tile count and pass limits, without partial result truncation.
+
+Treat small timing differences as inconclusive on the shared machine. Publish only aggregate metrics and schematic or permission-compatible examples. Keep real-image annotated diagnostics in the ignored research directory.

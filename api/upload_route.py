@@ -4,6 +4,7 @@ from fastapi import HTTPException
 from fastapi.routing import APIRoute
 from starlette.concurrency import run_in_threadpool
 from starlette.formparsers import MultiPartException, MultiPartParser
+from starlette.requests import ClientDisconnect
 
 from .images import MAX_UPLOAD_BYTES, MIB
 
@@ -90,6 +91,8 @@ class ImageUploadRoute(APIRoute):
                 ).parse()
             except MultiPartException as error:
                 raise HTTPException(400, error.message) from error
+            except ClientDisconnect as error:
+                raise HTTPException(400, "Upload disconnected before completion.") from error
 
             # FastAPI uses the request's cached form for its normal File binding.
             request._form = form

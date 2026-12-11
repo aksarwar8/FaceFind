@@ -1,2 +1,16 @@
 # Preserve Archify's original output. The generator indents several blank lines.
 docs/architecture/facefind.html -text whitespace=-blank-at-eol
+# Preserve the archived evidence bytes, including historical CRLF files.
+docs/research/phase[1-7]/** -text whitespace=cr-at-eol
+docs/research/phase[12]-baseline.json -text whitespace=cr-at-eol
+docs/research/phase[56]-protocol.md -text whitespace=cr-at-eol
+docs/research/phase6-review.json -text whitespace=cr-at-eol
+docs/research/PHASE5_QUALITY_CALIBRATION.md -text whitespace=cr-at-eol
+docs/research/PHASE6_GLOBAL_ASSIGNMENT.md -text whitespace=cr-at-eol
+docs/research/phase8/** -text
+docs/research/phase9/** -text
+docs/research/phase10/** -text
+# Matplotlib's SVG path serialization includes trailing spaces.
+docs/research/phase[1-7]/figures/*.svg whitespace=cr-at-eol,-blank-at-eol
+docs/research/phase8/*-curves.svg whitespace=-blank-at-eol
+docs/research/phase10/benchmark-overview.svg whitespace=-blank-at-eol

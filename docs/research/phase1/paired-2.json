@@ -1,0 +1,56 @@
+{
+  "requested_size": 2,
+  "actual_embedding_calls": [
+    1,
+    1,
+    1,
+    1,
+    1,
+    1
+  ],
+  "cold_initialization_ms": 285.5312,
+  "first_encode_ms": 71.2953,
+  "encode": {
+    "n": 6,
+    "mean_ms": 97.59208333333333,
+    "p50_ms": 83.12185,
+    "p95_ms": 154.18365,
+    "sd_ms": 35.281413671715626
+  },
+  "inference": {
+    "n": 6,
+    "mean_ms": 96.81403333333333,
+    "p50_ms": 82.21585,
+    "p95_ms": 153.5395,
+    "sd_ms": 35.355306065882424
+  },
+  "warmups": 1,
+  "throughput_faces_s": 20.493465573112573,
+  "inference_faces_s": 20.65816216037551,
+  "peak_process_working_set_bytes": 305016832,
+  "output_shape": [
+    2,
+    512
+  ],
+  "minimum_cosine": 0.9999999999999999,
+  "max_abs_difference": 0.0,
+  "max_unit_norm_error": 5.960464477539063e-08,
+  "matched_singleton_encode": {
+    "n": 6,
+    "mean_ms": 83.84435,
+    "p50_ms": 85.81575000000001,
+    "p95_ms": 90.699125,
+    "sd_ms": 5.925169969643629
+  },
+  "matched_singleton_faces_s": 23.853724192506707,
+  "input_sha256": "820dd7048becb03a9799fa2032e1c1bd06abe07140da412538cf69f637466c5b",
+  "config": {
+    "max_batch_size": 2,
+    "intra": 0,
+    "inter": 0,
+    "mode": "ExecutionMode.ORT_SEQUENTIAL",
+    "graph": "GraphOptimizationLevel.ORT_ENABLE_ALL",
+    "opencv_threads": 8
+  },
+  "trace_profile": null
+}

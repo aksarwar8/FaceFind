@@ -1,0 +1,7 @@
+{
+  "selected_before_holdout": true,
+  "development_artifact": "development.json",
+  "decision": "Keep the .55 default merge threshold. The .45 multi-scale ablation achieved the same .800 overall recall, .429 small-face recall and 9 false positives on development. Advance full+1024-25 because it achieved the full+640-25 recall with fewer false positives (7 vs 10) and fewer calls (1.92 vs 5.67 per image). Retain the other predeclared arms to test the scale, overlap and adaptive hypotheses. Use the frozen adaptive rule without retuning. Do not probe 1920 under the current working-set and inference-time budget.",
+  "core_arms": ["single", "640", "640+1280", "1600", "1280+1600", "tile640-25", "full+640-15", "full+640-25", "full+640-35", "full+1024-25", "adaptive"],
+  "group_and_isolated_memory_arms": ["single", "640+1280", "1280+1600", "tile640-25", "full+640-25", "full+1024-25", "adaptive"]
+}

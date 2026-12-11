@@ -1,4 +1,3 @@
-
 from pathlib import Path
 import base64
 import hashlib
@@ -13,12 +12,15 @@ import cv2
 import numpy as np
 
 from fastapi import APIRouter, File, Form, HTTPException, Request, Response, UploadFile
+from fastapi.responses import JSONResponse
 from pydantic import BaseModel
 from face_engine.configuration import PIPELINE_LABELS, activate_pipeline, model_error_detail
 from face_engine.reference_selection import (SMART, ReferenceSelectionPolicy, dominant_face_selection,
                                              valid_reference_face)
+from face_engine.timing import span
 from .annotations import annotate_faces
 from .images import IMAGE_EXTENSIONS, MAX_PENDING_BYTES, ImageInputError, decode_image, upload_policy
+from .runtime import run_cpu
 from .upload_route import ImageUploadRoute
 
 
@@ -135,6 +137,18 @@ def health_check(request: Request):
         "fallback_reason": request.app.state.fallback_reason,
         "startup_error": request.app.state.startup_error,
     }
+
+
+@router.get("/live")
+async def liveness():
+    return {"status": "alive"}
+
+
+@router.get("/ready")
+async def readiness(request: Request):
+    state = request.app.state
+    ready = state.active_pipeline_id is not None and state.active_pipeline_id in state.pipeline_bundles
+    return JSONResponse({"status": "ready" if ready else "unavailable"}, status_code=200 if ready else 503)
 
 
 @router.get("/status")
@@ -357,7 +371,7 @@ async def upload_gallery(
             )
             per_reference.append({"identity": identity or filename, "status": "rejected", "error": str(error), **detection})
         except Exception:
-            logger.exception("Could not process a reference image.")
+            logger.warning("Could not process a reference image.")
             reason = "Could not process the reference image."
             gallery["errors"].append(f"{filename}: {reason}")
             per_reference.append({"identity": identity or filename, "status": "rejected", "error": reason, **detection})
@@ -485,7 +499,7 @@ def select_reference_face(
         })
 
     except Exception as error:
-        logger.exception("Could not process selected reference face.")
+        logger.warning("Could not process selected reference face.")
         raise HTTPException(500, "Could not process selected face.") from error
 
     pending.pop(pending_index)
@@ -548,7 +562,7 @@ def correct_automatic_reference(reference_id: str, selection: AutomaticFaceCorre
         embedding = request.app.state.embedder.get_embedding(image, face)
         vector = normalized_embedding(gallery, embedding)
     except Exception as error:
-        logger.exception("Could not correct selected reference face.")
+        logger.warning("Could not correct selected reference face.")
         raise HTTPException(500, "Could not process selected face.") from error
 
     gallery["embeddings"][reference["embedding_index"]] = vector
@@ -614,8 +628,15 @@ def clear_gallery(request: Request):
 
 
 @router.post("/image/preview")
-async def preview_image(file: UploadFile = File(...)):
+async def preview_image(request: Request, file: UploadFile = File(...)):
     """Provide a lossless, bounded preview in a browser-compatible format."""
+    try:
+        return await run_cpu(request, _preview_image, file)
+    finally:
+        await file.close()
+
+
+def _preview_image(file):
     try:
         rgb = decode_image(file, pixels=3_000_000, edge=2048)
         image = cv2.cvtColor(rgb, cv2.COLOR_RGB2BGR)
@@ -628,8 +649,6 @@ async def preview_image(file: UploadFile = File(...)):
         }
     except ImageInputError as error:
         raise HTTPException(error.status_code, str(error)) from error
-    finally:
-        await file.close()
 
 
 @router.post("/analyze")
@@ -637,9 +656,18 @@ async def analyze_group_photo(
     request: Request,
     file: UploadFile = File(...)
 ):
+    try:
+        return await run_cpu(request, _analyze_group_photo, request, file)
+    finally:
+        with span("upload_close"):
+            await file.close()
+
+
+def _analyze_group_photo(request, file):
     request_started = time.perf_counter()
     # Check whether a reference gallery exists.
-    gallery = request.app.state.gallery
+    with span("gallery_retrieval"):
+        gallery = request.app.state.gallery
 
     if gallery is None or not gallery["names"]:
         raise HTTPException(
@@ -653,31 +681,38 @@ async def analyze_group_photo(
 
     try:
         geometry = {}
-        image = cv2.cvtColor(decode_image(file, geometry=geometry), cv2.COLOR_RGB2BGR)
+        with span("image_decode"):
+            rgb = decode_image(file, geometry=geometry)
+        with span("rgb_to_bgr"):
+            image = cv2.cvtColor(rgb, cv2.COLOR_RGB2BGR)
+        del rgb
 
         # Run the shared recognition pipeline.
-        recognition = recognize_image(
-            image,
-            gallery,
-            request.app.state.detector,
-            request.app.state.embedder,
-            request.app.state.matcher
-        )
+        with span("recognition"):
+            recognition = recognize_image(
+                image,
+                gallery,
+                request.app.state.detector,
+                request.app.state.embedder,
+                request.app.state.matcher
+            )
 
         results = recognition["results"]
         for result in results:
             if result["status"] == "error":
-                logger.debug("Face processing failed: %s", result.get("error"))
+                logger.debug("A detected face could not be processed.")
                 result["error"] = "The detected face could not be processed."
 
         # Draw recognition results.
         annotate_started = time.perf_counter()
-        annotated = annotate_faces(image, results)
+        with span("annotate"):
+            annotated = annotate_faces(image, results)
 
         # Encode annotated image as JPEG.
-        success, encoded_image = cv2.imencode(
-            ".jpg", annotated
-        )
+        with span("jpeg_encoding"):
+            success, encoded_image = cv2.imencode(
+                ".jpg", annotated
+            )
 
         if not success:
             raise HTTPException(
@@ -685,62 +720,63 @@ async def analyze_group_photo(
                 "Could not encode annotated image."
             )
 
-        image_base64 = base64.b64encode(
-            encoded_image.tobytes()
-        ).decode("utf-8")
+        with span("jpeg_base64"):
+            image_base64 = base64.b64encode(
+                encoded_image.tobytes()
+            ).decode("utf-8")
         annotation_ms = (time.perf_counter() - annotate_started) * 1000
-        file.file.seek(0)
-        image_sha256 = hashlib.file_digest(file.file, "sha256").hexdigest()
+        with span("upload_sha256"):
+            file.file.seek(0)
+            image_sha256 = hashlib.file_digest(file.file, "sha256").hexdigest()
         matcher = request.app.state.matcher
 
-        return {
-            "message": "Group photograph analysed successfully.",
-            "filename": filename,
-            "analysis_id": uuid4().hex,
-            "image_sha256": image_sha256,
-            "image_geometry": geometry,
-            "gallery_identities": list(gallery["names"]),
-            "recognition_rules": {
-                name: getattr(matcher, name, None)
-                for name in ("recognition_threshold", "margin_threshold", "possible_threshold", "possible_margin_threshold")
-            },
-            "face_count": recognition["face_count"],
-            "summary": {
-                "recognised": sum(
-                    r["status"] == "recognised" for r in results
-                ),
-                "possible": sum(
-                    r["status"] == "possible" for r in results
-                ),
-                "unknown": sum(
-                    r["status"] == "unknown" for r in results
-                ),
-                "errors": sum(
-                    r["status"] == "error" for r in results
-                ),
-            },
-            "pipeline_id": request.app.state.active_pipeline_id,
-            "gallery_revision": gallery.get("revision"),
-            "image_width": image.shape[1],
-            "image_height": image.shape[0],
-            "timings_ms": {
-                **recognition["timings_ms"],
-                "annotation_and_rendering": annotation_ms,
-                "jpeg_encode_and_base64_included": True,
-                "backend_total": (time.perf_counter() - request_started) * 1000,
-                "gallery_embeddings_reused": True,
-                "gallery_embedding_time_during_analysis": 0.0,
-            },
-            "results": results,
-            "annotated_image": (
-                f"data:image/jpeg;base64,{image_base64}"
-            )
-        }
+        with span("response_construction"):
+            return {
+                "message": "Group photograph analysed successfully.",
+                "filename": filename,
+                "analysis_id": uuid4().hex,
+                "image_sha256": image_sha256,
+                "image_geometry": geometry,
+                "gallery_identities": list(gallery["names"]),
+                "recognition_rules": {
+                    name: getattr(matcher, name, None)
+                    for name in ("recognition_threshold", "margin_threshold", "possible_threshold", "possible_margin_threshold")
+                },
+                "face_count": recognition["face_count"],
+                "summary": {
+                    "recognised": sum(
+                        r["status"] == "recognised" for r in results
+                    ),
+                    "possible": sum(
+                        r["status"] == "possible" for r in results
+                    ),
+                    "unknown": sum(
+                        r["status"] == "unknown" for r in results
+                    ),
+                    "errors": sum(
+                        r["status"] == "error" for r in results
+                    ),
+                },
+                "pipeline_id": request.app.state.active_pipeline_id,
+                "gallery_revision": gallery.get("revision"),
+                "image_width": image.shape[1],
+                "image_height": image.shape[0],
+                "timings_ms": {
+                    **recognition["timings_ms"],
+                    "annotation_and_rendering": annotation_ms,
+                    "jpeg_encode_and_base64_included": True,
+                    "backend_total": (time.perf_counter() - request_started) * 1000,
+                    "gallery_embeddings_reused": True,
+                    "gallery_embedding_time_during_analysis": 0.0,
+                },
+                "results": results,
+                "annotated_image": (
+                    f"data:image/jpeg;base64,{image_base64}"
+                )
+            }
 
     except ImageInputError as error:
         raise HTTPException(error.status_code, str(error)) from error
-    finally:
-        await file.close()
 
 
 

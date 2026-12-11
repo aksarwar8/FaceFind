@@ -1,0 +1,384 @@
+{
+  "results": [
+    {
+      "configuration": "A",
+      "name": "Frozen default",
+      "batch_cap": 1,
+      "intra_threads": 0,
+      "warm_client": {
+        "n": 24,
+        "mean_ms": 648.0980791666667,
+        "p50_ms": 739.6486,
+        "p95_ms": 1107.1169,
+        "sd_ms": 333.81736267562036
+      },
+      "warm_backend": {
+        "n": 24,
+        "mean_ms": 639.4905583334397,
+        "p50_ms": 727.6577000002362,
+        "p95_ms": 1094.2463799996403,
+        "sd_ms": 332.29368132575263
+      },
+      "warm_faces": 198,
+      "calls_calculated_all_warm": 198,
+      "calls_measured_on_traced_warm": 177,
+      "traced_warm_requests": 22,
+      "pipeline_faces_per_second": 12.72955477758546,
+      "peak_working_set_bytes": 850182144,
+      "model_init_ms": 565.2909000000363,
+      "server_ready_ms": 920.5405,
+      "concurrent_pair_wall": {
+        "n": 3,
+        "mean_ms": 2275.449533333333,
+        "p50_ms": 2077.5026,
+        "p95_ms": 2664.18182,
+        "sd_ms": 321.8420713053876
+      },
+      "concurrent_health": {
+        "n": 3,
+        "mean_ms": 1402.1484333333335,
+        "p50_ms": 1311.0631,
+        "p95_ms": 1945.06837,
+        "sd_ms": 468.07732113303916
+      },
+      "recognition": {
+        "metrics": {
+          "known_probes": 756,
+          "unknown_probes": 557,
+          "gallery": 200,
+          "rank1_correct": 746,
+          "correct_known_accepted": 742,
+          "correct_unknown_rejected": 541,
+          "unknown_false_accepts": 16,
+          "rank1": 0.9867724867724867,
+          "known_id_rate": 0.9814814814814815,
+          "unknown_rejection": 0.9712746858168761,
+          "fpir": 0.02872531418312388,
+          "fnir": 0.018518518518518517,
+          "score_threshold": 0.26362,
+          "margin_threshold": 0.0794,
+          "genuine_pairs": 756,
+          "impostor_pairs": 261844,
+          "eer": 0.013227513227513255,
+          "roc_auc": 0.9938137213490094
+        },
+        "parity_vs_a": {
+          "embedding_rows_compared": 1513,
+          "probes_compared": 1313,
+          "max_embedding_absolute_difference": 0.0,
+          "max_unit_norm_error": 1.1920928955078125e-07,
+          "minimum_embedding_cosine": 0.9999999999999998,
+          "rank1_changes": 0,
+          "top3_order_changes": 0,
+          "threshold_gate_changes": 0,
+          "margin_gate_changes": 0,
+          "acceptance_changes": 0,
+          "assigned_identity_changes": 0,
+          "max_top_score_change": 0.0,
+          "max_margin_change": 0.0
+        }
+      },
+      "group_digest_parity": true,
+      "corrected_group_counts": {
+        "tp": 98,
+        "fn": 2,
+        "fp": 4,
+        "known": 50,
+        "unknown": 50,
+        "correct_known": 46,
+        "correct_unknown": 46,
+        "unknown_accepted": 2,
+        "errors": 0
+      }
+    },
+    {
+      "configuration": "B",
+      "name": "Batch 2",
+      "batch_cap": 2,
+      "intra_threads": 0,
+      "warm_client": {
+        "n": 24,
+        "mean_ms": 860.4158916666667,
+        "p50_ms": 956.40365,
+        "p95_ms": 1445.4597849999998,
+        "sd_ms": 438.8041953913489
+      },
+      "warm_backend": {
+        "n": 24,
+        "mean_ms": 850.2785374999652,
+        "p50_ms": 946.4390499997535,
+        "p95_ms": 1434.0059450000806,
+        "sd_ms": 435.99505136570093
+      },
+      "warm_faces": 198,
+      "calls_calculated_all_warm": 102,
+      "calls_measured_on_traced_warm": 81,
+      "traced_warm_requests": 19,
+      "pipeline_faces_per_second": 9.588386360483597,
+      "peak_working_set_bytes": 871489536,
+      "model_init_ms": 451.72120000006544,
+      "server_ready_ms": 511.2839,
+      "concurrent_pair_wall": {
+        "n": 3,
+        "mean_ms": 2006.2755,
+        "p50_ms": 2008.2299,
+        "p95_ms": 2009.39711,
+        "sd_ms": 3.7188682660186156
+      },
+      "concurrent_health": {
+        "n": 3,
+        "mean_ms": 1257.8537,
+        "p50_ms": 919.532,
+        "p95_ms": 1877.9016799999997,
+        "sd_ms": 514.1403508032867
+      },
+      "recognition": {
+        "metrics": {
+          "known_probes": 756,
+          "unknown_probes": 557,
+          "gallery": 200,
+          "rank1_correct": 746,
+          "correct_known_accepted": 742,
+          "correct_unknown_rejected": 541,
+          "unknown_false_accepts": 16,
+          "rank1": 0.9867724867724867,
+          "known_id_rate": 0.9814814814814815,
+          "unknown_rejection": 0.9712746858168761,
+          "fpir": 0.02872531418312388,
+          "fnir": 0.018518518518518517,
+          "score_threshold": 0.26362,
+          "margin_threshold": 0.0794,
+          "genuine_pairs": 756,
+          "impostor_pairs": 261844,
+          "eer": 0.013227513227513255,
+          "roc_auc": 0.9938137213490094
+        },
+        "parity_vs_a": {
+          "embedding_rows_compared": 1513,
+          "probes_compared": 1313,
+          "max_embedding_absolute_difference": 0.0,
+          "max_unit_norm_error": 1.1920928955078125e-07,
+          "minimum_embedding_cosine": 0.9999999999999998,
+          "rank1_changes": 0,
+          "top3_order_changes": 0,
+          "threshold_gate_changes": 0,
+          "margin_gate_changes": 0,
+          "acceptance_changes": 0,
+          "assigned_identity_changes": 0,
+          "max_top_score_change": 0.0,
+          "max_margin_change": 0.0
+        }
+      },
+      "group_digest_parity": true,
+      "corrected_group_counts": {
+        "tp": 98,
+        "fn": 2,
+        "fp": 4,
+        "known": 50,
+        "unknown": 50,
+        "correct_known": 46,
+        "correct_unknown": 46,
+        "unknown_accepted": 2,
+        "errors": 0
+      }
+    },
+    {
+      "configuration": "C",
+      "name": "AdaFace ORT intra-op 4",
+      "batch_cap": 1,
+      "intra_threads": 4,
+      "warm_client": {
+        "n": 24,
+        "mean_ms": 822.4336,
+        "p50_ms": 965.30855,
+        "p95_ms": 1246.0563200000001,
+        "sd_ms": 376.4211444604611
+      },
+      "warm_backend": {
+        "n": 24,
+        "mean_ms": 811.6018624999697,
+        "p50_ms": 954.1142500002024,
+        "p95_ms": 1236.3522100004957,
+        "sd_ms": 376.0741037244855
+      },
+      "warm_faces": 198,
+      "calls_calculated_all_warm": 198,
+      "calls_measured_on_traced_warm": 167,
+      "traced_warm_requests": 21,
+      "pipeline_faces_per_second": 10.031204950770496,
+      "peak_working_set_bytes": 856788992,
+      "model_init_ms": 504.4810999997935,
+      "server_ready_ms": 604.0416,
+      "concurrent_pair_wall": {
+        "n": 3,
+        "mean_ms": 2203.8492666666666,
+        "p50_ms": 2197.8375,
+        "p95_ms": 2265.30906,
+        "sd_ms": 54.01609284527052
+      },
+      "concurrent_health": {
+        "n": 3,
+        "mean_ms": 1144.8367,
+        "p50_ms": 1219.5526,
+        "p95_ms": 1243.1857,
+        "sd_ms": 124.6938295017841
+      },
+      "recognition": {
+        "metrics": {
+          "known_probes": 756,
+          "unknown_probes": 557,
+          "gallery": 200,
+          "rank1_correct": 746,
+          "correct_known_accepted": 742,
+          "correct_unknown_rejected": 541,
+          "unknown_false_accepts": 16,
+          "rank1": 0.9867724867724867,
+          "known_id_rate": 0.9814814814814815,
+          "unknown_rejection": 0.9712746858168761,
+          "fpir": 0.02872531418312388,
+          "fnir": 0.018518518518518517,
+          "score_threshold": 0.26362,
+          "margin_threshold": 0.0794,
+          "genuine_pairs": 756,
+          "impostor_pairs": 261844,
+          "eer": 0.013227513227513255,
+          "roc_auc": 0.9938137213490094
+        },
+        "parity_vs_a": {
+          "embedding_rows_compared": 1513,
+          "probes_compared": 1313,
+          "max_embedding_absolute_difference": 0.0,
+          "max_unit_norm_error": 1.1920928955078125e-07,
+          "minimum_embedding_cosine": 0.9999999999999998,
+          "rank1_changes": 0,
+          "top3_order_changes": 0,
+          "threshold_gate_changes": 0,
+          "margin_gate_changes": 0,
+          "acceptance_changes": 0,
+          "assigned_identity_changes": 0,
+          "max_top_score_change": 0.0,
+          "max_margin_change": 0.0
+        }
+      },
+      "group_digest_parity": true,
+      "corrected_group_counts": {
+        "tp": 98,
+        "fn": 2,
+        "fp": 4,
+        "known": 50,
+        "unknown": 50,
+        "correct_known": 46,
+        "correct_unknown": 46,
+        "unknown_accepted": 2,
+        "errors": 0
+      }
+    },
+    {
+      "configuration": "D",
+      "name": "Batch 2 plus ORT intra-op 4",
+      "batch_cap": 2,
+      "intra_threads": 4,
+      "warm_client": {
+        "n": 24,
+        "mean_ms": 1205.9349375,
+        "p50_ms": 1444.2648,
+        "p95_ms": 2228.9348799999984,
+        "sd_ms": 631.2612999581623
+      },
+      "warm_backend": {
+        "n": 24,
+        "mean_ms": 1190.663291666624,
+        "p50_ms": 1427.696449999985,
+        "p95_ms": 2219.2453650000048,
+        "sd_ms": 628.7122998260372
+      },
+      "warm_faces": 198,
+      "calls_calculated_all_warm": 102,
+      "calls_measured_on_traced_warm": 102,
+      "traced_warm_requests": 24,
+      "pipeline_faces_per_second": 6.841165093950187,
+      "peak_working_set_bytes": 869928960,
+      "model_init_ms": 625.5366000004869,
+      "server_ready_ms": 721.6166,
+      "concurrent_pair_wall": {
+        "n": 3,
+        "mean_ms": 2571.156433333333,
+        "p50_ms": 2637.6919,
+        "p95_ms": 2924.37412,
+        "sd_ms": 344.79727876382987
+      },
+      "concurrent_health": {
+        "n": 3,
+        "mean_ms": 1837.1906999999999,
+        "p50_ms": 1350.6813,
+        "p95_ms": 2771.9856899999995,
+        "sd_ms": 774.211829576923
+      },
+      "recognition": {
+        "metrics": {
+          "known_probes": 756,
+          "unknown_probes": 557,
+          "gallery": 200,
+          "rank1_correct": 746,
+          "correct_known_accepted": 742,
+          "correct_unknown_rejected": 541,
+          "unknown_false_accepts": 16,
+          "rank1": 0.9867724867724867,
+          "known_id_rate": 0.9814814814814815,
+          "unknown_rejection": 0.9712746858168761,
+          "fpir": 0.02872531418312388,
+          "fnir": 0.018518518518518517,
+          "score_threshold": 0.26362,
+          "margin_threshold": 0.0794,
+          "genuine_pairs": 756,
+          "impostor_pairs": 261844,
+          "eer": 0.013227513227513255,
+          "roc_auc": 0.9938137213490094
+        },
+        "parity_vs_a": {
+          "embedding_rows_compared": 1513,
+          "probes_compared": 1313,
+          "max_embedding_absolute_difference": 0.0,
+          "max_unit_norm_error": 1.1920928955078125e-07,
+          "minimum_embedding_cosine": 0.9999999999999998,
+          "rank1_changes": 0,
+          "top3_order_changes": 0,
+          "threshold_gate_changes": 0,
+          "margin_gate_changes": 0,
+          "acceptance_changes": 0,
+          "assigned_identity_changes": 0,
+          "max_top_score_change": 0.0,
+          "max_margin_change": 0.0
+        }
+      },
+      "group_digest_parity": true,
+      "corrected_group_counts": {
+        "tp": 98,
+        "fn": 2,
+        "fp": 4,
+        "known": 50,
+        "unknown": 50,
+        "correct_known": 46,
+        "correct_unknown": 46,
+        "unknown_accepted": 2,
+        "errors": 0
+      }
+    },
+    {
+      "configuration": "E",
+      "status": "Blocked: checkpoint derivative permission unestablished"
+    },
+    {
+      "configuration": "F",
+      "same_as": "A",
+      "status": "Retained production default"
+    }
+  ],
+  "baseline_residual_traced_requests": 22,
+  "baseline_residual_legacy_boundary_ms": 6.911931818484101,
+  "baseline_residual_less_new_spans_ms": 0.37675454575682826,
+  "historical_127_ms_attribution": null,
+  "scoring_correction": "Use D group counts after XYWH-to-XYXY conversion. A/B/C raw group count fields are invalid. The response digest comparison independently covers face number, geometry, confidence, identity, status and conflict.",
+  "timing_ci": null,
+  "timing_ci_reason": "Independent execution blocks, four unique images, and observable host drift."
+}
