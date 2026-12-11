@@ -8,9 +8,41 @@
 
 ## Executive architecture summary
 
+The [final architecture walkthrough](docs/architecture/ROADMAP_DIAGRAMS.md) diagrams the local runtime and each independently invoked research path. [Current status and limitations](docs/portfolio/PROJECT_STATUS.md)
+
 FaceFind enrolls named references, identifies people in an unseen group photo, and returns an annotated image and per-face results. A photo can contain people outside the gallery, so recognition is open set. A strong candidate also needs enough separation from the next candidate before it becomes a confirmed identity. Enrollment lets the operator resolve ambiguous references. Evaluation Studio scores a completed analysis against independent annotations.
 
 The implementation is a local client–server application. A modular browser frontend talks to a single FastAPI worker on the same workstation. The worker hosts inference and gallery state in memory. The browser owns the current workflow and independent evaluation. Runtime inference needs neither an internet connection nor a hosted model endpoint.
+
+### Phase 4 offline video analytics
+
+The standalone `video_tracking` CLI decodes local video one frame at a time and schedules observations at a fixed interval. It accepts the procedural detector, cached JSONL observations, or an explicitly supplied NanoDet ONNX checkpoint. The NanoDet adapter owns one OpenCV DNN CPU session and emits source-frame XYXY, observation confidence and optional generic category scores. The default tracker remains greedy IoU at interval 1.
+
+The runner can estimate inter-frame camera motion from background features and apply a validated similarity transform to local Kalman predictions before assignment. Each run owns its tracks, camera features and bounded category history. Category aggregation receives only matched observations and retains evidence through prediction frames until expiry. The optional FoundationVision ByteTrack adapter runs against separately prepared research code. Phase 4 evaluation scripts have separate entry points for cached tracking quality, official metrics, and direct neural timing. Video processing is separate from the static-image service and its personal identity gallery. [Phase 4 report](docs/research/PHASE4_ROBUST_VIDEO_ANALYTICS.md)
+
+### Phase 5 generic visual quality
+
+The optional `visual_quality` package studies whether a generic NanoDet emission satisfies a class-and-IoU correctness criterion. Raster features, source-grouped degradation, annotation matching, model fitting, probability calibration, and selective evaluation have separate modules. Research entry points in `scripts/evaluation/phase5_*.py` consume local images and a trusted NanoDet checkpoint. The FastAPI service and video CLI run without importing the package.
+
+Experimental inference attaches index-aligned metadata to the original emission list. PyTorch is used for research fitting, and versioned numeric JSON supports validated local inference through NumPy. There is no gallery dependency. [Phase 5 architecture and protocol](docs/research/PHASE5_QUALITY_CALIBRATION.md)
+
+### Phase 6 generic detection postprocessing
+
+The existing NanoDet adapter exposes its forward and pre-NMS decode as optional research entry points. Its normal detector path still uses class-agnostic OpenCV suppression and emits the original low-confidence candidate band. The independent `object_postprocessing` package takes fixed XYXY candidates and returns original row indices plus ranking scores. Research alternatives support class-aware hard, linear and Gaussian Soft-NMS, and DIoU suppression, with explicit bounds on input and retained predictions.
+
+Geometry-only assignment reuses the existing IoU and SciPy-backed assignment utilities. The Phase 6 evaluator keeps experimental assignment outside the confidence-ordered operating metrics and the COCOeval subset. The static recognition API and video CLI do not depend on the research package. [Phase 6 methods and results](docs/research/PHASE6_GLOBAL_ASSIGNMENT.md)
+
+### Phase 7 external evaluation
+
+The offline Phase 7 harness acquires a fixed KITTI cohort, verifies source and checkpoint hashes, then separates detector extraction, cached scoring and direct CPU timing. KITTI tracking uses the pinned TrackEval preprocessing and metric classes. Detection, calibration and tracker comparisons operate on generic car boxes. Phase 7 adds no application or video CLI dependencies. [Phase 7 methods and reproduction](docs/research/PHASE7_ADVANCED_EVALUATION.md)
+
+### Phase 8 generic vision training
+
+The standalone `generic_vision` package acquires and verifies generic COCO sources, trains a compact classifier and U-Net on source-disjoint splits, freezes selection from validation, then scores and exports independent models. Checkpoints are tensor-only trusted local artifacts and the ONNX entrypoint uses fixed spatial inputs with dynamic batch. The application and video CLI do not import the training package. [Phase 8 methods and results](docs/research/PHASE8_PYTORCH_VISION_TRAINING.md)
+
+### Phase 9 local reliability
+
+The API has separate liveness and readiness signals and server-generated request IDs. The optional preview/analysis worker runs under the existing POST lock and drains active native work before upload and lock ownership can be released. Inline remains the default. The runtime-only container includes the bundled pipeline and publishes to loopback in the verified setup. [Operations](docs/OPERATIONS.md) · [Phase 9 evidence](docs/research/PHASE9_PRODUCTION_ENGINEERING.md)
 
 ### Architecture at a glance
 
@@ -220,6 +252,21 @@ flowchart TD
 
 The browser preview endpoint returns a separately bounded PNG. Analyze submits the original file and displays the JPEG and structured results from that request. Per-face processing failures are returned as error rows. A missed detection produces no row. [YuNet detector](face_engine/detector.py) · [SFace embedder](face_engine/embedder.py) · [SCRFD and AdaFace adapters](face_engine/research_models.py) · [Inference orchestration](face_engine/pipeline.py) · [Annotation](api/annotations.py)
 
+### Experimental SCRFD detection strategies
+
+`FACEFIND_SCRFD_STRATEGY=single` remains the production configuration. The same 1280 long-edge cap and bottom/right stride-32 padding feed the existing SCRFD adapter. Gallery enrollment always uses the original 1280 pass and retries at 640 only when the first pass returns no usable boxes. The strategy options apply to group analysis. YuNet + SFace and Phase 1 AdaFace defaults are unchanged.
+
+| Startup option | Effect |
+|---|---|
+| `FACEFIND_SCRFD_STRATEGY` | `single`, `multiscale`, `tiled`, or `adaptive`. |
+| `FACEFIND_SCRFD_SCALES` | Comma-separated distinct values from 640, 1280 and 1600. Default `640,1280`. The 1600 experiment can upscale. The other resolutions are caps. |
+| `FACEFIND_SCRFD_TILE_WIDTH`, `FACEFIND_SCRFD_TILE_HEIGHT` | Defaults 640 × 640. Multiples of 32, between 320 and 1280. The right and bottom tiles meet the raster edges. |
+| `FACEFIND_SCRFD_TILE_OVERLAP`, `FACEFIND_SCRFD_TILES_ONLY` | Nominal overlap .25 by default, range .10–.50. Set tiles-only to `1` to omit the full pass when there is a distinct tile grid. |
+| `FACEFIND_SCRFD_MERGE_IOU` | Score-ordered cross-pass suppression, default .55. A surviving row keeps its source confidence and five landmarks. |
+| `FACEFIND_SCRFD_MAX_TILES`, `FACEFIND_SCRFD_MAX_PASSES`, `FACEFIND_SCRFD_MAX_WORK_PIXELS` | Defaults 9 tiles, 10 passes, and 8,000,000 cumulative padded input pixels. Over-budget plans use a complete single pass. |
+
+The optional strategies use one dynamic CPU ORT session across differently sized passes. Each pass maps coordinates through its realized raster dimensions and tile origin into working-image pixels. Ordinary score, NMS and five-point decoding inside a pass use the same SCRFD adapter. Cross-pass suppression and pass/source provenance are internal. The image API and browser consume the existing result fields. No raw strategy diagnostic boxes or images are included in published benchmark artifacts. [Phase 2 methods and results](docs/research/PHASE2_ADVANCED_DETECTION.md)
+
 ## Open-set recognition decisions
 
 Each query embedding and gallery row represents a face in the **active model’s vector space**. For nonzero query $q$ and gallery vector $g_i$, cosine similarity is $s_i = (g_i \cdot q)/(\lVert g_i\rVert_2\lVert q\rVert_2)$. For unit vectors this is their dot product. Both matchers still compute the norms and clip scores to $[-1,1]$. They rank candidates by score, take the best score $s_1$ and second score $s_2$, and compute $\Delta = s_1 - s_2$. A one-identity gallery uses $s_2=-1$ as the implemented sentinel.
@@ -347,6 +394,24 @@ A zero denominator is N/A. A missed face or processing failure is unsuccessful e
 
 ## Performance engineering
 
+### Phase 1 CPU configuration and profiling
+
+The local SCRFD + AdaFace bundle keeps a single AdaFace CPU ONNX Runtime session across requests. Its default maximum batch size is **1**, with automatic ONNX Runtime thread count, sequential execution and all graph optimizations enabled. The full-frame detector, reference retry, recognition thresholds, conflict rules and HTTP schema retain their existing behavior. The Phase 1 comparison measured no repeatable benefit from promoting a multi-face or fixed-thread preset. [Phase 1 report](docs/research/PHASE1_CPU_INFERENCE.md)
+
+AdaFace accepts ordered 112 × 112 BGR crops and uses the singleton preprocessing and per-row normalization for each crop. When enabled, the group pipeline chunks the aligned faces into supported sizes (1, 2, 4, 8, 16 and 32). It preserves the detector's row order and records face-local alignment errors. An unexpected model error is surfaced on the affected rows. Static singleton exports and SFace keep their sequential paths. Per-face embedding timing for a batch allocates the batch preprocessing/inference time evenly across its faces, then adds each row's normalization time. The total continues to describe the wall-clock embedding work.
+
+| Startup environment variable | Accepted setting and default |
+|---|---|
+| `FACEFIND_ADAFACE_MAX_BATCH` | Integer 1–32, default 1. Chunk sizes are capped by the setting and graph capability. |
+| `FACEFIND_ADAFACE_ORT_INTRA` | 0 (runtime default) through the logical CPU count. |
+| `FACEFIND_ADAFACE_ORT_INTER` | 0 (runtime default) through the logical CPU count. Values above 1 require parallel execution. |
+| `FACEFIND_ADAFACE_ORT_MODE` | `sequential` (default) or `parallel`. |
+| `FACEFIND_ADAFACE_ORT_GRAPH` | `disabled`, `basic`, `extended` or `all` (default). |
+
+These options are validated when the AdaFace bundle is constructed. Start a new worker to test changed settings. They configure only AdaFace. The research runner varies OpenCV thread count in a standalone process and the application keeps OpenCV defaults. No API or UI control mutates the options during a request. Request-local spans are collected by the loopback benchmark and leave normal response fields unchanged. POST operations still use the existing lock. Concurrent measurements exposed slow health responses under CPU load, which this phase leaves as a measured bottleneck.
+
+### Historical performance and search cost
+
 The worker constructs each bundle on its first successful initialization and reuses it within that process. Enrollment precomputes gallery embeddings once per enrolled identity and pipeline. Analyze computes new query embeddings and reuses the active gallery matrix. Resizing bounds detector work separately from image decoding and alignment. A 640 px SCRFD reference retry adds one detection pass on empty valid primary results, with its own timing counters. [Retry evidence](RESEARCH.md#engineering-case-studies)
 
 For $F$ detected faces, $N$ gallery rows and embedding dimension $d$, straightforward exact comparison takes $O(FNd)$ for the vector comparisons. The current matchers also compute norms and sort scores per face, with $O(FN \log N)$ sorting work. **Illustration:** 10 faces × 50 identities gives 500 pairwise scores. That is approximately 64,000 component products at $d=128$ or 256,000 at $d=512$, before accounting for normalization, sorting and other stages. These are work estimates, not latency measurements. At this scale, local exact search keeps candidate ranking simple and needs no index or vector database.
@@ -401,6 +466,23 @@ These options are future work, prioritized by evidence needed to justify a chang
 | 2 · Single reference embedding per name | Evaluate multiple references and quality-aware aggregation within each pipeline. | Held-out retrieval and open-set calibration by reference quality, plus enrollment effort and memory. |
 | 3 · Enrollment lost on worker restart | Evaluate local persistence with explicit consent, retention, deletion and model/version compatibility. | Measured re-enrollment cost and a reviewed data policy, then recovery and deletion tests. |
 | 4 · Serialized POST work and exact search | Evaluate concurrent execution or larger-gallery retrieval only for measured queue or matching contention. | Peak memory, tail latency and consistency under concurrent work. For indexing, also verify candidate agreement and open-set decisions. |
+
+## Offline video research
+
+Phase 3 provides a separate `python -m video_tracking` command. OpenCV reads one local container frame at a time. The scheduler uses a stable zero-based frame index and the tracker uses elapsed presentation time, with an FPS fallback when timestamps become unavailable. A streamed JSONL detector or the procedural green-component detector supplies generic boxes and confidence. Tracking emits run-local integer IDs, lifecycle state, and an observed or predicted flag. An optional AVI sink draws generic boxes and frame statistics. The runner bounds time, decoded frames, decoded raster size, and active track capacity.
+
+~~~mermaid
+flowchart LR
+    Local[Local clip file] --> Reader[OpenCV reader]
+    Reader --> Schedule[Fixed frame scheduler]
+    Schedule --> Detect[Generic box detector]
+    Detect --> Tracker[IoU or Kalman association]
+    Reader --> Tracker
+    Tracker --> Analytics[Run-local analytics]
+    Analytics --> Output[Optional annotated AVI]
+~~~
+
+The offline command has its own modules and detector inputs. Image recognition remains served by the existing FastAPI worker and browser. The video default is greedy IoU on every frame, selected by the frozen development rule for the procedural cohort. Hungarian IoU, SORT-style motion and a two-stage confidence comparator are available explicitly. [Phase 3 report](docs/research/PHASE3_VIDEO_TRACKING.md)
 
 ## API contracts
 

@@ -1,127 +1,74 @@
-﻿# FaceFind
+# FaceFind
 
-**Offline Open-Set Face Identification for Group Photographs**
+**A local computer vision application and reproducible research portfolio.**
 
-Built for Industry.AI Task A, *Who Is in the Photo?* Enroll a folder of named reference photos, then identify people in an unseen group photo on a local CPU. FaceFind shows accepted names and **Unknown** outcomes, with tentative matches where the active pipeline supports them. Evaluation Studio can independently score those predictions against ground truth.
+FaceFind was built for Industry.AI Task A, *Who Is in the Photo?* A trusted operator enrolls authorized reference images and analyzes a group photograph on a local CPU. The app displays accepted names and Unknown outcomes, with tentative results where the active pipeline supports them. Evaluation Studio scores a frozen response against independent truth.
 
-[Quick Start](#installation-and-first-run) · [Research](RESEARCH.md) · [Architecture](ARCHITECTURE.md) · [AI Collaboration](AI_COLLAB.md) · [Technical Presentation](docs/presentation/README.md)
+Separate research programs cover generic detection, anonymous object tracking, confidence calibration, and PyTorch classification and segmentation. Their checkpoints and evaluation code stay outside the static image application.
+
+[Quick start](#installation-and-first-run) · [Architecture](ARCHITECTURE.md) · [Consolidated report](docs/research/FINAL_RESEARCH_REPORT.md) · [Demos](docs/portfolio/DEMONSTRATIONS.md) · [Project status](docs/portfolio/PROJECT_STATUS.md)
+
+## Selected verified results
+
+- **Recorded generic tracking.** SORT gained 5.27 IDF1 percentage points over greedy IoU on the labeled KITTI window panel and passed the scoped gate. Greedy remains the global CLI default. [Evidence F](docs/research/phase10/evidence.json)
+- **Generic segmentation training.** The compact U-Net reached .360 foreground IoU on 96 held-out COCO images. ONNX reproduced the PyTorch mask decisions on those inputs at batch sizes 1 and 4. [Evidence J](docs/research/phase10/evidence.json) · [Export evidence](docs/research/phase8/export.json)
+- **Local API responsiveness.** Optional CPU offload reduced health p95 from 156.35 to 14.59 ms on a generic detector fixture. Inline remains the application default. [Evidence K](docs/research/phase10/evidence.json)
 
 ## Installation and first run
 
-Install **Git** and **Python 3.11**. The commands below use the YuNet and SFace checkpoints included in the repository. First-time package installation may require internet access. Face inference runs offline once installed.
-
-**Windows PowerShell**
+Use Python 3.11. The bundled app runs offline after installation. On Windows PowerShell:
 
 ~~~powershell
-git clone https://github.com/aksarwar8/FaceFind.git
-cd FaceFind
 py -3.11 -m venv .venv
-.\.venv\Scripts\Activate.ps1
-python -m pip install -r requirements.txt
-$env:FACEFIND_DEFAULT_PIPELINE = "yunet_sface"
-python -m uvicorn app:app --host 127.0.0.1 --port 8000
+.\.venv\Scripts\python.exe -m pip install -r requirements-runtime.txt
+$env:FACEFIND_DEFAULT_PIPELINE = 'yunet_sface'
+.\.venv\Scripts\python.exe -m uvicorn app:app --host 127.0.0.1 --port 8000 --workers 1 --no-access-log
 ~~~
 
-Keep the terminal running and open [http://127.0.0.1:8000](http://127.0.0.1:8000/).
+On macOS or Linux create the environment with `python3.11 -m venv .venv`, use `.venv/bin/python`, and set `export FACEFIND_DEFAULT_PIPELINE=yunet_sface`. The quick start and bundled container explicitly select YuNet + SFace. Without that override, the app requests SCRFD + AdaFace and falls back to YuNet + SFace if the optional bundle is unavailable. Open [the local app](http://127.0.0.1:8000/). Use Gallery to enroll authorized references and resolve review items, then use Analyze and optionally Evaluation Studio. For the optional bundle, follow the separate InsightFace `--no-deps` installation instructions. [Operations](docs/OPERATIONS.md) · [Optional model setup](ARCHITECTURE.md#reproducibility)
 
-The current `main` checkout has the same application, runtime dependencies, and bundled checkpoints as the verified release. To reproduce the exact tested revision, run `git checkout 9734b203f524670b695e85b0ea2088f4c6794517` after cloning and before installing. [Frozen release](https://github.com/aksarwar8/FaceFind/commit/9734b203f524670b695e85b0ea2088f4c6794517) · [Public-clone verification](docs/verification/RELEASE.md#public-clone-verification)
+## Architecture and technology
 
-<details>
-<summary>Troubleshooting and macOS/Linux commands</summary>
-
-| If | Do this |
-|---|---|
-| The `py` launcher is unavailable | Use the absolute path to your Python 3.11 executable to run `-m venv .venv`. |
-| PowerShell blocks activation | Skip activation. Use `.\.venv\Scripts\python.exe` in place of `python` for installation and startup. |
-| Optional research checkpoints are unavailable | Keep `FACEFIND_DEFAULT_PIPELINE=yunet_sface`. The bundled pipeline needs no optional packages or model downloads. |
-| The page fails to load | Start Uvicorn from the repository root, check the terminal for startup errors, then reload the loopback URL. |
-
-For macOS or Linux, create and enter the cloned checkout, then use:
-
-~~~bash
-python3.11 -m venv .venv
-source .venv/bin/activate
-python -m pip install -r requirements.txt
-export FACEFIND_DEFAULT_PIPELINE=yunet_sface
-python -m uvicorn app:app --host 127.0.0.1 --port 8000
-~~~
-
-The recorded release checks used Windows.
-
-</details>
-
-## Application workflow
-
-1. Start FaceFind and open **Gallery**.
-2. Choose **Select reference folder**. For Task A, prepare about 50 named references. Use the intended identity as each filename stem and aim for one clearly visible intended face per image.
-3. For evaluator-supplied folders, select **Always Review Multiple Faces** in Settings when enrollment correctness takes priority. Choose **Build gallery**, then confirm the intended face or skip the reference. **Smart Auto-Selection** remains available as a convenience and its choices can be corrected.
-4. Open **Analyze**, upload the group photograph, and choose **Analyze photo**.
-5. Review the annotated photograph and per-face list. Choose **Download JPEG** or **Download CSV** to export recognition results.
-6. Optionally choose **Evaluate results** and supply independent annotations or review faces manually.
-
-In a closed-set classifier, each input is assigned to a fixed set of classes. FaceFind compares faces against the current gallery and can withhold a confirmed name when a match is weak or ambiguous.
+FastAPI and Uvicorn serve a modular vanilla JavaScript interface. OpenCV and Pillow handle image preprocessing and annotation. The bundled CPU path uses YuNet and SFace; the optional SCRFD + AdaFace bundle uses its separately installed runtime and model assets. An in-memory gallery belongs to the active model bundle and is cleared on worker restart. Only the browser's independent evaluation workspace owns the submitted truth.
 
 ~~~mermaid
 flowchart LR
-    Gallery["Named reference gallery"] --> Infer["Local CPU inference"]
-    Photo["Group photograph"] --> Infer
-    Infer --> Results["Known / Unknown / tentative"]
-    Results --> Outputs["Annotated image and structured results"]
-    Outputs --> Eval["Optional independent evaluation"]
-    Truth["Ground truth"] --> Eval
+    UI["Local browser"] --> API["Bounded FastAPI intake"]
+    API --> Vision["Decode, detect, align, encode"]
+    Vision --> Gallery["Gallery scores and fixed decision rules"]
+    Gallery --> Result["Annotated image and result rows"]
+    Result --> Studio["Independent Evaluation Studio"]
+    Truth["Authorized ground truth"] --> Studio
 ~~~
 
-## Application preview
+[Architecture decisions](ARCHITECTURE.md#architecture-decision-records) · [Ten system and research diagrams](docs/architecture/ROADMAP_DIAGRAMS.md) · [Archived application screenshots](docs/screenshots/README.md)
 
-These are real application captures. Privacy masks cover photographs and identity labels.
+## Research paths
 
-| Dashboard | Reference Gallery |
-|---|---|
-| ![Dashboard showing engine status and gallery readiness](docs/screenshots/dashboard.png) | ![Gallery Manager showing enrollment totals and reference controls](docs/screenshots/reference-gallery.png) |
-| Check engine readiness and gallery status. | Enroll named files and review ambiguous candidates. |
+| Capability | Entry point and evidence |
+| --- | --- |
+| CPU inference and multi-pass detection | [Phase 1](docs/research/PHASE1_CPU_INFERENCE.md) · [Phase 2](docs/research/PHASE2_ADVANCED_DETECTION.md) |
+| Offline generic video, scheduling and temporal evaluation | [Phase 3](docs/research/PHASE3_VIDEO_TRACKING.md) · [Phase 4](docs/research/PHASE4_ROBUST_VIDEO_ANALYTICS.md) |
+| Visual quality, calibration and object postprocessing | [Phase 5](docs/research/PHASE5_QUALITY_CALIBRATION.md) · [Phase 6](docs/research/PHASE6_GLOBAL_ASSIGNMENT.md) |
+| External domain evaluation and repeatability | [Phase 7](docs/research/PHASE7_ADVANCED_EVALUATION.md) |
+| PyTorch CNN classification and U-Net segmentation | [Phase 8](docs/research/PHASE8_PYTORCH_VISION_TRAINING.md) |
+| Local runtime reliability and container | [Phase 9](docs/research/PHASE9_PRODUCTION_ENGINEERING.md) · [Operations](docs/OPERATIONS.md) |
+| Final evidence and portfolio | [Research report](docs/research/FINAL_RESEARCH_REPORT.md) · [Interview guide](docs/portfolio/INTERVIEW_GUIDE.md) · [Resume wording](docs/portfolio/RESUME_BULLETS.md) |
 
-| Analyze | Evaluation Studio |
-|---|---|
-| ![Analyze workspace showing per-face recognition predictions](docs/screenshots/group-photo-recognition.png) | ![Evaluation Studio showing a scored synthetic composite](docs/screenshots/evaluation-studio.png) |
-| Inspect model predictions and export the recognition output. | Inspect outcomes scored against imported annotations on the Easy synthetic composite. |
+The [local demos](docs/portfolio/DEMONSTRATIONS.md) have commands for vehicle tracking, generic ONNX inference, confidence metadata and the static application. Test and reproduce in the pinned training and optional research environments as directed by the relevant protocol.
 
-[System Settings](docs/screenshots/system-settings.png) shows the selected model bundle and CPU readiness. [Screenshot register](docs/screenshots/README.md)
+## Verification
 
-## Engineering highlights
+~~~powershell
+python -m pytest -p no:cacheprovider -q tests scripts/evaluation -rs
+node --experimental-default-type=module --test tests/*.mjs
+python -m scripts.evaluation.verify_roadmap
+~~~
 
-- **Two CPU pipelines.** Bundled **YuNet + SFace** provides an independent startup path and automatic fallback. **SCRFD-10G-KPS + AdaFace IR-18** is the preferred research configuration when its optional runtime and separately supplied checkpoints are available. Detector and recognizer comparisons informed the choice. The calibrated SFace research results apply only to those research settings. The bundled pipeline keeps its deployed rules. [Research and deployed rules](RESEARCH.md#calibration-and-deployed-rules) · [Optional setup and model rights](ARCHITECTURE.md#reproducibility)
-- **Adaptive enrollment.** SCRFD retries at 640 px after an empty 1,280 px reference pass. Group analysis keeps its single pass. The Gallery presents candidate previews and preserves operator control. [Diagnostics](RESEARCH.md#a-scrfd-missed-real-references)
-- **Local, bounded processing.** The browser calls a loopback FastAPI worker that validates images and runs detection, alignment, embedding and matching with a pipeline-specific in-memory gallery. Upload and decode limits bound processing. [Architecture](ARCHITECTURE.md) · [Archify HTML](docs/architecture/facefind.html) · [Editable specification](docs/architecture/facefind.architecture.json)
+For the complete optional integrations, prepare the Phase 4 assets and documented environment. The plain roadmap check verifies the published evidence packages and bundled models. Use `verify_roadmap --local` to check an exact copy of the audited local artifacts and weights, including historical file bytes and line endings. Use the Phase 8 evaluation and export steps to assess a fresh retraining. [Evidence registry](docs/research/phase10/evidence.json) · [Phase 8 reproduction](docs/research/PHASE8_PYTORCH_VISION_TRAINING.md#reproduction)
 
-## Evaluation Studio
+## Scope, rights and privacy
 
-Evaluation freezes the inference response in browser memory. It scores the predictions against separately supplied CSV/JSON ground truth or manual review. The report separates wrong identities, false acceptances, rejected known faces, missed faces and processing failures. [Input formats and scoring](ARCHITECTURE.md#evaluation-studio)
+FaceFind serves one trusted local operator. Use only authorized reference and group images and handle exports according to their sensitivity. Generic track IDs reset each run. The application does not collect remote biometric data. KITTI and COCO findings apply to selected subsets. Model pretraining overlap, longer recordings, multiclass temporal stability and performance across hardware remain unresolved. The bundled model notices cover their respective upstream distributions. Consult the repository owner for application code redistribution rights. [Source and checkpoint terms](models/face/MODEL_LICENSES.md) · [Model governance](docs/research/MODEL_GOVERNANCE.md) · [Operations](docs/OPERATIONS.md)
 
-### Controlled synthetic results
-
-**SCRFD + AdaFace** · **60 reference identities** · **Five synthetic composites** · **57 annotated faces**
-
-| Outcome | Correct / total |
-|---|---:|
-| Overall correct outcomes | **56/57 (98.25%)** |
-| Known faces correctly identified | **34/35 (97.14%)** |
-| Unknown faces correctly rejected | **22/22 (100%)** |
-
-The composites use approximate annotations. Four of the 60 gallery identities overlap with the earlier 50-way calibration gallery. These results describe this controlled cohort. They do not establish general real-world accuracy. [Protocol and per-group results](RESEARCH.md#evaluation-studio-demonstration)
-
-## Reproducibility and boundaries
-
-**Recorded release checks:** 103 Python tests passed, four documented Python skips, and 14 JavaScript tests passed. A clean public clone ran the bundled workflow in Chrome. The developer separately confirmed startup and local operation with the laptop disconnected. The offline screenshot records startup. [Release verification](docs/verification/RELEASE.md) · [Offline evidence](docs/verification/RELEASE.md#developer-performed-disconnected-network-acceptance)
-
-Use FaceFind on one local workstation. Worker restart clears enrollment, and browser reload clears unsaved evaluation. Exports remain on disk. [Local privacy and security](ARCHITECTURE.md#security-and-privacy) · [Model and dataset rights](models/face/MODEL_LICENSES.md)
-
-## Technical presentation and documentation
-
-[Presentation PDF](docs/presentation/FaceFind_Technical_Presentation.pdf) · [Editable PowerPoint](docs/presentation/FaceFind_Technical_Presentation.pptx) · [Presentation guide](docs/presentation/README.md)
-
-| Document | What it covers |
-|---|---|
-| [Research](RESEARCH.md) · [Evidence index](docs/research/EVIDENCE.md) | Detector and recognizer comparisons, calibration, diagnostics and controlled cohorts |
-| [Architecture](ARCHITECTURE.md) | Model lifecycle, gallery state, API, security and system trade-offs |
-| [AI Collaboration](AI_COLLAB.md) · [Conversation archive](docs/ai_chats/README.md) | Developer decisions, AI contributions, authentic excerpts and history coverage |
-| [Assignment compliance](docs/verification/COMPLIANCE.md) | Task A requirements, verification scope and outstanding evidence |
+The project used AI coding assistance. [Collaboration record](AI_COLLAB.md) · [Historical technical presentation](docs/presentation/README.md)

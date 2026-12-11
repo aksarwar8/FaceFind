@@ -6,6 +6,20 @@
 
 ## Executive summary
 
+The [consolidated report](docs/research/FINAL_RESEARCH_REPORT.md) links the verified Phase 0–10 results to a [machine-readable evidence register](docs/research/phase10/evidence.json) with exact values, cohorts and reproducible commands.
+
+Phase 9 compared serialized inline and one-worker execution using a frozen generic detector workload through the analysis API. Worker mode reduced health p95 from 156.35 to 14.59 ms, increased analysis p95 from 696.16 to 733.96 ms and passed all scoped opt-in gates. The shipped application retains inline execution. [Phase 9 report](docs/research/PHASE9_PRODUCTION_ENGINEERING.md)
+
+Phase 8 trained a compact PyTorch classifier and U-Net on 384 COCO images and evaluated them on 96 separate sources. The validation-selected fine-tuned classifier scored 42/96, while the scratch classifier scored 49/96. The selected U-Net reached .3598 foreground IoU. ONNX export preserved ranks and pixel decisions on the test tensors. [Phase 8 report](docs/research/PHASE8_PYTORCH_VISION_TRAINING.md)
+
+Phase 7 tests transfer on 1,260 labeled KITTI frames across 21 genuine road recordings. SORT was the only tracker to pass the panel's quality and runtime gates. It gained 5.27 percentage points of IDF1, with a simultaneous interval of +1.38 to +10.21 points. Heavily occluded cars had 43.1% detection recall, and severe synthetic motion blur reduced recall by 22.85 points on a matched panel. The frozen confidence-only Platt map lowered Brier loss from .06743 to .04841, while the learned model transferred poorly. [Phase 7 report, promotion gates and replay](docs/research/PHASE7_ADVANCED_EVALUATION.md)
+
+Phase 6 reproduced the historical Phase 5 detection counts and compared confidence thresholds and suppression on a separate COCO cohort. Raising the raw floor to .40 lifted precision from .079 to .635 while recall fell from .553 to .211. At a matched .10 floor, the class-aware hard arm recovered two additional crowded objects. The frozen promotion gates retained the native default. Controlled geometry fixtures demonstrate the benefits and costs of gated global assignment independently of detection AP. [Phase 6 report](docs/research/PHASE6_GLOBAL_ASSIGNMENT.md)
+
+Phase 5 measures emitted generic-object reliability on source-disjoint COCO images using the Phase 4 NanoDet adapter. Original photos and controlled corruptions are scored separately. Combined logistic regression with Platt scaling improved held-out Brier score from .05745 to .04092, while raw confidence ranked detections better and had lower risk at 90% coverage. The research models remain optional. [Phase 5 report and results](docs/research/PHASE5_QUALITY_CALIBRATION.md)
+
+The separate Phase 4 video study evaluates anonymous generic-object tracks using NanoDet CPU inference, canonical ByteTrack association, optional camera-motion compensation, bounded category aggregation and official TrackEval metrics. It reports procedural results, synthetic interventions and a small recorded vehicle pilot separately. The prior video CLI choice remains greedy IoU at interval 1. [Phase 4 report](docs/research/PHASE4_ROBUST_VIDEO_ANALYTICS.md)
+
 FaceFind must identify people from a local reference gallery while allowing faces outside that gallery to remain Unknown. Offline CPU execution makes detection quality, recognition quality, runtime and model distribution separate design constraints. The research used annotated boxes to measure localization, fixed detections to compare recognizers, and group-photo workflows to examine how those stages interact.
 
 - **Detector choice.** On the same 500 WIDER FACE images, SCRFD improved precision by **18.4 percentage points** and recall by **3.2 points** over YuNet. Custom F1 rose from **.6716 to .7570**, with mean detector latency rising from **100 to 526 ms**.
@@ -84,6 +98,8 @@ The original model papers explain plausible trade-offs. Saved runs establish whi
 The recognition-only comparison holds YuNet detections fixed and uses the appropriate alignment and input normalization for each recognizer. [Checkpoint fingerprints and rights](models/face/MODEL_LICENSES.md)
 
 ## Detector experiments
+
+Phase 2 independently replayed the original 500-image SCRFD result and evaluated optional scales and tiles using a separate development and held-out protocol. Phase 0 results below retain their original settings and denominators. [Phase 2 detector experiments](docs/research/PHASE2_ADVANCED_DETECTION.md)
 
 ### Protocol and initial YuNet measurements
 

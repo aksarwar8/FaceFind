@@ -1,0 +1,30 @@
+name: FaceFind quality
+
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  tests:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+          cache: pip
+          cache-dependency-path: 'requirements*.txt'
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22.17.1'
+      - run: python -m pip install torch==2.8.0 --index-url https://download.pytorch.org/whl/cpu
+      - run: python -m pip install -r requirements-training.txt
+      - run: python -m compileall -q app.py api face_engine video_tracking visual_quality object_postprocessing generic_vision
+      - run: python -m pytest -p no:cacheprovider -q tests scripts/evaluation -rs
+      - run: node --experimental-default-type=module --test tests/*.mjs
+      - run: python -m scripts.evaluation.verify_roadmap
