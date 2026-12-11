@@ -1,0 +1,6 @@
+# CPU reproduction can install torch==2.8.0 from the PyTorch CPU wheel index first.
+-r requirements.txt
+-r requirements-research.txt
+torch==2.8.0
+pycocotools==2.0.10
+matplotlib==3.10.9

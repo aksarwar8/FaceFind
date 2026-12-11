@@ -1,0 +1,1 @@
+{"licenses":{"4":334,"5":226},"selected_mask_bytes":1328335,"selected_original_bytes":91110351,"split_counts":{"test/car":24,"test/cat":24,"test/dog":24,"test/train":24,"train/car":96,"train/cat":96,"train/dog":96,"train/train":96,"val/car":20,"val/cat":20,"val/dog":20,"val/train":20}}
