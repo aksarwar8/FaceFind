@@ -1,0 +1,1 @@
+{"features":{"p50_ms":58.9508,"p95_ms":107.52301999999999,"samples":1260},"opencv_threads":2,"probability_ms_per_detection":{"p50_ms":0.008606111111111111,"p95_ms":0.03202928571428569,"samples":1260},"process_peak_bytes":214175744}

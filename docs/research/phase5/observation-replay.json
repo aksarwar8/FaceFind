@@ -1,0 +1,1 @@
+{"floating_only_differences_by_field":{"/detections/*/features/crop_gradient_mean":1},"maximum_absolute_difference":{"/detections/*/features/crop_gradient_mean":7.450580596923828e-09},"observations":{"development.jsonl":51,"test.jsonl":28},"sources":[89880,546829,189806,347930]}

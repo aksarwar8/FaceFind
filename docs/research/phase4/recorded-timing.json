@@ -1,0 +1,519 @@
+{
+  "evidence": "genuine recorded video, direct neural inference, no completeness annotations",
+  "assets": {
+    "nanodet.onnx": "4b82da9944b88577175ee23a459dce2e26e6e4be573def65b1055dc2d9720186",
+    "rush.webm": "bb587147edb58630b0025b1e86cc2bdfe85fc7caf1f2c8f179e4226749963e76",
+    "train.webm": "3d20c009f994e6e3fda0643abf485b4c52ffd63575f8e9a654ab4285a8196064"
+  },
+  "clips": {
+    "train": {
+      "clip_sha256": "c94df59c83695c87a1d749d900f26369cdebdff6e9942f02f691e8ea7bcf18cb",
+      "cache_sha256": "00675eb362d2f71b33fbcf234d4a16707f8eafde2c0c734ffd5580f391f26e05",
+      "bands": {
+        "high": 83,
+        "low": 742
+      },
+      "start_frame": 330,
+      "frames": 80,
+      "source_fps": 23.976023976023978
+    },
+    "rush": {
+      "clip_sha256": "4119b0412e145dd0f609740adb38f146411ede47ba2fdd2bdbd32931d2c3d327",
+      "cache_sha256": "8a2a4a723c840db1920a5edf2d0f01d861cf15aaf0009428be094edb1839d1a7",
+      "bands": {
+        "high": 1073,
+        "low": 9167
+      },
+      "start_frame": 25,
+      "frames": 80,
+      "source_fps": 25
+    }
+  },
+  "metrics": {
+    "rush/sort/1": {
+      "processing_fps": 5.30491592434356,
+      "p50_ms": 125.1729,
+      "p95_ms": 447.69671999999986,
+      "peak_mib": 120.34375,
+      "initialization_ms": 27.8921,
+      "frames_per_run": 80,
+      "calls_per_run": 80,
+      "stage_ms_per_frame": {
+        "decode": 5.594930833333333,
+        "preprocess": 10.720892083333334,
+        "detector": 165.52163750000003,
+        "tracker": 6.572932916666667,
+        "analytics": 0.015107916666666669,
+        "wall": 188.42772,
+        "residual": 0.0022187499999995215,
+        "inference": 160.81189958333334,
+        "postprocess": 4.690079999999999
+      },
+      "stage_ms_per_call": {
+        "preprocess": 10.720892083333334,
+        "inference": 160.81189958333334,
+        "postprocess": 4.690079999999999
+      },
+      "motion_counts": null,
+      "track_counts": {
+        "observed": 987,
+        "predicted": 689,
+        "decoder": 80
+      }
+    },
+    "rush/sort/3": {
+      "processing_fps": 15.731030834786544,
+      "p50_ms": 7.2951999999999995,
+      "p95_ms": 305.2478949999999,
+      "peak_mib": 117.09765625,
+      "initialization_ms": 26.2786,
+      "frames_per_run": 80,
+      "calls_per_run": 27,
+      "stage_ms_per_frame": {
+        "decode": 5.056873333333333,
+        "preprocess": 2.6030912500000003,
+        "detector": 52.637691666666676,
+        "tracker": 3.155671666666667,
+        "analytics": 0.014981250000000002,
+        "wall": 63.50613916666667,
+        "residual": 0.03782999999999973,
+        "inference": 51.06664041666667,
+        "postprocess": 1.5667745833333333
+      },
+      "stage_ms_per_call": {
+        "preprocess": 7.712862962962964,
+        "inference": 151.30856419753087,
+        "postprocess": 4.642295061728395
+      },
+      "motion_counts": null,
+      "track_counts": {
+        "observed": 289,
+        "predicted": 884,
+        "decoder": 80
+      }
+    },
+    "rush/sort-camera-temporal/1": {
+      "processing_fps": 5.624965916222251,
+      "p50_ms": 105.461,
+      "p95_ms": 373.0201049999999,
+      "peak_mib": 161.8203125,
+      "initialization_ms": 24.5346,
+      "frames_per_run": 80,
+      "calls_per_run": 80,
+      "stage_ms_per_frame": {
+        "decode": 3.96163875,
+        "preprocess": 6.239105416666666,
+        "detector": 136.6208341666667,
+        "tracker": 5.128942499999999,
+        "analytics": 0.011914583333333334,
+        "wall": 177.7111183333333,
+        "camera_motion": 24.810196666666673,
+        "temporal": 0.9370499999999997,
+        "residual": 0.0014362499999981183,
+        "inference": 132.00163458333333,
+        "postprocess": 4.6047762500000005
+      },
+      "stage_ms_per_call": {
+        "preprocess": 6.239105416666666,
+        "inference": 132.00163458333333,
+        "postprocess": 4.6047762500000005
+      },
+      "motion_counts": {
+        "first_frame": 1,
+        "implausible_or_local_transform": 53,
+        "applied": 26
+      },
+      "track_counts": {
+        "observed": 986,
+        "predicted": 691,
+        "decoder": 80
+      }
+    },
+    "rush/greedy-temporal/1": {
+      "processing_fps": 6.850519305327964,
+      "p50_ms": 134.9386,
+      "p95_ms": 234.63450999999998,
+      "peak_mib": 118.80859375,
+      "initialization_ms": 45.3415,
+      "frames_per_run": 80,
+      "calls_per_run": 80,
+      "stage_ms_per_frame": {
+        "decode": 3.5879737499999984,
+        "preprocess": 6.654818333333334,
+        "detector": 134.19607958333333,
+        "tracker": 0.4795658333333334,
+        "analytics": 0.013037499999999999,
+        "wall": 145.9144025,
+        "temporal": 0.9814750000000001,
+        "residual": 0.0014525000000009077,
+        "inference": 129.56791,
+        "postprocess": 4.610414583333332
+      },
+      "stage_ms_per_call": {
+        "preprocess": 6.654818333333334,
+        "inference": 129.56791,
+        "postprocess": 4.610414583333332
+      },
+      "motion_counts": null,
+      "track_counts": {
+        "observed": 984,
+        "predicted": 689,
+        "decoder": 80
+      }
+    },
+    "rush/byte/1": {
+      "processing_fps": 6.646844539199975,
+      "p50_ms": 148.1059,
+      "p95_ms": 263.11298999999997,
+      "peak_mib": 118.2109375,
+      "initialization_ms": 52.1769,
+      "frames_per_run": 80,
+      "calls_per_run": 80,
+      "stage_ms_per_frame": {
+        "decode": 3.7183370833333327,
+        "preprocess": 6.664533333333333,
+        "detector": 134.56896500000005,
+        "tracker": 5.419619999999999,
+        "analytics": 0.013579583333333332,
+        "wall": 150.38721875,
+        "residual": 0.0021837500000000767,
+        "inference": 130.20419750000002,
+        "postprocess": 4.350078333333333
+      },
+      "stage_ms_per_call": {
+        "preprocess": 6.664533333333333,
+        "inference": 130.20419750000002,
+        "postprocess": 4.350078333333333
+      },
+      "motion_counts": null,
+      "track_counts": {
+        "observed": 1120,
+        "predicted": 0,
+        "decoder": 80
+      }
+    },
+    "rush/sort/2": {
+      "processing_fps": 15.75521521256655,
+      "p50_ms": 50.9005,
+      "p95_ms": 148.42101,
+      "peak_mib": 115.484375,
+      "initialization_ms": 41.5414,
+      "frames_per_run": 80,
+      "calls_per_run": 40,
+      "stage_ms_per_frame": {
+        "decode": 2.934960416666667,
+        "preprocess": 2.501215416666667,
+        "detector": 55.60136958333332,
+        "tracker": 2.3357799999999997,
+        "analytics": 0.011562083333333334,
+        "wall": 63.419529166666656,
+        "residual": 0.03464166666666616,
+        "inference": 53.89089124999999,
+        "postprocess": 1.7039283333333335
+      },
+      "stage_ms_per_call": {
+        "preprocess": 5.002430833333334,
+        "inference": 107.78178249999998,
+        "postprocess": 3.407856666666667
+      },
+      "motion_counts": null,
+      "track_counts": {
+        "observed": 466,
+        "predicted": 962,
+        "decoder": 80
+      }
+    },
+    "rush/greedy/10": {
+      "processing_fps": 73.71554804037258,
+      "p50_ms": 2.3964,
+      "p95_ms": 93.65798999999993,
+      "peak_mib": 115.1328125,
+      "initialization_ms": 26.8631,
+      "frames_per_run": 80,
+      "calls_per_run": 8,
+      "stage_ms_per_frame": {
+        "decode": 2.5909750000000003,
+        "preprocess": 0.42200333333333334,
+        "detector": 10.431800416666666,
+        "tracker": 0.0597475,
+        "analytics": 0.00918375,
+        "wall": 13.521447499999999,
+        "residual": 0.007737499999999729,
+        "inference": 10.121662083333332,
+        "postprocess": 0.30895750000000005
+      },
+      "stage_ms_per_call": {
+        "preprocess": 4.220033333333333,
+        "inference": 101.21662083333332,
+        "postprocess": 3.0895750000000004
+      },
+      "motion_counts": null,
+      "track_counts": {
+        "observed": 61,
+        "predicted": 572,
+        "decoder": 80
+      }
+    },
+    "rush/greedy/2": {
+      "processing_fps": 13.405549250571703,
+      "p50_ms": 44.04455,
+      "p95_ms": 202.91960999999995,
+      "peak_mib": 115.1484375,
+      "initialization_ms": 59.4697,
+      "frames_per_run": 80,
+      "calls_per_run": 40,
+      "stage_ms_per_frame": {
+        "decode": 4.150991666666667,
+        "preprocess": 3.423331249999999,
+        "detector": 66.63076749999999,
+        "tracker": 0.27715625,
+        "analytics": 0.014253750000000003,
+        "wall": 74.53826250000002,
+        "residual": 0.041762083333334483,
+        "inference": 64.35715333333333,
+        "postprocess": 2.266044583333333
+      },
+      "stage_ms_per_call": {
+        "preprocess": 6.846662499999998,
+        "inference": 128.71430666666666,
+        "postprocess": 4.532089166666666
+      },
+      "motion_counts": null,
+      "track_counts": {
+        "observed": 463,
+        "predicted": 959,
+        "decoder": 80
+      }
+    },
+    "rush/sort-camera/1": {
+      "processing_fps": 5.937451765935977,
+      "p50_ms": 141.70435,
+      "p95_ms": 257.25774499999994,
+      "peak_mib": 161.5078125,
+      "initialization_ms": 36.1518,
+      "frames_per_run": 80,
+      "calls_per_run": 80,
+      "stage_ms_per_frame": {
+        "decode": 3.3869212500000003,
+        "preprocess": 5.855611249999998,
+        "detector": 130.16012333333333,
+        "tracker": 5.176455000000001,
+        "analytics": 0.014162499999999996,
+        "wall": 168.35339000000002,
+        "camera_motion": 23.75787958333333,
+        "residual": 0.002237083333332457,
+        "inference": 125.71243000000003,
+        "postprocess": 4.431647916666666
+      },
+      "stage_ms_per_call": {
+        "preprocess": 5.855611249999998,
+        "inference": 125.71243000000003,
+        "postprocess": 4.431647916666666
+      },
+      "motion_counts": {
+        "first_frame": 1,
+        "implausible_or_local_transform": 53,
+        "applied": 26
+      },
+      "track_counts": {
+        "observed": 986,
+        "predicted": 691,
+        "decoder": 80
+      }
+    },
+    "rush/sort/5": {
+      "processing_fps": 36.66873412118703,
+      "p50_ms": 3.99305,
+      "p95_ms": 137.627195,
+      "peak_mib": 117.94140625,
+      "initialization_ms": 44.3099,
+      "frames_per_run": 80,
+      "calls_per_run": 16,
+      "stage_ms_per_frame": {
+        "decode": 2.9091400000000003,
+        "preprocess": 0.9833874999999999,
+        "detector": 22.04237208333333,
+        "tracker": 1.26099875,
+        "analytics": 0.010529166666666668,
+        "wall": 27.221492083333327,
+        "residual": 0.015064583333333994,
+        "inference": 21.337760416666665,
+        "postprocess": 0.7022179166666668
+      },
+      "stage_ms_per_call": {
+        "preprocess": 4.9169374999999995,
+        "inference": 106.68880208333333,
+        "postprocess": 3.5110895833333338
+      },
+      "motion_counts": null,
+      "track_counts": {
+        "observed": 149,
+        "predicted": 826,
+        "decoder": 80
+      }
+    },
+    "train/greedy/1": {
+      "processing_fps": 7.248216462330814,
+      "p50_ms": 132.44330000000002,
+      "p95_ms": 181.3501649999999,
+      "peak_mib": 116.54296875,
+      "initialization_ms": 48.286,
+      "frames_per_run": 80,
+      "calls_per_run": 80,
+      "stage_ms_per_frame": {
+        "decode": 3.756697083333334,
+        "preprocess": 6.0172404166666675,
+        "detector": 127.92183500000002,
+        "tracker": 0.19596791666666663,
+        "analytics": 0.009428333333333332,
+        "wall": 137.90284166666666,
+        "residual": 0.0016729166666658321,
+        "inference": 126.69014666666664,
+        "postprocess": 1.2184245833333331
+      },
+      "stage_ms_per_call": {
+        "preprocess": 6.0172404166666675,
+        "inference": 126.69014666666664,
+        "postprocess": 1.2184245833333331
+      },
+      "motion_counts": null,
+      "track_counts": {
+        "observed": 77,
+        "predicted": 29,
+        "decoder": 80
+      }
+    },
+    "rush/greedy/3": {
+      "processing_fps": 23.461025176409283,
+      "p50_ms": 3.5212000000000003,
+      "p95_ms": 135.33031499999998,
+      "peak_mib": 116.53125,
+      "initialization_ms": 30.6904,
+      "frames_per_run": 80,
+      "calls_per_run": 27,
+      "stage_ms_per_frame": {
+        "decode": 2.994227916666666,
+        "preprocess": 1.6584575000000001,
+        "detector": 37.71987708333333,
+        "tracker": 0.16461958333333332,
+        "analytics": 0.01241125,
+        "wall": 42.574109166666666,
+        "residual": 0.024515833333332973,
+        "inference": 36.566061250000004,
+        "postprocess": 1.1487854166666667
+      },
+      "stage_ms_per_call": {
+        "preprocess": 4.913948148148148,
+        "inference": 108.3438851851852,
+        "postprocess": 3.4038086419753086
+      },
+      "motion_counts": null,
+      "track_counts": {
+        "observed": 289,
+        "predicted": 904,
+        "decoder": 80
+      }
+    },
+    "rush/greedy/5": {
+      "processing_fps": 46.506231922241604,
+      "p50_ms": 2.4856499999999997,
+      "p95_ms": 103.9027,
+      "peak_mib": 116.4921875,
+      "initialization_ms": 28.3787,
+      "frames_per_run": 80,
+      "calls_per_run": 16,
+      "stage_ms_per_frame": {
+        "decode": 2.3967570833333336,
+        "preprocess": 0.7896216666666668,
+        "detector": 18.161334166666666,
+        "tracker": 0.08925416666666666,
+        "analytics": 0.009526666666666668,
+        "wall": 21.45990291666667,
+        "residual": 0.013409166666666854,
+        "inference": 17.614518333333333,
+        "postprocess": 0.5446833333333334
+      },
+      "stage_ms_per_call": {
+        "preprocess": 3.9481083333333338,
+        "inference": 88.07259166666667,
+        "postprocess": 2.723416666666667
+      },
+      "motion_counts": null,
+      "track_counts": {
+        "observed": 148,
+        "predicted": 823,
+        "decoder": 80
+      }
+    },
+    "rush/sort/10": {
+      "processing_fps": 81.04563730478006,
+      "p50_ms": 2.88355,
+      "p95_ms": 97.529915,
+      "peak_mib": 115.54296875,
+      "initialization_ms": 27.1453,
+      "frames_per_run": 80,
+      "calls_per_run": 8,
+      "stage_ms_per_frame": {
+        "decode": 2.3537975,
+        "preprocess": 0.35270583333333333,
+        "detector": 8.857146250000001,
+        "tracker": 0.7198191666666667,
+        "analytics": 0.008081249999999996,
+        "wall": 12.29882083333333,
+        "residual": 0.007270833333333395,
+        "inference": 8.595371666666667,
+        "postprocess": 0.2607829166666667
+      },
+      "stage_ms_per_call": {
+        "preprocess": 3.527058333333333,
+        "inference": 85.95371666666666,
+        "postprocess": 2.607829166666667
+      },
+      "motion_counts": null,
+      "track_counts": {
+        "observed": 61,
+        "predicted": 573,
+        "decoder": 80
+      }
+    },
+    "rush/greedy/1": {
+      "processing_fps": 7.896132015905169,
+      "p50_ms": 114.4765,
+      "p95_ms": 181.14593,
+      "peak_mib": 117.17578125,
+      "initialization_ms": 33.7142,
+      "frames_per_run": 80,
+      "calls_per_run": 80,
+      "stage_ms_per_frame": {
+        "decode": 3.0732624999999993,
+        "preprocess": 5.387853750000001,
+        "detector": 117.72992000000004,
+        "tracker": 0.3861049999999999,
+        "analytics": 0.01251625,
+        "wall": 126.59155125,
+        "residual": 0.0018937499999987987,
+        "inference": 113.91708374999997,
+        "postprocess": 3.798907083333333
+      },
+      "stage_ms_per_call": {
+        "preprocess": 5.387853750000001,
+        "inference": 113.91708374999997,
+        "postprocess": 3.798907083333333
+      },
+      "motion_counts": null,
+      "track_counts": {
+        "observed": 984,
+        "predicted": 689,
+        "decoder": 80
+      }
+    }
+  },
+  "repeats": 3,
+  "warmup_frames": 3,
+  "opencv_threads": 2,
+  "opencv": "4.10.0",
+  "numpy": "1.26.4",
+  "python": "3.11.9",
+  "host": "Windows-10-10.0.26300-SP0",
+  "cpu": "Intel64 Family 6 Model 140 Stepping 2, GenuineIntel"
+}

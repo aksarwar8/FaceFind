@@ -1,0 +1,1960 @@
+{
+  "evidence": "target-only annotation on recorded video; neural cache replay",
+  "annotation_sha256": "2442ec230a3475173fff40eedb2c1ab28b03d201cb00c5ed7d7de9202061f02c",
+  "clip_sha256": "4119b0412e145dd0f609740adb38f146411ede47ba2fdd2bdbd32931d2c3d327",
+  "cache_sha256": "8a2a4a723c840db1920a5edf2d0f01d861cf15aaf0009428be094edb1839d1a7",
+  "results": {
+    "hungarian/1": {
+      "assessed": 12,
+      "matched": 11,
+      "target_recall": 0.9166666666666666,
+      "target_id_changes": 0,
+      "correct_class": 11,
+      "matched_class_accuracy": 1.0,
+      "end_to_end_class_accuracy": 0.9166666666666666,
+      "detector_matches": 12,
+      "detector_opportunities": 12,
+      "calls": 80,
+      "matches": [
+        {
+          "frame": 0,
+          "target": "1",
+          "track": null,
+          "observed": null,
+          "category": null,
+          "detector_hit": true,
+          "iou": null
+        },
+        {
+          "frame": 10,
+          "target": "1",
+          "track": 1,
+          "observed": true,
+          "category": "car",
+          "detector_hit": true,
+          "iou": 0.8673645218471612
+        },
+        {
+          "frame": 20,
+          "target": "1",
+          "track": 1,
+          "observed": true,
+          "category": "car",
+          "detector_hit": true,
+          "iou": 0.9046123219981685
+        },
+        {
+          "frame": 30,
+          "target": "1",
+          "track": 1,
+          "observed": true,
+          "category": "car",
+          "detector_hit": true,
+          "iou": 0.9116413535253982
+        },
+        {
+          "frame": 40,
+          "target": "1",
+          "track": 1,
+          "observed": true,
+          "category": "car",
+          "detector_hit": true,
+          "iou": 0.9059198023333891
+        },
+        {
+          "frame": 40,
+          "target": "2",
+          "track": 30,
+          "observed": true,
+          "category": "car",
+          "detector_hit": true,
+          "iou": 0.8490885285487918
+        },
+        {
+          "frame": 50,
+          "target": "1",
+          "track": 1,
+          "observed": true,
+          "category": "car",
+          "detector_hit": true,
+          "iou": 0.8896423646786746
+        },
+        {
+          "frame": 50,
+          "target": "2",
+          "track": 30,
+          "observed": true,
+          "category": "car",
+          "detector_hit": true,
+          "iou": 0.7048907008042147
+        },
+        {
+          "frame": 60,
+          "target": "1",
+          "track": 1,
+          "observed": true,
+          "category": "car",
+          "detector_hit": true,
+          "iou": 0.9048152594461665
+        },
+        {
+          "frame": 60,
+          "target": "2",
+          "track": 30,
+          "observed": true,
+          "category": "car",
+          "detector_hit": true,
+          "iou": 0.8622683769437256
+        },
+        {
+          "frame": 70,
+          "target": "1",
+          "track": 1,
+          "observed": true,
+          "category": "car",
+          "detector_hit": true,
+          "iou": 0.9206198429857221
+        },
+        {
+          "frame": 70,
+          "target": "2",
+          "track": 30,
+          "observed": true,
+          "category": "car",
+          "detector_hit": true,
+          "iou": 0.9085040986853452
+        }
+      ]
+    },
+    "two_stage/1": {
+      "assessed": 12,
+      "matched": 11,
+      "target_recall": 0.9166666666666666,
+      "target_id_changes": 1,
+      "correct_class": 11,
+      "matched_class_accuracy": 1.0,
+      "end_to_end_class_accuracy": 0.9166666666666666,
+      "detector_matches": 12,
+      "detector_opportunities": 12,
+      "calls": 80,
+      "matches": [
+        {
+          "frame": 0,
+          "target": "1",
+          "track": null,
+          "observed": null,
+          "category": null,
+          "detector_hit": true,
+          "iou": null
+        },
+        {
+          "frame": 10,
+          "target": "1",
+          "track": 1,
+          "observed": true,
+          "category": "car",
+          "detector_hit": true,
+          "iou": 0.8661858259447958
+        },
+        {
+          "frame": 20,
+          "target": "1",
+          "track": 1,
+          "observed": true,
+          "category": "car",
+          "detector_hit": true,
+          "iou": 0.9084562986926308
+        },
+        {
+          "frame": 30,
+          "target": "1",
+          "track": 1,
+          "observed": true,
+          "category": "car",
+          "detector_hit": true,
+          "iou": 0.8595779422167055
+        },
+        {
+          "frame": 40,
+          "target": "1",
+          "track": 1,
+          "observed": true,
+          "category": "car",
+          "detector_hit": true,
+          "iou": 0.9105495885692896
+        },
+        {
+          "frame": 40,
+          "target": "2",
+          "track": 40,
+          "observed": true,
+          "category": "car",
+          "detector_hit": true,
+          "iou": 0.7408845039188658
+        },
+        {
+          "frame": 50,
+          "target": "1",
+          "track": 1,
+          "observed": true,
+          "category": "car",
+          "detector_hit": true,
+          "iou": 0.8963849448255802
+        },
+        {
+          "frame": 50,
+          "target": "2",
+          "track": 51,
+          "observed": true,
+          "category": "car",
+          "detector_hit": true,
+          "iou": 0.7536395692581578
+        },
+        {
+          "frame": 60,
+          "target": "1",
+          "track": 1,
+          "observed": true,
+          "category": "car",
+          "detector_hit": true,
+          "iou": 0.9011996745369841
+        },
+        {
+          "frame": 60,
+          "target": "2",
+          "track": 51,
+          "observed": true,
+          "category": "car",
+          "detector_hit": true,
+          "iou": 0.8594578808937845
+        },
+        {
+          "frame": 70,
+          "target": "1",
+          "track": 1,
+          "observed": true,
+          "category": "car",
+          "detector_hit": true,
+          "iou": 0.8998022705771836
+        },
+        {
+          "frame": 70,
+          "target": "2",
+          "track": 51,
+          "observed": true,
+          "category": "car",
+          "detector_hit": true,
+          "iou": 0.903677280707019
+        }
+      ]
+    },
+    "byte/1": {
+      "assessed": 12,
+      "matched": 12,
+      "target_recall": 1.0,
+      "target_id_changes": 0,
+      "correct_class": null,
+      "matched_class_accuracy": null,
+      "end_to_end_class_accuracy": null,
+      "detector_matches": 12,
+      "detector_opportunities": 12,
+      "calls": 80,
+      "matches": [
+        {
+          "frame": 0,
+          "target": "1",
+          "track": 1,
+          "observed": true,
+          "category": null,
+          "detector_hit": true,
+          "iou": 0.9456430694368942
+        },
+        {
+          "frame": 10,
+          "target": "1",
+          "track": 1,
+          "observed": true,
+          "category": null,
+          "detector_hit": true,
+          "iou": 0.8842976750978105
+        },
+        {
+          "frame": 20,
+          "target": "1",
+          "track": 1,
+          "observed": true,
+          "category": null,
+          "detector_hit": true,
+          "iou": 0.8487811752581332
+        },
+        {
+          "frame": 30,
+          "target": "1",
+          "track": 1,
+          "observed": true,
+          "category": null,
+          "detector_hit": true,
+          "iou": 0.8817191890817707
+        },
+        {
+          "frame": 40,
+          "target": "1",
+          "track": 1,
+          "observed": true,
+          "category": null,
+          "detector_hit": true,
+          "iou": 0.8963424602918165
+        },
+        {
+          "frame": 40,
+          "target": "2",
+          "track": 11,
+          "observed": true,
+          "category": null,
+          "detector_hit": true,
+          "iou": 0.6253124502063524
+        },
+        {
+          "frame": 50,
+          "target": "1",
+          "track": 1,
+          "observed": true,
+          "category": null,
+          "detector_hit": true,
+          "iou": 0.8618208033117548
+        },
+        {
+          "frame": 50,
+          "target": "2",
+          "track": 11,
+          "observed": true,
+          "category": null,
+          "detector_hit": true,
+          "iou": 0.7195731564578257
+        },
+        {
+          "frame": 60,
+          "target": "1",
+          "track": 1,
+          "observed": true,
+          "category": null,
+          "detector_hit": true,
+          "iou": 0.8604492940817354
+        },
+        {
+          "frame": 60,
+          "target": "2",
+          "track": 11,
+          "observed": true,
+          "category": null,
+          "detector_hit": true,
+          "iou": 0.8692830200533401
+        },
+        {
+          "frame": 70,
+          "target": "1",
+          "track": 1,
+          "observed": true,
+          "category": null,
+          "detector_hit": true,
+          "iou": 0.8633501858281607
+        },
+        {
+          "frame": 70,
+          "target": "2",
+          "track": 11,
+          "observed": true,
+          "category": null,
+          "detector_hit": true,
+          "iou": 0.8933736713936653
+        }
+      ]
+    },
+    "sort-camera/1": {
+      "assessed": 12,
+      "matched": 11,
+      "target_recall": 0.9166666666666666,
+      "target_id_changes": 1,
+      "correct_class": 11,
+      "matched_class_accuracy": 1.0,
+      "end_to_end_class_accuracy": 0.9166666666666666,
+      "detector_matches": 12,
+      "detector_opportunities": 12,
+      "calls": 80,
+      "matches": [
+        {
+          "frame": 0,
+          "target": "1",
+          "track": null,
+          "observed": null,
+          "category": null,
+          "detector_hit": true,
+          "iou": null
+        },
+        {
+          "frame": 10,
+          "target": "1",
+          "track": 1,
+          "observed": true,
+          "category": "car",
+          "detector_hit": true,
+          "iou": 0.8662488820679135
+        },
+        {
+          "frame": 20,
+          "target": "1",
+          "track": 1,
+          "observed": true,
+          "category": "car",
+          "detector_hit": true,
+          "iou": 0.9072616370049683
+        },
+        {
+          "frame": 30,
+          "target": "1",
+          "track": 1,
+          "observed": true,
+          "category": "car",
+          "detector_hit": true,
+          "iou": 0.862348132316003
+        },
+        {
+          "frame": 40,
+          "target": "1",
+          "track": 1,
+          "observed": true,
+          "category": "car",
+          "detector_hit": true,
+          "iou": 0.9103443156713399
+        },
+        {
+          "frame": 40,
+          "target": "2",
+          "track": 40,
+          "observed": true,
+          "category": "car",
+          "detector_hit": true,
+          "iou": 0.7392247672292358
+        },
+        {
+          "frame": 50,
+          "target": "1",
+          "track": 1,
+          "observed": true,
+          "category": "car",
+          "detector_hit": true,
+          "iou": 0.8964729985245361
+        },
+        {
+          "frame": 50,
+          "target": "2",
+          "track": 40,
+          "observed": false,
+          "category": "car",
+          "detector_hit": true,
+          "iou": 0.8939493810554383
+        },
+        {
+          "frame": 60,
+          "target": "1",
+          "track": 1,
+          "observed": true,
+          "category": "car",
+          "detector_hit": true,
+          "iou": 0.9014098922498961
+        },
+        {
+          "frame": 60,
+          "target": "2",
+          "track": 60,
+          "observed": true,
+          "category": "car",
+          "detector_hit": true,
+          "iou": 0.8587627108696879
+        },
+        {
+          "frame": 70,
+          "target": "1",
+          "track": 1,
+          "observed": true,
+          "category": "car",
+          "detector_hit": true,
+          "iou": 0.8985295499965429
+        },
+        {
+          "frame": 70,
+          "target": "2",
+          "track": 60,
+          "observed": true,
+          "category": "car",
+          "detector_hit": true,
+          "iou": 0.9018773190006308
+        }
+      ]
+    },
+    "greedy-temporal/1": {
+      "assessed": 12,
+      "matched": 11,
+      "target_recall": 0.9166666666666666,
+      "target_id_changes": 0,
+      "correct_class": 11,
+      "matched_class_accuracy": 1.0,
+      "end_to_end_class_accuracy": 0.9166666666666666,
+      "detector_matches": 12,
+      "detector_opportunities": 12,
+      "calls": 80,
+      "matches": [
+        {
+          "frame": 0,
+          "target": "1",
+          "track": null,
+          "observed": null,
+          "category": null,
+          "detector_hit": true,
+          "iou": null
+        },
+        {
+          "frame": 10,
+          "target": "1",
+          "track": 1,
+          "observed": true,
+          "category": "car",
+          "detector_hit": true,
+          "iou": 0.8673645218471612
+        },
+        {
+          "frame": 20,
+          "target": "1",
+          "track": 1,
+          "observed": true,
+          "category": "car",
+          "detector_hit": true,
+          "iou": 0.9046123219981685
+        },
+        {
+          "frame": 30,
+          "target": "1",
+          "track": 1,
+          "observed": true,
+          "category": "car",
+          "detector_hit": true,
+          "iou": 0.9116413535253982
+        },
+        {
+          "frame": 40,
+          "target": "1",
+          "track": 1,
+          "observed": true,
+          "category": "car",
+          "detector_hit": true,
+          "iou": 0.9059198023333891
+        },
+        {
+          "frame": 40,
+          "target": "2",
+          "track": 31,
+          "observed": true,
+          "category": "car",
+          "detector_hit": true,
+          "iou": 0.8490885285487918
+        },
+        {
+          "frame": 50,
+          "target": "1",
+          "track": 1,
+          "observed": true,
+          "category": "car",
+          "detector_hit": true,
+          "iou": 0.8896423646786746
+        },
+        {
+          "frame": 50,
+          "target": "2",
+          "track": 31,
+          "observed": true,
+          "category": "car",
+          "detector_hit": true,
+          "iou": 0.7048907008042147
+        },
+        {
+          "frame": 60,
+          "target": "1",
+          "track": 1,
+          "observed": true,
+          "category": "car",
+          "detector_hit": true,
+          "iou": 0.9048152594461665
+        },
+        {
+          "frame": 60,
+          "target": "2",
+          "track": 31,
+          "observed": true,
+          "category": "car",
+          "detector_hit": true,
+          "iou": 0.8622683769437256
+        },
+        {
+          "frame": 70,
+          "target": "1",
+          "track": 1,
+          "observed": true,
+          "category": "car",
+          "detector_hit": true,
+          "iou": 0.9206198429857221
+        },
+        {
+          "frame": 70,
+          "target": "2",
+          "track": 31,
+          "observed": true,
+          "category": "car",
+          "detector_hit": true,
+          "iou": 0.9085040986853452
+        }
+      ]
+    },
+    "sort-camera-temporal/1": {
+      "assessed": 12,
+      "matched": 11,
+      "target_recall": 0.9166666666666666,
+      "target_id_changes": 1,
+      "correct_class": 11,
+      "matched_class_accuracy": 1.0,
+      "end_to_end_class_accuracy": 0.9166666666666666,
+      "detector_matches": 12,
+      "detector_opportunities": 12,
+      "calls": 80,
+      "matches": [
+        {
+          "frame": 0,
+          "target": "1",
+          "track": null,
+          "observed": null,
+          "category": null,
+          "detector_hit": true,
+          "iou": null
+        },
+        {
+          "frame": 10,
+          "target": "1",
+          "track": 1,
+          "observed": true,
+          "category": "car",
+          "detector_hit": true,
+          "iou": 0.8662488820679135
+        },
+        {
+          "frame": 20,
+          "target": "1",
+          "track": 1,
+          "observed": true,
+          "category": "car",
+          "detector_hit": true,
+          "iou": 0.9072616370049683
+        },
+        {
+          "frame": 30,
+          "target": "1",
+          "track": 1,
+          "observed": true,
+          "category": "car",
+          "detector_hit": true,
+          "iou": 0.862348132316003
+        },
+        {
+          "frame": 40,
+          "target": "1",
+          "track": 1,
+          "observed": true,
+          "category": "car",
+          "detector_hit": true,
+          "iou": 0.9103443156713399
+        },
+        {
+          "frame": 40,
+          "target": "2",
+          "track": 40,
+          "observed": true,
+          "category": "car",
+          "detector_hit": true,
+          "iou": 0.7392247672292358
+        },
+        {
+          "frame": 50,
+          "target": "1",
+          "track": 1,
+          "observed": true,
+          "category": "car",
+          "detector_hit": true,
+          "iou": 0.8964729985245361
+        },
+        {
+          "frame": 50,
+          "target": "2",
+          "track": 40,
+          "observed": false,
+          "category": "car",
+          "detector_hit": true,
+          "iou": 0.8939493810554383
+        },
+        {
+          "frame": 60,
+          "target": "1",
+          "track": 1,
+          "observed": true,
+          "category": "car",
+          "detector_hit": true,
+          "iou": 0.9014098922498961
+        },
+        {
+          "frame": 60,
+          "target": "2",
+          "track": 60,
+          "observed": true,
+          "category": "car",
+          "detector_hit": true,
+          "iou": 0.8587627108696879
+        },
+        {
+          "frame": 70,
+          "target": "1",
+          "track": 1,
+          "observed": true,
+          "category": "car",
+          "detector_hit": true,
+          "iou": 0.8985295499965429
+        },
+        {
+          "frame": 70,
+          "target": "2",
+          "track": 60,
+          "observed": true,
+          "category": "car",
+          "detector_hit": true,
+          "iou": 0.9018773190006308
+        }
+      ]
+    },
+    "greedy/1": {
+      "assessed": 12,
+      "matched": 11,
+      "target_recall": 0.9166666666666666,
+      "target_id_changes": 0,
+      "correct_class": 11,
+      "matched_class_accuracy": 1.0,
+      "end_to_end_class_accuracy": 0.9166666666666666,
+      "detector_matches": 12,
+      "detector_opportunities": 12,
+      "calls": 80,
+      "matches": [
+        {
+          "frame": 0,
+          "target": "1",
+          "track": null,
+          "observed": null,
+          "category": null,
+          "detector_hit": true,
+          "iou": null
+        },
+        {
+          "frame": 10,
+          "target": "1",
+          "track": 1,
+          "observed": true,
+          "category": "car",
+          "detector_hit": true,
+          "iou": 0.8673645218471612
+        },
+        {
+          "frame": 20,
+          "target": "1",
+          "track": 1,
+          "observed": true,
+          "category": "car",
+          "detector_hit": true,
+          "iou": 0.9046123219981685
+        },
+        {
+          "frame": 30,
+          "target": "1",
+          "track": 1,
+          "observed": true,
+          "category": "car",
+          "detector_hit": true,
+          "iou": 0.9116413535253982
+        },
+        {
+          "frame": 40,
+          "target": "1",
+          "track": 1,
+          "observed": true,
+          "category": "car",
+          "detector_hit": true,
+          "iou": 0.9059198023333891
+        },
+        {
+          "frame": 40,
+          "target": "2",
+          "track": 31,
+          "observed": true,
+          "category": "car",
+          "detector_hit": true,
+          "iou": 0.8490885285487918
+        },
+        {
+          "frame": 50,
+          "target": "1",
+          "track": 1,
+          "observed": true,
+          "category": "car",
+          "detector_hit": true,
+          "iou": 0.8896423646786746
+        },
+        {
+          "frame": 50,
+          "target": "2",
+          "track": 31,
+          "observed": true,
+          "category": "car",
+          "detector_hit": true,
+          "iou": 0.7048907008042147
+        },
+        {
+          "frame": 60,
+          "target": "1",
+          "track": 1,
+          "observed": true,
+          "category": "car",
+          "detector_hit": true,
+          "iou": 0.9048152594461665
+        },
+        {
+          "frame": 60,
+          "target": "2",
+          "track": 31,
+          "observed": true,
+          "category": "car",
+          "detector_hit": true,
+          "iou": 0.8622683769437256
+        },
+        {
+          "frame": 70,
+          "target": "1",
+          "track": 1,
+          "observed": true,
+          "category": "car",
+          "detector_hit": true,
+          "iou": 0.9206198429857221
+        },
+        {
+          "frame": 70,
+          "target": "2",
+          "track": 31,
+          "observed": true,
+          "category": "car",
+          "detector_hit": true,
+          "iou": 0.9085040986853452
+        }
+      ]
+    },
+    "greedy/2": {
+      "assessed": 12,
+      "matched": 11,
+      "target_recall": 0.9166666666666666,
+      "target_id_changes": 1,
+      "correct_class": 11,
+      "matched_class_accuracy": 1.0,
+      "end_to_end_class_accuracy": 0.9166666666666666,
+      "detector_matches": 12,
+      "detector_opportunities": 12,
+      "calls": 40,
+      "matches": [
+        {
+          "frame": 0,
+          "target": "1",
+          "track": null,
+          "observed": null,
+          "category": null,
+          "detector_hit": true,
+          "iou": null
+        },
+        {
+          "frame": 10,
+          "target": "1",
+          "track": 1,
+          "observed": true,
+          "category": "car",
+          "detector_hit": true,
+          "iou": 0.8673645218471612
+        },
+        {
+          "frame": 20,
+          "target": "1",
+          "track": 1,
+          "observed": true,
+          "category": "car",
+          "detector_hit": true,
+          "iou": 0.9046123219981685
+        },
+        {
+          "frame": 30,
+          "target": "1",
+          "track": 1,
+          "observed": true,
+          "category": "car",
+          "detector_hit": true,
+          "iou": 0.9116413535253982
+        },
+        {
+          "frame": 40,
+          "target": "1",
+          "track": 1,
+          "observed": true,
+          "category": "car",
+          "detector_hit": true,
+          "iou": 0.9059198023333891
+        },
+        {
+          "frame": 40,
+          "target": "2",
+          "track": 20,
+          "observed": true,
+          "category": "car",
+          "detector_hit": true,
+          "iou": 0.5718716945107478
+        },
+        {
+          "frame": 50,
+          "target": "1",
+          "track": 1,
+          "observed": true,
+          "category": "car",
+          "detector_hit": true,
+          "iou": 0.8896423646786746
+        },
+        {
+          "frame": 50,
+          "target": "2",
+          "track": 20,
+          "observed": false,
+          "category": "car",
+          "detector_hit": true,
+          "iou": 0.8148478445791021
+        },
+        {
+          "frame": 60,
+          "target": "1",
+          "track": 1,
+          "observed": true,
+          "category": "car",
+          "detector_hit": true,
+          "iou": 0.9048152594461665
+        },
+        {
+          "frame": 60,
+          "target": "2",
+          "track": 54,
+          "observed": true,
+          "category": "car",
+          "detector_hit": true,
+          "iou": 0.8622683769437256
+        },
+        {
+          "frame": 70,
+          "target": "1",
+          "track": 1,
+          "observed": true,
+          "category": "car",
+          "detector_hit": true,
+          "iou": 0.9206198429857221
+        },
+        {
+          "frame": 70,
+          "target": "2",
+          "track": 54,
+          "observed": true,
+          "category": "car",
+          "detector_hit": true,
+          "iou": 0.9085040986853452
+        }
+      ]
+    },
+    "greedy/3": {
+      "assessed": 12,
+      "matched": 11,
+      "target_recall": 0.9166666666666666,
+      "target_id_changes": 0,
+      "correct_class": 11,
+      "matched_class_accuracy": 1.0,
+      "end_to_end_class_accuracy": 0.9166666666666666,
+      "detector_matches": 4,
+      "detector_opportunities": 4,
+      "calls": 27,
+      "matches": [
+        {
+          "frame": 0,
+          "target": "1",
+          "track": null,
+          "observed": null,
+          "category": null,
+          "detector_hit": true,
+          "iou": null
+        },
+        {
+          "frame": 10,
+          "target": "1",
+          "track": 1,
+          "observed": false,
+          "category": "car",
+          "detector_hit": null,
+          "iou": 0.8701072362585697
+        },
+        {
+          "frame": 20,
+          "target": "1",
+          "track": 1,
+          "observed": false,
+          "category": "car",
+          "detector_hit": null,
+          "iou": 0.928074233199505
+        },
+        {
+          "frame": 30,
+          "target": "1",
+          "track": 1,
+          "observed": true,
+          "category": "car",
+          "detector_hit": true,
+          "iou": 0.9116413535253982
+        },
+        {
+          "frame": 40,
+          "target": "1",
+          "track": 1,
+          "observed": false,
+          "category": "car",
+          "detector_hit": null,
+          "iou": 0.8953888986910896
+        },
+        {
+          "frame": 40,
+          "target": "2",
+          "track": 19,
+          "observed": false,
+          "category": "car",
+          "detector_hit": null,
+          "iou": 0.7678552712963262
+        },
+        {
+          "frame": 50,
+          "target": "1",
+          "track": 1,
+          "observed": false,
+          "category": "car",
+          "detector_hit": null,
+          "iou": 0.8886986316321014
+        },
+        {
+          "frame": 50,
+          "target": "2",
+          "track": 19,
+          "observed": false,
+          "category": "car",
+          "detector_hit": null,
+          "iou": 0.8627920022599955
+        },
+        {
+          "frame": 60,
+          "target": "1",
+          "track": 1,
+          "observed": true,
+          "category": "car",
+          "detector_hit": true,
+          "iou": 0.9048152594461665
+        },
+        {
+          "frame": 60,
+          "target": "2",
+          "track": 19,
+          "observed": true,
+          "category": "car",
+          "detector_hit": true,
+          "iou": 0.8622683769437256
+        },
+        {
+          "frame": 70,
+          "target": "1",
+          "track": 1,
+          "observed": false,
+          "category": "car",
+          "detector_hit": null,
+          "iou": 0.8967977011130279
+        },
+        {
+          "frame": 70,
+          "target": "2",
+          "track": 19,
+          "observed": false,
+          "category": "car",
+          "detector_hit": null,
+          "iou": 0.9210306177620686
+        }
+      ]
+    },
+    "greedy/5": {
+      "assessed": 12,
+      "matched": 11,
+      "target_recall": 0.9166666666666666,
+      "target_id_changes": 0,
+      "correct_class": 11,
+      "matched_class_accuracy": 1.0,
+      "end_to_end_class_accuracy": 0.9166666666666666,
+      "detector_matches": 12,
+      "detector_opportunities": 12,
+      "calls": 16,
+      "matches": [
+        {
+          "frame": 0,
+          "target": "1",
+          "track": null,
+          "observed": null,
+          "category": null,
+          "detector_hit": true,
+          "iou": null
+        },
+        {
+          "frame": 10,
+          "target": "1",
+          "track": 1,
+          "observed": true,
+          "category": "car",
+          "detector_hit": true,
+          "iou": 0.8673645218471612
+        },
+        {
+          "frame": 20,
+          "target": "1",
+          "track": 1,
+          "observed": true,
+          "category": "car",
+          "detector_hit": true,
+          "iou": 0.9046123219981685
+        },
+        {
+          "frame": 30,
+          "target": "1",
+          "track": 1,
+          "observed": true,
+          "category": "car",
+          "detector_hit": true,
+          "iou": 0.9116413535253982
+        },
+        {
+          "frame": 40,
+          "target": "1",
+          "track": 1,
+          "observed": true,
+          "category": "car",
+          "detector_hit": true,
+          "iou": 0.9059198023333891
+        },
+        {
+          "frame": 40,
+          "target": "2",
+          "track": 12,
+          "observed": true,
+          "category": "car",
+          "detector_hit": true,
+          "iou": 0.5718716945107478
+        },
+        {
+          "frame": 50,
+          "target": "1",
+          "track": 1,
+          "observed": true,
+          "category": "car",
+          "detector_hit": true,
+          "iou": 0.8896423646786746
+        },
+        {
+          "frame": 50,
+          "target": "2",
+          "track": 12,
+          "observed": true,
+          "category": "car",
+          "detector_hit": true,
+          "iou": 0.7048907008042147
+        },
+        {
+          "frame": 60,
+          "target": "1",
+          "track": 1,
+          "observed": true,
+          "category": "car",
+          "detector_hit": true,
+          "iou": 0.9048152594461665
+        },
+        {
+          "frame": 60,
+          "target": "2",
+          "track": 12,
+          "observed": true,
+          "category": "car",
+          "detector_hit": true,
+          "iou": 0.8622683769437256
+        },
+        {
+          "frame": 70,
+          "target": "1",
+          "track": 1,
+          "observed": true,
+          "category": "car",
+          "detector_hit": true,
+          "iou": 0.9206198429857221
+        },
+        {
+          "frame": 70,
+          "target": "2",
+          "track": 12,
+          "observed": true,
+          "category": "car",
+          "detector_hit": true,
+          "iou": 0.9085040986853452
+        }
+      ]
+    },
+    "greedy/10": {
+      "assessed": 12,
+      "matched": 11,
+      "target_recall": 0.9166666666666666,
+      "target_id_changes": 0,
+      "correct_class": 11,
+      "matched_class_accuracy": 1.0,
+      "end_to_end_class_accuracy": 0.9166666666666666,
+      "detector_matches": 12,
+      "detector_opportunities": 12,
+      "calls": 8,
+      "matches": [
+        {
+          "frame": 0,
+          "target": "1",
+          "track": null,
+          "observed": null,
+          "category": null,
+          "detector_hit": true,
+          "iou": null
+        },
+        {
+          "frame": 10,
+          "target": "1",
+          "track": 1,
+          "observed": true,
+          "category": "car",
+          "detector_hit": true,
+          "iou": 0.8673645218471612
+        },
+        {
+          "frame": 20,
+          "target": "1",
+          "track": 1,
+          "observed": true,
+          "category": "car",
+          "detector_hit": true,
+          "iou": 0.9046123219981685
+        },
+        {
+          "frame": 30,
+          "target": "1",
+          "track": 1,
+          "observed": true,
+          "category": "car",
+          "detector_hit": true,
+          "iou": 0.9116413535253982
+        },
+        {
+          "frame": 40,
+          "target": "1",
+          "track": 1,
+          "observed": true,
+          "category": "car",
+          "detector_hit": true,
+          "iou": 0.9059198023333891
+        },
+        {
+          "frame": 40,
+          "target": "2",
+          "track": 11,
+          "observed": true,
+          "category": "car",
+          "detector_hit": true,
+          "iou": 0.5718716945107478
+        },
+        {
+          "frame": 50,
+          "target": "1",
+          "track": 1,
+          "observed": true,
+          "category": "car",
+          "detector_hit": true,
+          "iou": 0.8896423646786746
+        },
+        {
+          "frame": 50,
+          "target": "2",
+          "track": 11,
+          "observed": true,
+          "category": "car",
+          "detector_hit": true,
+          "iou": 0.7048907008042147
+        },
+        {
+          "frame": 60,
+          "target": "1",
+          "track": 1,
+          "observed": true,
+          "category": "car",
+          "detector_hit": true,
+          "iou": 0.9048152594461665
+        },
+        {
+          "frame": 60,
+          "target": "2",
+          "track": 11,
+          "observed": true,
+          "category": "car",
+          "detector_hit": true,
+          "iou": 0.8622683769437256
+        },
+        {
+          "frame": 70,
+          "target": "1",
+          "track": 1,
+          "observed": true,
+          "category": "car",
+          "detector_hit": true,
+          "iou": 0.9206198429857221
+        },
+        {
+          "frame": 70,
+          "target": "2",
+          "track": 11,
+          "observed": true,
+          "category": "car",
+          "detector_hit": true,
+          "iou": 0.9085040986853452
+        }
+      ]
+    },
+    "sort/1": {
+      "assessed": 12,
+      "matched": 11,
+      "target_recall": 0.9166666666666666,
+      "target_id_changes": 1,
+      "correct_class": 11,
+      "matched_class_accuracy": 1.0,
+      "end_to_end_class_accuracy": 0.9166666666666666,
+      "detector_matches": 12,
+      "detector_opportunities": 12,
+      "calls": 80,
+      "matches": [
+        {
+          "frame": 0,
+          "target": "1",
+          "track": null,
+          "observed": null,
+          "category": null,
+          "detector_hit": true,
+          "iou": null
+        },
+        {
+          "frame": 10,
+          "target": "1",
+          "track": 1,
+          "observed": true,
+          "category": "car",
+          "detector_hit": true,
+          "iou": 0.8661858259447958
+        },
+        {
+          "frame": 20,
+          "target": "1",
+          "track": 1,
+          "observed": true,
+          "category": "car",
+          "detector_hit": true,
+          "iou": 0.9084562986926308
+        },
+        {
+          "frame": 30,
+          "target": "1",
+          "track": 1,
+          "observed": true,
+          "category": "car",
+          "detector_hit": true,
+          "iou": 0.8595779422167055
+        },
+        {
+          "frame": 40,
+          "target": "1",
+          "track": 1,
+          "observed": true,
+          "category": "car",
+          "detector_hit": true,
+          "iou": 0.9105495885692896
+        },
+        {
+          "frame": 40,
+          "target": "2",
+          "track": 40,
+          "observed": true,
+          "category": "car",
+          "detector_hit": true,
+          "iou": 0.7408845039188658
+        },
+        {
+          "frame": 50,
+          "target": "1",
+          "track": 1,
+          "observed": true,
+          "category": "car",
+          "detector_hit": true,
+          "iou": 0.8963849448255802
+        },
+        {
+          "frame": 50,
+          "target": "2",
+          "track": 40,
+          "observed": false,
+          "category": "car",
+          "detector_hit": true,
+          "iou": 0.893269626934093
+        },
+        {
+          "frame": 60,
+          "target": "1",
+          "track": 1,
+          "observed": true,
+          "category": "car",
+          "detector_hit": true,
+          "iou": 0.9011996745369841
+        },
+        {
+          "frame": 60,
+          "target": "2",
+          "track": 59,
+          "observed": true,
+          "category": "car",
+          "detector_hit": true,
+          "iou": 0.8594578808937845
+        },
+        {
+          "frame": 70,
+          "target": "1",
+          "track": 1,
+          "observed": true,
+          "category": "car",
+          "detector_hit": true,
+          "iou": 0.8998022705771836
+        },
+        {
+          "frame": 70,
+          "target": "2",
+          "track": 59,
+          "observed": true,
+          "category": "car",
+          "detector_hit": true,
+          "iou": 0.903677280707019
+        }
+      ]
+    },
+    "sort/2": {
+      "assessed": 12,
+      "matched": 11,
+      "target_recall": 0.9166666666666666,
+      "target_id_changes": 0,
+      "correct_class": 11,
+      "matched_class_accuracy": 1.0,
+      "end_to_end_class_accuracy": 0.9166666666666666,
+      "detector_matches": 12,
+      "detector_opportunities": 12,
+      "calls": 40,
+      "matches": [
+        {
+          "frame": 0,
+          "target": "1",
+          "track": null,
+          "observed": null,
+          "category": null,
+          "detector_hit": true,
+          "iou": null
+        },
+        {
+          "frame": 10,
+          "target": "1",
+          "track": 1,
+          "observed": true,
+          "category": "car",
+          "detector_hit": true,
+          "iou": 0.8537772157883328
+        },
+        {
+          "frame": 20,
+          "target": "1",
+          "track": 1,
+          "observed": true,
+          "category": "car",
+          "detector_hit": true,
+          "iou": 0.9211774024232984
+        },
+        {
+          "frame": 30,
+          "target": "1",
+          "track": 1,
+          "observed": true,
+          "category": "car",
+          "detector_hit": true,
+          "iou": 0.8733532712748051
+        },
+        {
+          "frame": 40,
+          "target": "1",
+          "track": 1,
+          "observed": true,
+          "category": "car",
+          "detector_hit": true,
+          "iou": 0.9051266584549917
+        },
+        {
+          "frame": 40,
+          "target": "2",
+          "track": 19,
+          "observed": true,
+          "category": "car",
+          "detector_hit": true,
+          "iou": 0.6877610374010329
+        },
+        {
+          "frame": 50,
+          "target": "1",
+          "track": 1,
+          "observed": true,
+          "category": "car",
+          "detector_hit": true,
+          "iou": 0.895741669823296
+        },
+        {
+          "frame": 50,
+          "target": "2",
+          "track": 19,
+          "observed": true,
+          "category": "car",
+          "detector_hit": true,
+          "iou": 0.8951733794587949
+        },
+        {
+          "frame": 60,
+          "target": "1",
+          "track": 1,
+          "observed": true,
+          "category": "car",
+          "detector_hit": true,
+          "iou": 0.90269499115339
+        },
+        {
+          "frame": 60,
+          "target": "2",
+          "track": 19,
+          "observed": true,
+          "category": "car",
+          "detector_hit": true,
+          "iou": 0.871573476812593
+        },
+        {
+          "frame": 70,
+          "target": "1",
+          "track": 1,
+          "observed": true,
+          "category": "car",
+          "detector_hit": true,
+          "iou": 0.9029224009059174
+        },
+        {
+          "frame": 70,
+          "target": "2",
+          "track": 19,
+          "observed": true,
+          "category": "car",
+          "detector_hit": true,
+          "iou": 0.9125891026836196
+        }
+      ]
+    },
+    "sort/3": {
+      "assessed": 12,
+      "matched": 11,
+      "target_recall": 0.9166666666666666,
+      "target_id_changes": 0,
+      "correct_class": 11,
+      "matched_class_accuracy": 1.0,
+      "end_to_end_class_accuracy": 0.9166666666666666,
+      "detector_matches": 4,
+      "detector_opportunities": 4,
+      "calls": 27,
+      "matches": [
+        {
+          "frame": 0,
+          "target": "1",
+          "track": null,
+          "observed": null,
+          "category": null,
+          "detector_hit": true,
+          "iou": null
+        },
+        {
+          "frame": 10,
+          "target": "1",
+          "track": 1,
+          "observed": false,
+          "category": "car",
+          "detector_hit": null,
+          "iou": 0.8392835641582578
+        },
+        {
+          "frame": 20,
+          "target": "1",
+          "track": 1,
+          "observed": false,
+          "category": "car",
+          "detector_hit": null,
+          "iou": 0.8816053134950566
+        },
+        {
+          "frame": 30,
+          "target": "1",
+          "track": 1,
+          "observed": true,
+          "category": "car",
+          "detector_hit": true,
+          "iou": 0.8706723860307664
+        },
+        {
+          "frame": 40,
+          "target": "1",
+          "track": 1,
+          "observed": false,
+          "category": "car",
+          "detector_hit": null,
+          "iou": 0.8861866310576222
+        },
+        {
+          "frame": 40,
+          "target": "2",
+          "track": 36,
+          "observed": false,
+          "category": "car",
+          "detector_hit": null,
+          "iou": 0.7785822961212402
+        },
+        {
+          "frame": 50,
+          "target": "1",
+          "track": 1,
+          "observed": false,
+          "category": "car",
+          "detector_hit": null,
+          "iou": 0.8840702799964607
+        },
+        {
+          "frame": 50,
+          "target": "2",
+          "track": 36,
+          "observed": false,
+          "category": "car",
+          "detector_hit": null,
+          "iou": 0.8960378617039034
+        },
+        {
+          "frame": 60,
+          "target": "1",
+          "track": 1,
+          "observed": true,
+          "category": "car",
+          "detector_hit": true,
+          "iou": 0.9022347384507979
+        },
+        {
+          "frame": 60,
+          "target": "2",
+          "track": 36,
+          "observed": true,
+          "category": "car",
+          "detector_hit": true,
+          "iou": 0.8686598375754007
+        },
+        {
+          "frame": 70,
+          "target": "1",
+          "track": 1,
+          "observed": false,
+          "category": "car",
+          "detector_hit": null,
+          "iou": 0.902286460576414
+        },
+        {
+          "frame": 70,
+          "target": "2",
+          "track": 36,
+          "observed": false,
+          "category": "car",
+          "detector_hit": null,
+          "iou": 0.9115253838769153
+        }
+      ]
+    },
+    "sort/5": {
+      "assessed": 12,
+      "matched": 11,
+      "target_recall": 0.9166666666666666,
+      "target_id_changes": 0,
+      "correct_class": 11,
+      "matched_class_accuracy": 1.0,
+      "end_to_end_class_accuracy": 0.9166666666666666,
+      "detector_matches": 12,
+      "detector_opportunities": 12,
+      "calls": 16,
+      "matches": [
+        {
+          "frame": 0,
+          "target": "1",
+          "track": null,
+          "observed": null,
+          "category": null,
+          "detector_hit": true,
+          "iou": null
+        },
+        {
+          "frame": 10,
+          "target": "1",
+          "track": 1,
+          "observed": true,
+          "category": "car",
+          "detector_hit": true,
+          "iou": 0.8643898872043458
+        },
+        {
+          "frame": 20,
+          "target": "1",
+          "track": 1,
+          "observed": true,
+          "category": "car",
+          "detector_hit": true,
+          "iou": 0.9145889443747744
+        },
+        {
+          "frame": 30,
+          "target": "1",
+          "track": 1,
+          "observed": true,
+          "category": "car",
+          "detector_hit": true,
+          "iou": 0.869676906526418
+        },
+        {
+          "frame": 40,
+          "target": "1",
+          "track": 1,
+          "observed": true,
+          "category": "car",
+          "detector_hit": true,
+          "iou": 0.8759079414214351
+        },
+        {
+          "frame": 40,
+          "target": "2",
+          "track": 12,
+          "observed": true,
+          "category": "car",
+          "detector_hit": true,
+          "iou": 0.6643709481138976
+        },
+        {
+          "frame": 50,
+          "target": "1",
+          "track": 1,
+          "observed": true,
+          "category": "car",
+          "detector_hit": true,
+          "iou": 0.8958665945421446
+        },
+        {
+          "frame": 50,
+          "target": "2",
+          "track": 12,
+          "observed": true,
+          "category": "car",
+          "detector_hit": true,
+          "iou": 0.7919296864852555
+        },
+        {
+          "frame": 60,
+          "target": "1",
+          "track": 1,
+          "observed": true,
+          "category": "car",
+          "detector_hit": true,
+          "iou": 0.8980650297013253
+        },
+        {
+          "frame": 60,
+          "target": "2",
+          "track": 12,
+          "observed": true,
+          "category": "car",
+          "detector_hit": true,
+          "iou": 0.8577644799064156
+        },
+        {
+          "frame": 70,
+          "target": "1",
+          "track": 1,
+          "observed": true,
+          "category": "car",
+          "detector_hit": true,
+          "iou": 0.9089817109132851
+        },
+        {
+          "frame": 70,
+          "target": "2",
+          "track": 12,
+          "observed": true,
+          "category": "car",
+          "detector_hit": true,
+          "iou": 0.9133681136865128
+        }
+      ]
+    },
+    "sort/10": {
+      "assessed": 12,
+      "matched": 11,
+      "target_recall": 0.9166666666666666,
+      "target_id_changes": 0,
+      "correct_class": 11,
+      "matched_class_accuracy": 1.0,
+      "end_to_end_class_accuracy": 0.9166666666666666,
+      "detector_matches": 12,
+      "detector_opportunities": 12,
+      "calls": 8,
+      "matches": [
+        {
+          "frame": 0,
+          "target": "1",
+          "track": null,
+          "observed": null,
+          "category": null,
+          "detector_hit": true,
+          "iou": null
+        },
+        {
+          "frame": 10,
+          "target": "1",
+          "track": 1,
+          "observed": true,
+          "category": "car",
+          "detector_hit": true,
+          "iou": 0.8674288637755991
+        },
+        {
+          "frame": 20,
+          "target": "1",
+          "track": 1,
+          "observed": true,
+          "category": "car",
+          "detector_hit": true,
+          "iou": 0.9250192830398873
+        },
+        {
+          "frame": 30,
+          "target": "1",
+          "track": 1,
+          "observed": true,
+          "category": "car",
+          "detector_hit": true,
+          "iou": 0.9047415924379605
+        },
+        {
+          "frame": 40,
+          "target": "1",
+          "track": 1,
+          "observed": true,
+          "category": "car",
+          "detector_hit": true,
+          "iou": 0.8870006087833284
+        },
+        {
+          "frame": 40,
+          "target": "2",
+          "track": 25,
+          "observed": true,
+          "category": "car",
+          "detector_hit": true,
+          "iou": 0.5442863628430953
+        },
+        {
+          "frame": 50,
+          "target": "1",
+          "track": 1,
+          "observed": true,
+          "category": "car",
+          "detector_hit": true,
+          "iou": 0.8924473274464868
+        },
+        {
+          "frame": 50,
+          "target": "2",
+          "track": 25,
+          "observed": true,
+          "category": "car",
+          "detector_hit": true,
+          "iou": 0.6675566276891263
+        },
+        {
+          "frame": 60,
+          "target": "1",
+          "track": 1,
+          "observed": true,
+          "category": "car",
+          "detector_hit": true,
+          "iou": 0.8965468165059853
+        },
+        {
+          "frame": 60,
+          "target": "2",
+          "track": 25,
+          "observed": true,
+          "category": "car",
+          "detector_hit": true,
+          "iou": 0.8117636813674725
+        },
+        {
+          "frame": 70,
+          "target": "1",
+          "track": 1,
+          "observed": true,
+          "category": "car",
+          "detector_hit": true,
+          "iou": 0.9158166933147074
+        },
+        {
+          "frame": 70,
+          "target": "2",
+          "track": 25,
+          "observed": true,
+          "category": "car",
+          "detector_hit": true,
+          "iou": 0.9239199318138105
+        }
+      ]
+    }
+  }
+}

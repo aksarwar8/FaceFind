@@ -3,10 +3,10 @@ docs/architecture/facefind.html -text whitespace=-blank-at-eol
 # Preserve the archived evidence bytes, including historical CRLF files.
 docs/research/phase[1-7]/** -text whitespace=cr-at-eol
 docs/research/phase[12]-baseline.json -text whitespace=cr-at-eol
-docs/research/phase[56]-protocol.md -text whitespace=cr-at-eol
+docs/research/phase[56]-protocol.md -text whitespace=cr-at-eol,-blank-at-eof
 docs/research/phase6-review.json -text whitespace=cr-at-eol
-docs/research/PHASE5_QUALITY_CALIBRATION.md -text whitespace=cr-at-eol
-docs/research/PHASE6_GLOBAL_ASSIGNMENT.md -text whitespace=cr-at-eol
+docs/research/PHASE5_QUALITY_CALIBRATION.md -text whitespace=cr-at-eol,-blank-at-eof
+docs/research/PHASE6_GLOBAL_ASSIGNMENT.md -text whitespace=cr-at-eol,-blank-at-eof
 docs/research/phase8/** -text
 docs/research/phase9/** -text
 docs/research/phase10/** -text

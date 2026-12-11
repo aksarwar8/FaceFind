@@ -1,0 +1,697 @@
+{
+  "grid": {
+    "latest": [
+      {
+        "config": {
+          "method": "latest",
+          "window": 5,
+          "alpha": 0.35,
+          "minimum": 1,
+          "threshold": 0.0
+        },
+        "metrics": {
+          "frame_accuracy": 0.6033333333333334,
+          "track_accuracy": 0.6666666666666666,
+          "macro_f1": 0.6032548118420982,
+          "changes_per_second": 7.611111111111111,
+          "stable_correct_seconds": 0.6933333333333334,
+          "never_stable_rate": 0.0,
+          "wrong_persistence_seconds": 0.10273381294964028,
+          "uncertain_rate": 0.0
+        }
+      }
+    ],
+    "uncertain": [
+      {
+        "config": {
+          "method": "weighted",
+          "window": 3,
+          "alpha": 0.35,
+          "minimum": 2,
+          "threshold": 0.45
+        },
+        "metrics": {
+          "frame_accuracy": 0.7472222222222222,
+          "track_accuracy": 1.0,
+          "macro_f1": 0.7842556756502712,
+          "changes_per_second": 1.3194444444444444,
+          "stable_correct_seconds": 0.40222222222222226,
+          "never_stable_rate": 0.0,
+          "wrong_persistence_seconds": 0.29230769230769227,
+          "uncertain_rate": 0.09444444444444444
+        }
+      },
+      {
+        "config": {
+          "method": "weighted",
+          "window": 3,
+          "alpha": 0.35,
+          "minimum": 2,
+          "threshold": 0.55
+        },
+        "metrics": {
+          "frame_accuracy": 0.67,
+          "track_accuracy": 1.0,
+          "macro_f1": 0.7339404229856806,
+          "changes_per_second": 2.9166666666666665,
+          "stable_correct_seconds": 0.46888888888888897,
+          "never_stable_rate": 0.0,
+          "wrong_persistence_seconds": 0.30270270270270266,
+          "uncertain_rate": 0.17444444444444446
+        }
+      },
+      {
+        "config": {
+          "method": "weighted",
+          "window": 3,
+          "alpha": 0.35,
+          "minimum": 2,
+          "threshold": 0.65
+        },
+        "metrics": {
+          "frame_accuracy": 0.4538888888888889,
+          "track_accuracy": 0.7777777777777778,
+          "macro_f1": 0.5658167011407128,
+          "changes_per_second": 4.805555555555555,
+          "stable_correct_seconds": 1.2622222222222221,
+          "never_stable_rate": 0.0,
+          "wrong_persistence_seconds": 0.335,
+          "uncertain_rate": 0.3972222222222222
+        }
+      },
+      {
+        "config": {
+          "method": "weighted",
+          "window": 3,
+          "alpha": 0.35,
+          "minimum": 3,
+          "threshold": 0.45
+        },
+        "metrics": {
+          "frame_accuracy": 0.7422222222222222,
+          "track_accuracy": 1.0,
+          "macro_f1": 0.7819613684561436,
+          "changes_per_second": 1.2777777777777777,
+          "stable_correct_seconds": 0.4222222222222222,
+          "never_stable_rate": 0.0,
+          "wrong_persistence_seconds": 0.31222222222222223,
+          "uncertain_rate": 0.10166666666666667
+        }
+      },
+      {
+        "config": {
+          "method": "weighted",
+          "window": 3,
+          "alpha": 0.35,
+          "minimum": 3,
+          "threshold": 0.55
+        },
+        "metrics": {
+          "frame_accuracy": 0.6661111111111111,
+          "track_accuracy": 1.0,
+          "macro_f1": 0.7321094071118369,
+          "changes_per_second": 2.875,
+          "stable_correct_seconds": 0.48444444444444446,
+          "never_stable_rate": 0.0,
+          "wrong_persistence_seconds": 0.3247058823529412,
+          "uncertain_rate": 0.18055555555555555
+        }
+      },
+      {
+        "config": {
+          "method": "weighted",
+          "window": 3,
+          "alpha": 0.35,
+          "minimum": 3,
+          "threshold": 0.65
+        },
+        "metrics": {
+          "frame_accuracy": 0.45111111111111113,
+          "track_accuracy": 0.7777777777777778,
+          "macro_f1": 0.5640965637383487,
+          "changes_per_second": 4.722222222222222,
+          "stable_correct_seconds": 1.268888888888889,
+          "never_stable_rate": 0.0,
+          "wrong_persistence_seconds": 0.3771428571428571,
+          "uncertain_rate": 0.4022222222222222
+        }
+      },
+      {
+        "config": {
+          "method": "weighted",
+          "window": 5,
+          "alpha": 0.35,
+          "minimum": 2,
+          "threshold": 0.45
+        },
+        "metrics": {
+          "frame_accuracy": 0.7666666666666667,
+          "track_accuracy": 1.0,
+          "macro_f1": 0.8041957048988647,
+          "changes_per_second": 0.5833333333333334,
+          "stable_correct_seconds": 0.3844444444444445,
+          "never_stable_rate": 0.0,
+          "wrong_persistence_seconds": 0.7199999999999999,
+          "uncertain_rate": 0.09333333333333334
+        }
+      },
+      {
+        "config": {
+          "method": "weighted",
+          "window": 5,
+          "alpha": 0.35,
+          "minimum": 2,
+          "threshold": 0.55
+        },
+        "metrics": {
+          "frame_accuracy": 0.7277777777777777,
+          "track_accuracy": 1.0,
+          "macro_f1": 0.779754472299231,
+          "changes_per_second": 1.4027777777777777,
+          "stable_correct_seconds": 0.4200000000000001,
+          "never_stable_rate": 0.0,
+          "wrong_persistence_seconds": 0.7142857142857142,
+          "uncertain_rate": 0.13333333333333333
+        }
+      },
+      {
+        "config": {
+          "method": "weighted",
+          "window": 5,
+          "alpha": 0.35,
+          "minimum": 2,
+          "threshold": 0.65
+        },
+        "metrics": {
+          "frame_accuracy": 0.4811111111111111,
+          "track_accuracy": 0.8333333333333334,
+          "macro_f1": 0.5961572598784645,
+          "changes_per_second": 3.75,
+          "stable_correct_seconds": 0.8022222222222221,
+          "never_stable_rate": 0.0,
+          "wrong_persistence_seconds": 0.7261538461538461,
+          "uncertain_rate": 0.3877777777777778
+        }
+      },
+      {
+        "config": {
+          "method": "weighted",
+          "window": 5,
+          "alpha": 0.35,
+          "minimum": 3,
+          "threshold": 0.45
+        },
+        "metrics": {
+          "frame_accuracy": 0.7616666666666667,
+          "track_accuracy": 1.0,
+          "macro_f1": 0.8019871856966913,
+          "changes_per_second": 0.5416666666666666,
+          "stable_correct_seconds": 0.4044444444444445,
+          "never_stable_rate": 0.0,
+          "wrong_persistence_seconds": 0.9018181818181819,
+          "uncertain_rate": 0.10055555555555555
+        }
+      },
+      {
+        "config": {
+          "method": "weighted",
+          "window": 5,
+          "alpha": 0.35,
+          "minimum": 3,
+          "threshold": 0.55
+        },
+        "metrics": {
+          "frame_accuracy": 0.7238888888888889,
+          "track_accuracy": 1.0,
+          "macro_f1": 0.7781255987711359,
+          "changes_per_second": 1.3611111111111112,
+          "stable_correct_seconds": 0.4355555555555556,
+          "never_stable_rate": 0.0,
+          "wrong_persistence_seconds": 0.8945454545454544,
+          "uncertain_rate": 0.13944444444444445
+        }
+      },
+      {
+        "config": {
+          "method": "weighted",
+          "window": 5,
+          "alpha": 0.35,
+          "minimum": 3,
+          "threshold": 0.65
+        },
+        "metrics": {
+          "frame_accuracy": 0.47833333333333333,
+          "track_accuracy": 0.8333333333333334,
+          "macro_f1": 0.5945481718365199,
+          "changes_per_second": 3.6666666666666665,
+          "stable_correct_seconds": 0.8333333333333334,
+          "never_stable_rate": 0.0,
+          "wrong_persistence_seconds": 1.0311111111111113,
+          "uncertain_rate": 0.3927777777777778
+        }
+      },
+      {
+        "config": {
+          "method": "weighted",
+          "window": 9,
+          "alpha": 0.35,
+          "minimum": 2,
+          "threshold": 0.45
+        },
+        "metrics": {
+          "frame_accuracy": 0.7605555555555555,
+          "track_accuracy": 1.0,
+          "macro_f1": 0.7996400898859396,
+          "changes_per_second": 0.4722222222222222,
+          "stable_correct_seconds": 0.40222222222222226,
+          "never_stable_rate": 0.0,
+          "wrong_persistence_seconds": 1.02,
+          "uncertain_rate": 0.09777777777777778
+        }
+      },
+      {
+        "config": {
+          "method": "weighted",
+          "window": 9,
+          "alpha": 0.35,
+          "minimum": 2,
+          "threshold": 0.55
+        },
+        "metrics": {
+          "frame_accuracy": 0.7438888888888889,
+          "track_accuracy": 1.0,
+          "macro_f1": 0.7894994284551998,
+          "changes_per_second": 0.6944444444444444,
+          "stable_correct_seconds": 0.4577777777777778,
+          "never_stable_rate": 0.0,
+          "wrong_persistence_seconds": 1.012,
+          "uncertain_rate": 0.11555555555555555
+        }
+      },
+      {
+        "config": {
+          "method": "weighted",
+          "window": 9,
+          "alpha": 0.35,
+          "minimum": 2,
+          "threshold": 0.65
+        },
+        "metrics": {
+          "frame_accuracy": 0.4938888888888889,
+          "track_accuracy": 0.8333333333333334,
+          "macro_f1": 0.607884502651847,
+          "changes_per_second": 2.4027777777777777,
+          "stable_correct_seconds": 0.8355555555555555,
+          "never_stable_rate": 0.0,
+          "wrong_persistence_seconds": 0.916,
+          "uncertain_rate": 0.3788888888888889
+        }
+      },
+      {
+        "config": {
+          "method": "weighted",
+          "window": 9,
+          "alpha": 0.35,
+          "minimum": 3,
+          "threshold": 0.45
+        },
+        "metrics": {
+          "frame_accuracy": 0.7555555555555555,
+          "track_accuracy": 1.0,
+          "macro_f1": 0.797419172544541,
+          "changes_per_second": 0.4305555555555556,
+          "stable_correct_seconds": 0.4222222222222223,
+          "never_stable_rate": 0.0,
+          "wrong_persistence_seconds": 1.4342857142857144,
+          "uncertain_rate": 0.105
+        }
+      },
+      {
+        "config": {
+          "method": "weighted",
+          "window": 9,
+          "alpha": 0.35,
+          "minimum": 3,
+          "threshold": 0.55
+        },
+        "metrics": {
+          "frame_accuracy": 0.74,
+          "track_accuracy": 1.0,
+          "macro_f1": 0.7879331371857045,
+          "changes_per_second": 0.6527777777777778,
+          "stable_correct_seconds": 0.47333333333333333,
+          "never_stable_rate": 0.0,
+          "wrong_persistence_seconds": 1.422857142857143,
+          "uncertain_rate": 0.12166666666666667
+        }
+      },
+      {
+        "config": {
+          "method": "weighted",
+          "window": 9,
+          "alpha": 0.35,
+          "minimum": 3,
+          "threshold": 0.65
+        },
+        "metrics": {
+          "frame_accuracy": 0.4911111111111111,
+          "track_accuracy": 0.8888888888888888,
+          "macro_f1": 0.606302414331758,
+          "changes_per_second": 2.3194444444444446,
+          "stable_correct_seconds": 0.8466666666666667,
+          "never_stable_rate": 0.0,
+          "wrong_persistence_seconds": 1.5,
+          "uncertain_rate": 0.3838888888888889
+        }
+      }
+    ],
+    "majority": [
+      {
+        "config": {
+          "method": "majority",
+          "window": 3,
+          "alpha": 0.35,
+          "minimum": 1,
+          "threshold": 0.0
+        },
+        "metrics": {
+          "frame_accuracy": 0.6694444444444444,
+          "track_accuracy": 0.8888888888888888,
+          "macro_f1": 0.6694194750708976,
+          "changes_per_second": 3.0416666666666665,
+          "stable_correct_seconds": 0.1933333333333333,
+          "never_stable_rate": 0.0,
+          "wrong_persistence_seconds": 0.21250000000000005,
+          "uncertain_rate": 0.0
+        }
+      },
+      {
+        "config": {
+          "method": "majority",
+          "window": 5,
+          "alpha": 0.35,
+          "minimum": 1,
+          "threshold": 0.0
+        },
+        "metrics": {
+          "frame_accuracy": 0.7,
+          "track_accuracy": 1.0,
+          "macro_f1": 0.6999400377935593,
+          "changes_per_second": 2.2777777777777777,
+          "stable_correct_seconds": 0.1511111111111111,
+          "never_stable_rate": 0.0,
+          "wrong_persistence_seconds": 0.2541176470588235,
+          "uncertain_rate": 0.0
+        }
+      },
+      {
+        "config": {
+          "method": "majority",
+          "window": 9,
+          "alpha": 0.35,
+          "minimum": 1,
+          "threshold": 0.0
+        },
+        "metrics": {
+          "frame_accuracy": 0.7488888888888889,
+          "track_accuracy": 1.0,
+          "macro_f1": 0.7488693453779102,
+          "changes_per_second": 1.4027777777777777,
+          "stable_correct_seconds": 0.16444444444444445,
+          "never_stable_rate": 0.0,
+          "wrong_persistence_seconds": 0.34113207547169816,
+          "uncertain_rate": 0.0
+        }
+      }
+    ],
+    "weighted": [
+      {
+        "config": {
+          "method": "weighted",
+          "window": 3,
+          "alpha": 0.35,
+          "minimum": 1,
+          "threshold": 0.0
+        },
+        "metrics": {
+          "frame_accuracy": 0.7888888888888889,
+          "track_accuracy": 1.0,
+          "macro_f1": 0.7888873333160492,
+          "changes_per_second": 1.5138888888888888,
+          "stable_correct_seconds": 0.1711111111111111,
+          "never_stable_rate": 0.0,
+          "wrong_persistence_seconds": 0.26206896551724135,
+          "uncertain_rate": 0.0
+        }
+      },
+      {
+        "config": {
+          "method": "weighted",
+          "window": 5,
+          "alpha": 0.35,
+          "minimum": 1,
+          "threshold": 0.0
+        },
+        "metrics": {
+          "frame_accuracy": 0.8027777777777778,
+          "track_accuracy": 1.0,
+          "macro_f1": 0.8027744018617243,
+          "changes_per_second": 0.6944444444444444,
+          "stable_correct_seconds": 0.17555555555555558,
+          "never_stable_rate": 0.0,
+          "wrong_persistence_seconds": 0.5071428571428572,
+          "uncertain_rate": 0.0
+        }
+      },
+      {
+        "config": {
+          "method": "weighted",
+          "window": 9,
+          "alpha": 0.35,
+          "minimum": 1,
+          "threshold": 0.0
+        },
+        "metrics": {
+          "frame_accuracy": 0.8033333333333333,
+          "track_accuracy": 1.0,
+          "macro_f1": 0.8033199986665333,
+          "changes_per_second": 0.5833333333333334,
+          "stable_correct_seconds": 0.1822222222222222,
+          "never_stable_rate": 0.0,
+          "wrong_persistence_seconds": 0.59,
+          "uncertain_rate": 0.0
+        }
+      }
+    ],
+    "ema": [
+      {
+        "config": {
+          "method": "ema",
+          "window": 3,
+          "alpha": 0.2,
+          "minimum": 1,
+          "threshold": 0.0
+        },
+        "metrics": {
+          "frame_accuracy": 0.7916666666666666,
+          "track_accuracy": 1.0,
+          "macro_f1": 0.7916646283460226,
+          "changes_per_second": 1.5277777777777777,
+          "stable_correct_seconds": 0.18000000000000002,
+          "never_stable_rate": 0.0,
+          "wrong_persistence_seconds": 0.2586206896551724,
+          "uncertain_rate": 0.0
+        }
+      },
+      {
+        "config": {
+          "method": "ema",
+          "window": 3,
+          "alpha": 0.35,
+          "minimum": 1,
+          "threshold": 0.0
+        },
+        "metrics": {
+          "frame_accuracy": 0.7922222222222223,
+          "track_accuracy": 1.0,
+          "macro_f1": 0.7922157052248527,
+          "changes_per_second": 1.5833333333333333,
+          "stable_correct_seconds": 0.23111111111111113,
+          "never_stable_rate": 0.0,
+          "wrong_persistence_seconds": 0.2493333333333333,
+          "uncertain_rate": 0.0
+        }
+      },
+      {
+        "config": {
+          "method": "ema",
+          "window": 3,
+          "alpha": 0.6,
+          "minimum": 1,
+          "threshold": 0.0
+        },
+        "metrics": {
+          "frame_accuracy": 0.7777777777777778,
+          "track_accuracy": 1.0,
+          "macro_f1": 0.7777717990680033,
+          "changes_per_second": 2.2222222222222223,
+          "stable_correct_seconds": 0.24666666666666665,
+          "never_stable_rate": 0.0,
+          "wrong_persistence_seconds": 0.1951219512195122,
+          "uncertain_rate": 0.0
+        }
+      },
+      {
+        "config": {
+          "method": "ema",
+          "window": 5,
+          "alpha": 0.2,
+          "minimum": 1,
+          "threshold": 0.0
+        },
+        "metrics": {
+          "frame_accuracy": 0.8066666666666666,
+          "track_accuracy": 1.0,
+          "macro_f1": 0.8066647743550979,
+          "changes_per_second": 0.7222222222222222,
+          "stable_correct_seconds": 0.16,
+          "never_stable_rate": 0.0,
+          "wrong_persistence_seconds": 0.4799999999999999,
+          "uncertain_rate": 0.0
+        }
+      },
+      {
+        "config": {
+          "method": "ema",
+          "window": 5,
+          "alpha": 0.35,
+          "minimum": 1,
+          "threshold": 0.0
+        },
+        "metrics": {
+          "frame_accuracy": 0.8066666666666666,
+          "track_accuracy": 1.0,
+          "macro_f1": 0.8066592489507028,
+          "changes_per_second": 0.9444444444444444,
+          "stable_correct_seconds": 0.18000000000000002,
+          "never_stable_rate": 0.0,
+          "wrong_persistence_seconds": 0.3762162162162162,
+          "uncertain_rate": 0.0
+        }
+      },
+      {
+        "config": {
+          "method": "ema",
+          "window": 5,
+          "alpha": 0.6,
+          "minimum": 1,
+          "threshold": 0.0
+        },
+        "metrics": {
+          "frame_accuracy": 0.7883333333333333,
+          "track_accuracy": 1.0,
+          "macro_f1": 0.7883330557328309,
+          "changes_per_second": 1.8888888888888888,
+          "stable_correct_seconds": 0.23777777777777778,
+          "never_stable_rate": 0.0,
+          "wrong_persistence_seconds": 0.21771428571428567,
+          "uncertain_rate": 0.0
+        }
+      },
+      {
+        "config": {
+          "method": "ema",
+          "window": 9,
+          "alpha": 0.2,
+          "minimum": 1,
+          "threshold": 0.0
+        },
+        "metrics": {
+          "frame_accuracy": 0.8044444444444444,
+          "track_accuracy": 1.0,
+          "macro_f1": 0.8044396895811188,
+          "changes_per_second": 0.6388888888888888,
+          "stable_correct_seconds": 0.1688888888888889,
+          "never_stable_rate": 0.0,
+          "wrong_persistence_seconds": 0.5415384615384616,
+          "uncertain_rate": 0.0
+        }
+      },
+      {
+        "config": {
+          "method": "ema",
+          "window": 9,
+          "alpha": 0.35,
+          "minimum": 1,
+          "threshold": 0.0
+        },
+        "metrics": {
+          "frame_accuracy": 0.8055555555555556,
+          "track_accuracy": 1.0,
+          "macro_f1": 0.8055473435188286,
+          "changes_per_second": 0.8611111111111112,
+          "stable_correct_seconds": 0.23111111111111113,
+          "never_stable_rate": 0.0,
+          "wrong_persistence_seconds": 0.4117647058823529,
+          "uncertain_rate": 0.0
+        }
+      },
+      {
+        "config": {
+          "method": "ema",
+          "window": 9,
+          "alpha": 0.6,
+          "minimum": 1,
+          "threshold": 0.0
+        },
+        "metrics": {
+          "frame_accuracy": 0.7916666666666666,
+          "track_accuracy": 1.0,
+          "macro_f1": 0.7916649495122893,
+          "changes_per_second": 1.8055555555555556,
+          "stable_correct_seconds": 0.23777777777777778,
+          "never_stable_rate": 0.0,
+          "wrong_persistence_seconds": 0.22388059701492535,
+          "uncertain_rate": 0.0
+        }
+      }
+    ]
+  },
+  "selected": {
+    "latest": {
+      "method": "latest",
+      "window": 5,
+      "alpha": 0.35,
+      "minimum": 1,
+      "threshold": 0.0
+    },
+    "uncertain": {
+      "method": "weighted",
+      "window": 5,
+      "alpha": 0.35,
+      "minimum": 2,
+      "threshold": 0.45
+    },
+    "majority": {
+      "method": "majority",
+      "window": 9,
+      "alpha": 0.35,
+      "minimum": 1,
+      "threshold": 0.0
+    },
+    "weighted": {
+      "method": "weighted",
+      "window": 9,
+      "alpha": 0.35,
+      "minimum": 1,
+      "threshold": 0.0
+    },
+    "ema": {
+      "method": "ema",
+      "window": 5,
+      "alpha": 0.2,
+      "minimum": 1,
+      "threshold": 0.0
+    }
+  }
+}

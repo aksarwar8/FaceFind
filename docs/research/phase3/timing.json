@@ -1,0 +1,259 @@
+{
+  "metrics": {
+    "framewise": {
+      "mode": "framewise",
+      "interval": 1,
+      "frames": 1080,
+      "detector_calls": 1080,
+      "processing_fps": 797.0130901282329,
+      "mean_run_ms": 451.6864333333333,
+      "run_ms": [
+        395.8196,
+        458.116,
+        501.1237
+      ],
+      "mean_frame_ms": 1.2127316666666668,
+      "p95_frame_ms": 1.8283049999999992,
+      "exclusive_stage_mean_ms": {
+        "decode": 0.35027240740740745,
+        "preprocess": 0.4238912037037034,
+        "detector": 0.4181031481481478,
+        "tracker": 0.01196046296296297,
+        "analytics": 0.006980092592592591,
+        "wall": 1.212731666666669,
+        "residual": 0.001524351851851843
+      },
+      "isolated_peak_process_bytes": 86286336
+    },
+    "greedy": {
+      "mode": "greedy",
+      "interval": 1,
+      "frames": 1080,
+      "detector_calls": 1080,
+      "processing_fps": 680.3447029432342,
+      "mean_run_ms": 529.1435333333334,
+      "run_ms": [
+        444.0013,
+        598.585,
+        544.8443
+      ],
+      "mean_frame_ms": 1.4264738888888888,
+      "p95_frame_ms": 2.1513799999999987,
+      "exclusive_stage_mean_ms": {
+        "decode": 0.3614137037037039,
+        "preprocess": 0.431991111111111,
+        "detector": 0.44834620370370376,
+        "tracker": 0.1749641666666666,
+        "analytics": 0.008001018518518529,
+        "wall": 1.4264738888888888,
+        "residual": 0.0017576851851851955
+      },
+      "isolated_peak_process_bytes": 86077440
+    },
+    "hungarian": {
+      "mode": "hungarian",
+      "interval": 1,
+      "frames": 1080,
+      "detector_calls": 1080,
+      "processing_fps": 783.7087842652176,
+      "mean_run_ms": 459.3543,
+      "run_ms": [
+        435.6665,
+        438.6524,
+        503.744
+      ],
+      "mean_frame_ms": 1.2385785185185185,
+      "p95_frame_ms": 1.7470249999999996,
+      "exclusive_stage_mean_ms": {
+        "decode": 0.30260379629629675,
+        "preprocess": 0.38506333333333304,
+        "detector": 0.3762607407407405,
+        "tracker": 0.1661328703703704,
+        "analytics": 0.007045648148148144,
+        "wall": 1.238578518518519,
+        "residual": 0.0014721296296296275
+      },
+      "isolated_peak_process_bytes": 85831680
+    },
+    "sort": {
+      "mode": "sort",
+      "interval": 1,
+      "frames": 1080,
+      "detector_calls": 1080,
+      "processing_fps": 531.8336412551629,
+      "mean_run_ms": 676.9034,
+      "run_ms": [
+        601.2962,
+        697.4326,
+        731.9814
+      ],
+      "mean_frame_ms": 1.8402800925925926,
+      "p95_frame_ms": 2.9123249999999996,
+      "exclusive_stage_mean_ms": {
+        "decode": 0.32124777777777724,
+        "preprocess": 0.4061437962962959,
+        "detector": 0.41517990740740807,
+        "tracker": 0.6876999074074078,
+        "analytics": 0.008432129629629637,
+        "wall": 1.840280092592592,
+        "residual": 0.0015765740740740777
+      },
+      "isolated_peak_process_bytes": 85897216
+    },
+    "two_stage": {
+      "mode": "two_stage",
+      "interval": 1,
+      "frames": 1080,
+      "detector_calls": 1080,
+      "processing_fps": 514.9602386325746,
+      "mean_run_ms": 699.0831000000001,
+      "run_ms": [
+        632.7892,
+        626.9651,
+        837.495
+      ],
+      "mean_frame_ms": 1.9038712037037038,
+      "p95_frame_ms": 2.9047499999999995,
+      "exclusive_stage_mean_ms": {
+        "decode": 0.3085821296296293,
+        "preprocess": 0.39553842592592586,
+        "detector": 0.4078656481481483,
+        "tracker": 0.7825312962962965,
+        "analytics": 0.00782305555555556,
+        "wall": 1.9038712037037018,
+        "residual": 0.0015306481481481488
+      },
+      "isolated_peak_process_bytes": 85659648
+    },
+    "interval-2": {
+      "mode": "greedy",
+      "interval": 2,
+      "frames": 1080,
+      "detector_calls": 540,
+      "processing_fps": 1172.2564667039546,
+      "mean_run_ms": 307.10003333333333,
+      "run_ms": [
+        274.3377,
+        274.758,
+        372.2044
+      ],
+      "mean_frame_ms": 0.8167126851851851,
+      "p95_frame_ms": 1.7398899999999988,
+      "exclusive_stage_mean_ms": {
+        "decode": 0.2947341666666665,
+        "preprocess": 0.20448361111111102,
+        "detector": 0.21587574074074087,
+        "tracker": 0.09385981481481481,
+        "analytics": 0.006251574074074076,
+        "wall": 0.8167126851851848,
+        "residual": 0.0015077777777777782
+      },
+      "isolated_peak_process_bytes": 87580672
+    },
+    "interval-3": {
+      "mode": "greedy",
+      "interval": 3,
+      "frames": 1080,
+      "detector_calls": 360,
+      "processing_fps": 1436.5725294876463,
+      "mean_run_ms": 250.59646666666666,
+      "run_ms": [
+        196.1128,
+        248.8913,
+        306.7853
+      ],
+      "mean_frame_ms": 0.6622321296296296,
+      "p95_frame_ms": 1.7145949999999994,
+      "exclusive_stage_mean_ms": {
+        "decode": 0.2864458333333338,
+        "preprocess": 0.1434732407407409,
+        "detector": 0.16083055555555553,
+        "tracker": 0.06481074074074064,
+        "analytics": 0.0054942592592592526,
+        "wall": 0.6622321296296296,
+        "residual": 0.0011774999999999915
+      },
+      "isolated_peak_process_bytes": 85700608
+    },
+    "interval-5": {
+      "mode": "greedy",
+      "interval": 5,
+      "frames": 1080,
+      "detector_calls": 216,
+      "processing_fps": 1714.2016367768629,
+      "mean_run_ms": 210.0103,
+      "run_ms": [
+        232.1517,
+        195.0286,
+        202.8506
+      ],
+      "mean_frame_ms": 0.5464160185185185,
+      "p95_frame_ms": 1.7360299999999984,
+      "exclusive_stage_mean_ms": {
+        "decode": 0.2969203703703705,
+        "preprocess": 0.09492175925925928,
+        "detector": 0.0993017592592593,
+        "tracker": 0.04903666666666676,
+        "analytics": 0.005241203703703702,
+        "wall": 0.5464160185185184,
+        "residual": 0.0009942592592592542
+      },
+      "isolated_peak_process_bytes": 87748608
+    },
+    "interval-10": {
+      "mode": "greedy",
+      "interval": 10,
+      "frames": 1080,
+      "detector_calls": 108,
+      "processing_fps": 2476.852324330969,
+      "mean_run_ms": 145.34576666666666,
+      "run_ms": [
+        136.3288,
+        143.5861,
+        156.1224
+      ],
+      "mean_frame_ms": 0.3733762962962963,
+      "p95_frame_ms": 1.21098,
+      "exclusive_stage_mean_ms": {
+        "decode": 0.25600555555555543,
+        "preprocess": 0.04116333333333332,
+        "detector": 0.048795185185185164,
+        "tracker": 0.022765555555555508,
+        "analytics": 0.0038022222222222238,
+        "wall": 0.37337629629629676,
+        "residual": 0.0008444444444444399
+      },
+      "isolated_peak_process_bytes": 85856256
+    }
+  },
+  "hardware": {
+    "cpu": "Intel64 Family 6 Model 140 Stepping 2, GenuineIntel",
+    "platform": "Windows-10-10.0.26300-SP0",
+    "python": "3.11.9",
+    "logical": 8,
+    "opencv": "4.10.0",
+    "opencv_threads": 8,
+    "scipy": "1.17.1",
+    "numpy": "1.26.4",
+    "commit": "d63b8999cd2497f487e527a5be7cdce5ee3652c9",
+    "windows": {
+      "physical_cores": 4,
+      "logical_cores": 8,
+      "os": "Microsoft Windows 11 Home Single Language",
+      "ram_kib": 20704036,
+      "free_kib": 3263512,
+      "cpu": "11th Gen Intel(R) Core(TM) i5-1155G7 @ 2.50GHz"
+    }
+  },
+  "source_fps": 25,
+  "width": 360,
+  "height": 216,
+  "clips": [
+    "301-linear",
+    "301-crossing",
+    "302-occlusion_long",
+    "303-camera"
+  ],
+  "warmups": 1,
+  "repeats": 3
+}

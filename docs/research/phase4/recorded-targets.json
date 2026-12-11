@@ -1,0 +1,17 @@
+{
+  "source": "rush",
+  "source_start_frame": 25,
+  "annotation_raster": [480, 270],
+  "protocol": "Hand-drawn visible XYXY boxes before inspecting detector output. Red foreground wagon on the right and silver vehicle approaching from the left. Only listed samples/objects are assessed. Boxes exclude the roof rack and clip to the visible raster.",
+  "classes": {"1": "car", "2": "car"},
+  "samples": {
+    "0": {"1": [349, 108, 480, 270]},
+    "10": {"1": [339, 108, 480, 270]},
+    "20": {"1": [327, 109, 480, 270]},
+    "30": {"1": [317, 108, 480, 270]},
+    "40": {"1": [314, 109, 480, 270], "2": [48, 94, 220, 270]},
+    "50": {"1": [309, 111, 480, 270], "2": [22, 86, 219, 270]},
+    "60": {"1": [301, 109, 480, 270], "2": [13, 84, 216, 270]},
+    "70": {"1": [297, 109, 480, 270], "2": [0, 85, 213, 270]}
+  }
+}

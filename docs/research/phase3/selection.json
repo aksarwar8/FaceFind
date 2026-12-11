@@ -1,0 +1,58 @@
+{
+  "configs": {
+    "framewise": {
+      "mode": "framewise",
+      "iou": 0.2,
+      "max_age": 0.6,
+      "minimum_hits": 2,
+      "motion_sigma": 65.0,
+      "high_score": 0.65,
+      "low_score": 0.25,
+      "capacity": 128
+    },
+    "greedy": {
+      "mode": "greedy",
+      "iou": 0.2,
+      "max_age": 0.4,
+      "minimum_hits": 2,
+      "motion_sigma": 65.0,
+      "high_score": 0.65,
+      "low_score": 0.25,
+      "capacity": 128
+    },
+    "hungarian": {
+      "mode": "hungarian",
+      "iou": 0.2,
+      "max_age": 0.4,
+      "minimum_hits": 2,
+      "motion_sigma": 65.0,
+      "high_score": 0.65,
+      "low_score": 0.25,
+      "capacity": 128
+    },
+    "sort": {
+      "mode": "sort",
+      "iou": 0.2,
+      "max_age": 0.6,
+      "minimum_hits": 2,
+      "motion_sigma": 65.0,
+      "high_score": 0.65,
+      "low_score": 0.25,
+      "capacity": 128
+    },
+    "two_stage": {
+      "mode": "two_stage",
+      "iou": 0.2,
+      "max_age": 0.6,
+      "minimum_hits": 2,
+      "motion_sigma": 65.0,
+      "high_score": 0.65,
+      "low_score": 0.25,
+      "capacity": 128
+    }
+  },
+  "selected": "greedy",
+  "interval": 1,
+  "development_only": true,
+  "fixtures_sha256": "4ec2495906458d4569629c7c63f8b3dfdd445ffb1a38241f0229432a3e8e3970"
+}

@@ -1,0 +1,105 @@
+{
+  "scope": "Single visual review of the fixed 20 Phase 5 genuine residuals. No corrected benchmark ground truth derived.",
+  "examples": [
+    {
+      "sample": 1,
+      "adjudication": "background",
+      "note": "Patterned fabric"
+    },
+    {
+      "sample": 2,
+      "adjudication": "background",
+      "note": "Nighttime lights and railing"
+    },
+    {
+      "sample": 3,
+      "adjudication": "background",
+      "note": "Arched window and masonry"
+    },
+    {
+      "sample": 4,
+      "adjudication": "ontology_ambiguous",
+      "note": "Clearly visible laptop keyboard, with two separate keyboards annotated elsewhere"
+    },
+    {
+      "sample": 5,
+      "adjudication": "part_of_annotated_target",
+      "note": "Localizes the nose and front wheel of an annotated car"
+    },
+    {
+      "sample": 6,
+      "adjudication": "wrong_object",
+      "note": "Rectangular green package"
+    },
+    {
+      "sample": 7,
+      "adjudication": "possible_missing_annotation",
+      "note": "Small pump-bottle-like object beside the toilet"
+    },
+    {
+      "sample": 8,
+      "adjudication": "part_of_annotated_target",
+      "note": "Localizes one end of an annotated car behind signage"
+    },
+    {
+      "sample": 9,
+      "adjudication": "background",
+      "note": "Grass and curb"
+    },
+    {
+      "sample": 10,
+      "adjudication": "indeterminate",
+      "note": "Small roadside detail in a distant scene"
+    },
+    {
+      "sample": 11,
+      "adjudication": "indeterminate",
+      "note": "Small package or container in a kitchen"
+    },
+    {
+      "sample": 12,
+      "adjudication": "background",
+      "note": "Masonry and decoration"
+    },
+    {
+      "sample": 13,
+      "adjudication": "background",
+      "note": "Desk patch between visible keyboards"
+    },
+    {
+      "sample": 14,
+      "adjudication": "part_of_annotated_target",
+      "note": "Localizes the exposed paw of an annotated cat"
+    },
+    {
+      "sample": 15,
+      "adjudication": "wrong_object",
+      "note": "Speaker"
+    },
+    {
+      "sample": 16,
+      "adjudication": "wrong_object",
+      "note": "Clear tray"
+    },
+    {
+      "sample": 17,
+      "adjudication": "wrong_object",
+      "note": "Region at the foot of an annotated dog assigned to car"
+    },
+    {
+      "sample": 18,
+      "adjudication": "wrong_object",
+      "note": "Books"
+    },
+    {
+      "sample": 19,
+      "adjudication": "wrong_object",
+      "note": "Small hanging object"
+    },
+    {
+      "sample": 20,
+      "adjudication": "wrong_object",
+      "note": "Speaker cabinet at the right edge"
+    }
+  ]
+}

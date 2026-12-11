@@ -1,0 +1,322 @@
+{
+  "101-linear": {
+    "split": "development",
+    "body_sha256": "ae240cfae8c9ebc32756b6f3117db7601df6ca90a1a4677dd4fdd6bc602d0a4d",
+    "detections_sha256": "2a2efae6904c57aa147728995d614877518f12dde03ceab63345afead51e9dd0",
+    "decoder_fps": 25.0,
+    "frames": 90,
+    "pts_frames": 90
+  },
+  "101-acceleration": {
+    "split": "development",
+    "body_sha256": "772b5aa2f92416d53a7eba70f813f6c3d788fb5fe95794214b1e8790d0858c22",
+    "detections_sha256": "587c1b410633efb417fd0c0e4bed2e18853b68706e258ce0ded1f60fd7ecb0cf",
+    "decoder_fps": 25.0,
+    "frames": 90,
+    "pts_frames": 90
+  },
+  "101-crossing": {
+    "split": "development",
+    "body_sha256": "17a6591142e823ca532ce981a717a2ff03de36d6be12df6eebdd0b8a2c061fb7",
+    "detections_sha256": "de63a98560f5dfca9e2a094f557014f5245e9d5cffd811d62cd24ac9ea769746",
+    "decoder_fps": 25.0,
+    "frames": 90,
+    "pts_frames": 90
+  },
+  "101-occlusion_short": {
+    "split": "development",
+    "body_sha256": "7363d6adc277d37fa277d9ffb1d21a31b507f66e4a6d2d3d6a07d4e57c2dd281",
+    "detections_sha256": "30d52ada46d2c23dcbb17b6617a029eac0531db4ceeb89ce8a06f738c8ac20e6",
+    "decoder_fps": 25.0,
+    "frames": 90,
+    "pts_frames": 90
+  },
+  "101-occlusion_long": {
+    "split": "development",
+    "body_sha256": "8ed53d44b60096ab645d46fa582a4fd498cff18148e25bf7e95d40022312c2f8",
+    "detections_sha256": "660f782f1574be6379f2b51138cc6541f00397fd179f424a7579ea0a6bf96b41",
+    "decoder_fps": 25.0,
+    "frames": 90,
+    "pts_frames": 90
+  },
+  "101-clutter": {
+    "split": "development",
+    "body_sha256": "89a6ae7fbd127a758a71bf59320fa0903c7f545d50b23c8614c5f3f181e40d70",
+    "detections_sha256": "6a93d7a75335306ea9288105197219b1a993d845e71aa977a6cc1bcfae1d7ba2",
+    "decoder_fps": 25.0,
+    "frames": 90,
+    "pts_frames": 90
+  },
+  "101-entry_exit": {
+    "split": "development",
+    "body_sha256": "d78a32f32705a0b404ed2a7a1df0a17fbd28bf8dd97f1173d089ea999c4994c9",
+    "detections_sha256": "e686bf2476ffa7930cc08e6c36bdf5c4b0dd16d4fd9a7011a33deca3aec623bd",
+    "decoder_fps": 25.0,
+    "frames": 90,
+    "pts_frames": 90
+  },
+  "101-camera": {
+    "split": "development",
+    "body_sha256": "fbd434e0945fe98d980e9d1cae9379ecd367b1a056e7b1ac1ef0116e8a20e01f",
+    "detections_sha256": "e46c2e70b03aedc8bdd89c644128c1afe1a6d5fe3062f1562e34aa90209e5b78",
+    "decoder_fps": 25.0,
+    "frames": 90,
+    "pts_frames": 90
+  },
+  "102-linear": {
+    "split": "development",
+    "body_sha256": "38eb1de640393e4c11ac02017395da5a609d656a012d44e821839f9ae476ac79",
+    "detections_sha256": "17b88d689ef959dc5936e3972d90bb589079060c62a1d3c4a84a3ecea13129a9",
+    "decoder_fps": 25.0,
+    "frames": 90,
+    "pts_frames": 90
+  },
+  "102-acceleration": {
+    "split": "development",
+    "body_sha256": "d2c590f1e5b7de76b7408dc1ff3f78a14b6c4dd724db9087d7551de7ec2606f7",
+    "detections_sha256": "43325ea94c5ae044e4db31e1d08a87c21690af412fb6c528eb1d74a68c770a77",
+    "decoder_fps": 25.0,
+    "frames": 90,
+    "pts_frames": 90
+  },
+  "102-crossing": {
+    "split": "development",
+    "body_sha256": "38ca1159d95f5dcc679c6de46af8bcb4b05a4d86cfd64a4fdcbadc04767cf369",
+    "detections_sha256": "d50c417d9a51e41480bd5c357b1befe13118f147748916379e7b27d30085fa35",
+    "decoder_fps": 25.0,
+    "frames": 90,
+    "pts_frames": 90
+  },
+  "102-occlusion_short": {
+    "split": "development",
+    "body_sha256": "249ba3fd26e3e979ca6f8dd732576659a63209a7a9448e665470853cae612f20",
+    "detections_sha256": "0d536524e329973dbf679e26bcc874f3c114f61cce9983fe551d8d549811b84a",
+    "decoder_fps": 25.0,
+    "frames": 90,
+    "pts_frames": 90
+  },
+  "102-occlusion_long": {
+    "split": "development",
+    "body_sha256": "498c683b7fb9dfb2b36f607b0e32551d51d9120b4fce52d3b6c5638b16c643d5",
+    "detections_sha256": "f06010619e507aa879cb0172e6e3b9e764b7004e79ee661885faf9f659cb2df9",
+    "decoder_fps": 25.0,
+    "frames": 90,
+    "pts_frames": 90
+  },
+  "102-clutter": {
+    "split": "development",
+    "body_sha256": "0093ded5ce9c96680e4583bf433b49c1b3f4749230461d08823e7e5d78e60174",
+    "detections_sha256": "ba68dc37b09dc7881a5f5962780597ecfbc8f2d3815c2f4d137eefd737615eb5",
+    "decoder_fps": 25.0,
+    "frames": 90,
+    "pts_frames": 90
+  },
+  "102-entry_exit": {
+    "split": "development",
+    "body_sha256": "f807ef6f7cfbb24ab979a45aa83bd6ab6cb01916d92aef35a534d99e617fe595",
+    "detections_sha256": "3e74204b4e051f5c059ceab4cde4c7bab35d348c403fffc97b911949bacc8533",
+    "decoder_fps": 25.0,
+    "frames": 90,
+    "pts_frames": 90
+  },
+  "102-camera": {
+    "split": "development",
+    "body_sha256": "1afeb8a9424db4a6475d85195f203c6536552b76db5a9847c469c24a2915b3c5",
+    "detections_sha256": "f5df4467026e99850d304dd2b924b512a4fdec75741f42ae8cb795932eec0ceb",
+    "decoder_fps": 25.0,
+    "frames": 90,
+    "pts_frames": 90
+  },
+  "301-linear": {
+    "split": "holdout",
+    "body_sha256": "1519c5ae268eeb33b23363bd9dc1598c7f93eabbcd5e9253766491f442d892ad",
+    "detections_sha256": "82affb78378e33f337827048aae902b12f4aa335e2f6c1462396123ace324732",
+    "decoder_fps": 25.0,
+    "frames": 90,
+    "pts_frames": 90
+  },
+  "301-acceleration": {
+    "split": "holdout",
+    "body_sha256": "870ec90d97566aa1aba5194f3f7c008bd76df0231a1a62e5282c03b5a0920bbb",
+    "detections_sha256": "ce1470a28868c7a0848b9f6172c3d7496eb98c4117c88df8ab631e52f3e02f81",
+    "decoder_fps": 25.0,
+    "frames": 90,
+    "pts_frames": 90
+  },
+  "301-crossing": {
+    "split": "holdout",
+    "body_sha256": "fbed578f2453b8a171d5a7fdf6ebac2bc7eca34a8bd35293085d525f94e0c140",
+    "detections_sha256": "cc2640890b7932ee8a71295d901e81f73ccd91931916e9a4d237e09f3c3881b2",
+    "decoder_fps": 25.0,
+    "frames": 90,
+    "pts_frames": 90
+  },
+  "301-occlusion_short": {
+    "split": "holdout",
+    "body_sha256": "08243373dc82144cf9970c9c25e6bdc9fcfb27ac1b36ad676197083df5448502",
+    "detections_sha256": "6002729699f08374f1a20dce1e86c14c2384df5f0e26a8c3640855fd1faaea5f",
+    "decoder_fps": 25.0,
+    "frames": 90,
+    "pts_frames": 90
+  },
+  "301-occlusion_long": {
+    "split": "holdout",
+    "body_sha256": "6f70c707a97c2cfdb177b34a791984b2bb8723bdd0ccb2fa59c3aa3e5589359d",
+    "detections_sha256": "f87742888d09cf9b3748ea1b0153e110d4b00e7d88917241b7809c6c1f51cb37",
+    "decoder_fps": 25.0,
+    "frames": 90,
+    "pts_frames": 90
+  },
+  "301-clutter": {
+    "split": "holdout",
+    "body_sha256": "726f85b886e77ff397e08d6b361efc6418109507feee776dbf0d0eb716b45c2c",
+    "detections_sha256": "23b6a45208dac7913244c170dbfde465366a84d1ca0499c20cae64ac4f1f86bf",
+    "decoder_fps": 25.0,
+    "frames": 90,
+    "pts_frames": 90
+  },
+  "301-entry_exit": {
+    "split": "holdout",
+    "body_sha256": "d9eb69ac2d00b16fc27e2419688aa12fa1755a0e79c7fa41fc04ac2f53b78028",
+    "detections_sha256": "9fa0e0bfdda6f39a96faa4000217a7ca0051b0e7d4b8121034232e7f9120c82b",
+    "decoder_fps": 25.0,
+    "frames": 90,
+    "pts_frames": 90
+  },
+  "301-camera": {
+    "split": "holdout",
+    "body_sha256": "9d023023ba6fc4083a18b3b2990adde9407c9d0d75201088739bb3d95ca77bee",
+    "detections_sha256": "c18a0e3d58633ad5cb4ba5e7172fbdb8f2cc80971293ad81ce7da841ee03d9f3",
+    "decoder_fps": 25.0,
+    "frames": 90,
+    "pts_frames": 90
+  },
+  "302-linear": {
+    "split": "holdout",
+    "body_sha256": "8342d1e7c39572b7d64549c353e1dbc43853c8dc4c9b9ba5b4d8861e46ff1182",
+    "detections_sha256": "e8821ccec28c3316a7399e11fa97f3cdeae1f2491a735d28dfdd24b1debe503b",
+    "decoder_fps": 25.0,
+    "frames": 90,
+    "pts_frames": 90
+  },
+  "302-acceleration": {
+    "split": "holdout",
+    "body_sha256": "94fb790cd9031a5e75a077f72cb286c97a90ad126e47f0f7e7fbba7daa3e943b",
+    "detections_sha256": "34b01807bb95d2e8a3e2917366f9a4bfd8ec1722d8cd0aa2b318394e5c209dcd",
+    "decoder_fps": 25.0,
+    "frames": 90,
+    "pts_frames": 90
+  },
+  "302-crossing": {
+    "split": "holdout",
+    "body_sha256": "bf0e71bbef59ee1d7db20dbaf74d1be23dffbbd11166acacb0ce3a14c79b1c31",
+    "detections_sha256": "2981578b6dea9285d5ec409f3188664b3890ae97b857aa5078a109803bb3f567",
+    "decoder_fps": 25.0,
+    "frames": 90,
+    "pts_frames": 90
+  },
+  "302-occlusion_short": {
+    "split": "holdout",
+    "body_sha256": "5f65bbc474e53388134bc17575adfe2359544115baa0ea2a235bdb9bc6966c2a",
+    "detections_sha256": "9e6a7e42c8f10f092133e85da6e5620eb7cedb16999f3f148c00aa257e81244d",
+    "decoder_fps": 25.0,
+    "frames": 90,
+    "pts_frames": 90
+  },
+  "302-occlusion_long": {
+    "split": "holdout",
+    "body_sha256": "cebb4e0da2c5bc611c58f553ae486a8c26e87b5e050f52d5755729d78e1351de",
+    "detections_sha256": "6be8832dd73497f70454a17ca5907777a2c3392fe0dba22de7bfc905bcf7fddd",
+    "decoder_fps": 25.0,
+    "frames": 90,
+    "pts_frames": 90
+  },
+  "302-clutter": {
+    "split": "holdout",
+    "body_sha256": "0fda1d7c6f5470771a08f010ac50cd7d67d283673ff25b86faa8cd9ccd93c26a",
+    "detections_sha256": "1fe40164fe8f33152aa7ba5ea19fb3c3f75fa902bad791805ddcf088feb6b864",
+    "decoder_fps": 25.0,
+    "frames": 90,
+    "pts_frames": 90
+  },
+  "302-entry_exit": {
+    "split": "holdout",
+    "body_sha256": "fe274e9cfecddd8c31298f57634f871eb9181612e5ce19edf7ce4eff93941575",
+    "detections_sha256": "3f37a4407ecbb29bee464160f97128873e7025070c9ee88d3a4f12085fa31c45",
+    "decoder_fps": 25.0,
+    "frames": 90,
+    "pts_frames": 90
+  },
+  "302-camera": {
+    "split": "holdout",
+    "body_sha256": "f91c22d5bf4fef458f7796f81a51425169649adbd5e5b0a2bbb43a6f71084043",
+    "detections_sha256": "2873b5499054b0d2d40f46a78d8002c1e74a6ccec257750c02cd6e9e6848f3a6",
+    "decoder_fps": 25.0,
+    "frames": 90,
+    "pts_frames": 90
+  },
+  "303-linear": {
+    "split": "holdout",
+    "body_sha256": "7f02a30ba74d894167a22aed2a901ab65e90cefa45bc7405aecce226095f9cd3",
+    "detections_sha256": "ca4ce5a741b67a725c2a6155abf3918360fe7f0f61e59c30cedc87ade081a0bd",
+    "decoder_fps": 25.0,
+    "frames": 90,
+    "pts_frames": 90
+  },
+  "303-acceleration": {
+    "split": "holdout",
+    "body_sha256": "a96f28aa125224add2bba2c55b0fa3a89c099bdc6fd416453be8a9ae535bb5f3",
+    "detections_sha256": "5d1adde1f7615706a11bef544938d704a1417651b347777672077ea6cbef5f8e",
+    "decoder_fps": 25.0,
+    "frames": 90,
+    "pts_frames": 90
+  },
+  "303-crossing": {
+    "split": "holdout",
+    "body_sha256": "1a3f0b783c54f484165bea0f41d6f16082a30faf5bd068f6ac7f3e05e464c277",
+    "detections_sha256": "6fc4e9876bd081a678e305cc2069af5a90622429e410faf62012c739551410df",
+    "decoder_fps": 25.0,
+    "frames": 90,
+    "pts_frames": 90
+  },
+  "303-occlusion_short": {
+    "split": "holdout",
+    "body_sha256": "d150d43d0e3efcb6134dbb06849d1562cb6763a20cdeb3a3b40c90234d0fce30",
+    "detections_sha256": "ec94201b1e652e3e67aa342f8b8ce79fc8a2a5c8718a881290ac4dd00245b6f9",
+    "decoder_fps": 25.0,
+    "frames": 90,
+    "pts_frames": 90
+  },
+  "303-occlusion_long": {
+    "split": "holdout",
+    "body_sha256": "d499ae41088ec48c3803406c0fcf39843b1a54e4e072f0d2b7890a0a9b70fa2e",
+    "detections_sha256": "f9cc68fc40296d3812c5a01499e46962e28a226b1a02f323cb0946557f315094",
+    "decoder_fps": 25.0,
+    "frames": 90,
+    "pts_frames": 90
+  },
+  "303-clutter": {
+    "split": "holdout",
+    "body_sha256": "549166602a797529b582fe988ebf77b1582f2f2303ff3a9d8bdce8e08ad700a5",
+    "detections_sha256": "b38c19a28caded63c6b8e043b1270c95735290ab2cfede0d3979e38dda9be9b5",
+    "decoder_fps": 25.0,
+    "frames": 90,
+    "pts_frames": 90
+  },
+  "303-entry_exit": {
+    "split": "holdout",
+    "body_sha256": "65516626cd321eab8c64e479883bc71a6fd1f29599802f095f852f1ae61c3674",
+    "detections_sha256": "79757c25f922c9e5f716f5941ab7a6b4580502a499595ecf618846d335f1d245",
+    "decoder_fps": 25.0,
+    "frames": 90,
+    "pts_frames": 90
+  },
+  "303-camera": {
+    "split": "holdout",
+    "body_sha256": "3c28b61a8c28411e00e84d48467c7aa11380dd752d402b6e44795d0c983fb773",
+    "detections_sha256": "c548aed52ced8ece7a2c1d097972d7352a12342535e87edc1ea13e978bcf18e3",
+    "decoder_fps": 25.0,
+    "frames": 90,
+    "pts_frames": 90
+  }
+}
